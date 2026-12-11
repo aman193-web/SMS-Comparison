@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowcharts and SOP</title>
+<meta name="claude:search" content="A workbook of standard operating procedures for a school office and its management software. A contents page ordered like the app menu, with a diagram of how the system connects, leads to one section per procedure, each with a flowchart and the written steps. Covers phone calls, the school app inbox, sending messages, circulars, polls, visitor management, parent request forms, request form setup, approving and completing requests, and daily logs and observation forms. Black and white timetable style with red decisions; prints one procedure per page, like a binder of SOPs or an operations manual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the office binder of procedures, calm and exact, printed and kept at the desk
+   IDEA a Swiss railway timetable book: numbered SOPs as lines, lettered routes, numbered stops, red marks where you decide
+   PICTURE the contents page draws the path every entry takes through the system; each SOP opens with its flowchart
+   COLOUR white ground, black ink, signal red for decisions and parent messages, one grey for records and inputs
+   TYPE Archivo wide 800 for titles and big numerals, Archivo for text
+   LAYOUT contents then one section per SOP; flowchart beside written steps on a laptop, stacked on a phone; one SOP per printed page */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--red:light-dark(#e4002b,#ff4d63);--grey:light-dark(#ececec,#262626);--mid:light-dark(#5c5c5c,#a8a8a8);--card:light-dark(#fff,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;font-stretch:112%;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:800;font-stretch:112%;margin:0;text-wrap:balance}
+h3{font-size:19px;line-height:1.2;font-weight:800;font-stretch:112%;margin:0}
+.sub{margin:10px 0 0;font-size:17px;color:var(--mid);max-width:70ch}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);max-width:none}
+nav.top a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:12px 10px;white-space:nowrap}
+nav.top a:hover,nav.top a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+header.cover{border-top:10px solid var(--ink)}
+.sys{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px}
+.sys li{position:relative;border:2px solid var(--ink);background:var(--card);padding:12px 10px 12px;font-size:14.5px;line-height:1.35;display:flex;flex-direction:column;gap:6px;min-height:118px}
+.sys li b{font-size:30px;font-weight:800;font-stretch:125%;line-height:1}
+.sys li:first-child,.sys li:last-child{background:var(--ink);color:var(--bg);border-radius:18px}
+.sys li.ai{background:var(--grey);border-color:var(--grey)}
+.sys li+li::before{content:"";position:absolute;left:-24px;top:50%;width:18px;border-top:2px solid var(--ink)}
+.sys li+li::after{content:"";position:absolute;left:-8px;top:calc(50% - 5px);border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.cap{font-size:14px;color:var(--mid);margin:12px 0 0}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:8px}
+.toc h3{border-top:4px solid var(--ink);padding-top:10px;margin-bottom:6px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 8px;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--grey);min-height:44px}
+.toc li a:hover b{text-decoration:underline}
+.toc .no{font-size:30px;font-weight:800;font-stretch:125%;line-height:1}
+.toc b{display:block;font-size:16px}
+.toc .no{grid-row:span 2}
+.toc .ds{grid-column:2;font-size:14px;color:var(--mid)}
+.st{display:inline-block;font-size:13px;font-weight:700;padding:1px 7px;margin-left:6px;vertical-align:1px;white-space:nowrap;border:1.5px solid var(--ink)}
+.st.dr{background:var(--red);border-color:var(--red);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;list-style:none;margin:20px 0 0;padding:0}
+.legend li{display:flex;align-items:center;gap:8px}
+.k{display:inline-block;width:26px;height:16px;border:2px solid var(--ink)}
+.k.d{border-color:var(--red);clip-path:polygon(18% 0,82% 0,100% 50%,82% 100%,18% 100%,0 50%);background:var(--red)}
+.k.r{background:var(--grey);border-color:var(--grey)}
+.k.e{border-radius:9px;background:var(--ink)}
+.sop{border-top:10px solid var(--ink)}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:start}
+.big{font-size:clamp(64px,9vw,104px);line-height:.8;font-weight:800;font-stretch:125%;letter-spacing:-.03em}
+.sh .sub{margin-top:8px}
+.meta{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:20px 0 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.meta div{padding:8px 12px 8px 0}
+.meta dt{font-size:13px;color:var(--mid)}
+.meta dd{margin:0;font-size:15px;font-weight:600}
+.lbl{font-size:13px;font-weight:700;margin:28px 0 10px;display:flex;align-items:center;gap:10px}
+.lbl::after{content:"";flex:1;border-top:2px solid var(--ink)}
+.solo{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px 48px;align-items:start}
+.solo .flowcol{position:sticky;top:64px}
+.routes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px}
+.route{border-top:4px solid var(--ink);padding-top:12px;display:flex;flex-direction:column}
+.routes .rh{min-height:96px}
+.rh{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:start;margin-bottom:6px}
+.let{font-size:52px;line-height:.85;font-weight:800;font-stretch:125%}
+.rh h4{font-size:19px;line-height:1.15;margin:0;font-weight:800;font-stretch:112%}
+.rh p{grid-column:2;margin:4px 0 0;font-size:14px;color:var(--mid)}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.flow>li{position:relative;margin-top:26px}
+.flow>li::before{content:"";position:absolute;left:50%;top:-24px;height:16px;border-left:2px solid var(--ink)}
+.flow>li::after{content:"";position:absolute;left:calc(50% - 5px);top:-9px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+.flow>li:first-child{margin-top:10px}
+.flow>li:first-child::before,.flow>li:first-child::after{display:none}
+.s,.e,.start{border:2px solid var(--ink);background:var(--card);padding:9px 11px;font-size:14.5px;line-height:1.4}
+.s b,.q b{display:block;font-size:15px}
+.n{font-weight:800;margin-right:4px}
+.start,.e{border-radius:22px;background:var(--ink);color:var(--bg);text-align:center;font-weight:700;padding:8px 14px}
+.s.r{background:var(--grey);border-color:var(--grey)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 7px;margin-top:5px;white-space:nowrap}
+.tag.m{background:var(--red);color:#fff}
+.d{font-size:14.5px}
+.q{background:var(--red);padding:2px;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%)}
+.q b{background:color-mix(in srgb,var(--red) 12%,var(--card));padding:10px 24px;text-align:center;clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,15px 100%,0 50%)}
+.br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:22px;position:relative}
+.br::before{content:"";position:absolute;top:-22px;left:25%;right:25%;height:20px;border:2px solid var(--ink);border-bottom:0}
+.br>div{border:2px solid var(--ink);padding:8px 10px;font-size:14px;line-height:1.4;background:var(--card)}
+.br>div.r{background:var(--grey);border-color:var(--grey)}
+.br b{display:inline;font-size:inherit}
+.br .tag{margin-top:0}
+.yn{display:block;font-weight:800;color:var(--red);font-size:13px}
+.back{display:block;font-size:13px;font-weight:700;margin-top:4px}
+.sw{list-style:none;margin:18px 0 0;padding:0 0 0 14px;border-left:2px solid var(--ink);display:flex;flex-direction:column;gap:6px}
+.sw li{position:relative;display:block;border:2px solid var(--ink);font-size:13.5px;line-height:1.35;background:var(--card)}
+.sw li::before{content:"";position:absolute;left:-16px;top:50%;width:12px;border-top:2px solid var(--ink)}
+.sw b{display:block;background:var(--grey);padding:6px 8px;font-weight:700}
+.sw span{padding:6px 8px}
+.proc{margin:0;padding:0;list-style:none;counter-reset:p}
+.proc li{counter-increment:p;position:relative;padding:10px 0 10px 3em;border-bottom:1px solid var(--grey);max-width:72ch}
+.proc li::before{content:counter(p);position:absolute;left:0;top:6px;font-size:26px;font-weight:800;font-stretch:125%;line-height:1}
+.proc li strong{display:block}
+.done{margin:14px 0 0;padding:10px 14px;background:var(--ink);color:var(--bg);font-weight:600;max-width:72ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.msg{border:2px solid var(--red);padding:16px 18px;position:relative}
+.msg h4{margin:0 0 2px;font-size:19px;font-weight:800;font-stretch:112%;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding-right:90px}
+.msg h4 span{font-size:13px;font-weight:700;background:var(--red);color:#fff;padding:1px 7px}
+.msg .use{margin:0 0 10px;font-size:14px;color:var(--mid)}
+.msg blockquote{margin:0;white-space:pre-line;font-size:15.5px;line-height:1.5;border-left:4px solid var(--grey);padding-left:12px}
+.copy{position:absolute;top:12px;right:12px;font:700 14px Archivo,Arial,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:hover{background:var(--ink);color:var(--bg)}
+.copy:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.inq{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.inq li{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);border:2px solid var(--ink);font-size:14.5px;line-height:1.4}
+.inq b{background:var(--grey);padding:8px 10px;border-right:2px solid var(--ink)}
+.inq span{padding:8px 10px}
+.note{font-size:14px;color:var(--mid);margin:10px 0 0;max-width:80ch}
+.sign{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:28px;font-size:14px;color:var(--mid)}
+.sign span{display:inline-block;min-width:170px;border-bottom:1.5px solid var(--mid);margin-left:8px}
+table.rev{border-collapse:collapse;width:100%;font-size:15px}
+.rev th,.rev td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--grey);vertical-align:top}
+.rev th{border-bottom:2px solid var(--ink);font-size:13px}
+.rev td:first-child{white-space:nowrap}
+.fg td:first-child{width:14em;white-space:normal}
+.tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px 32px;align-items:start}
+.tw.wide{grid-template-columns:minmax(0,1fr)!important}.tw.wide .shot{max-width:760px}
+.gl{margin:0;padding:0 0 0 1.2em;columns:2 320px;gap:32px;font-size:15px}.gl li{margin:0 0 6px;break-inside:avoid}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+@media(max-width:900px){.tw{grid-template-columns:minmax(0,1fr)}.shot{max-width:480px}}
+.kt{margin:6px 0 0;font-weight:700;font-size:16px}
+.toc .todo>div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 8px;padding:10px 0;border-bottom:1px solid var(--grey);color:var(--mid)}
+.toc .todo .no{opacity:.45}
+.mod{border-top:10px solid var(--red)}
+.msubs{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.msubs li a,.msubs li>div{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:2px 8px;border:2px solid var(--ink);padding:12px;text-decoration:none;min-height:44px;height:100%}
+.msubs .todo>div{border-style:dashed;border-color:var(--mid);color:var(--mid)}
+.msubs .no{grid-row:span 2;font-size:28px;font-weight:800;font-stretch:125%;line-height:1}
+.msubs b{font-size:17px}.msubs .ds{grid-column:2;font-size:14px;color:var(--mid)}
+.msubs a:hover{background:var(--ink);color:var(--bg)}.msubs a:hover .ds{color:inherit}
+footer.band{font-size:13.5px;color:var(--mid);padding-top:0}
+footer .wrap{border-top:2px solid var(--ink);padding-top:10px}
+@media(max-width:1100px){.sys{grid-template-columns:repeat(4,minmax(0,1fr))}.sys li:nth-child(5)::before,.sys li:nth-child(5)::after{display:none}.routes{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.solo{grid-template-columns:minmax(0,1fr)}.solo .flowcol{position:static;max-width:460px}.inq,.two{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sys{grid-template-columns:minmax(0,1fr);gap:20px}.sys li{min-height:0;flex-direction:row;align-items:center;gap:12px}.sys li b{font-size:22px}.sys li+li::before{left:50%;top:-18px;width:0;height:12px;border-top:0;border-left:2px solid var(--ink)}.sys li+li::after,.sys li:nth-child(5)::after{display:block;left:calc(50% - 5px);top:-8px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}.sys li:nth-child(5)::before{display:block}.routes,.toc{grid-template-columns:minmax(0,1fr)}.routes .rh{min-height:0}.inq li,.sw li{grid-template-columns:minmax(0,1fr)}.inq b{border-right:0;border-bottom:2px solid var(--ink)}.copy{position:static;margin-top:12px;width:100%}.msg h4{padding-right:0}.sh{grid-template-columns:minmax(0,1fr)}.big{font-size:64px}}
+@media(prefers-reduced-motion:no-preference){.sop:target .big{animation:pop .5s ease-out}@keyframes pop{from{color:var(--red)}}}
+@page{size:letter landscape;margin:.3in}
+.applink{display:inline-block;margin:6px 0 2px;padding:4px 10px;border:1.5px solid #000;font:700 12px Archivo,sans-serif;color:#000;text-decoration:none;text-transform:uppercase;letter-spacing:.04em}.applink:hover{background:#e4002b;border-color:#e4002b;color:#fff}
+@media print{.applink{display:none!important}
+ :root{color-scheme:light;--bg:#fff;--ink:#000;--red:#e4002b;--grey:#e6e6e6;--mid:#444;--card:#fff}
+ body{font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ nav.top,.copy{display:none}
+ .band{padding:0}
+ header.cover{border-top-width:6px;padding-top:10px}
+ .sys{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:16px;margin-top:16px}.sys li::before,.sys li::after{display:block!important}.sys li:first-child::before,.sys li:first-child::after{display:none!important}.cap{font-size:10px}.sys li{min-height:80px;font-size:10.5px;padding:8px}.sys li b{font-size:20px}.sys li+li::before{left:-15px;width:11px}.sys li+li::after{left:-6px}
+ .toc{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.toc li a{padding:6px 0;min-height:0}.toc .no{font-size:20px}.toc b{font-size:12px}.toc .ds{font-size:10px}
+ .legend{font-size:10px;margin-top:12px}
+ .sop,.revs,.mod{break-before:page;border-top-width:6px;padding-top:8px}
+ h1{font-size:32px}h2{font-size:24px}.big{font-size:56px}.sub{font-size:11.5px;margin-top:4px}
+ .meta{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}.meta div{padding:4px 10px 4px 0}.meta dt{font-size:9px}.meta dd{font-size:10.5px}
+ .lbl{margin:12px 0 6px;font-size:10px}
+ .solo{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:16px 30px}.solo .flowcol{position:static}
+ .routes{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}.routes .rh{min-height:40px}
+ .route{padding-top:6px;border-top-width:3px}.let{font-size:32px}.rh h4{font-size:12.5px}.rh p{font-size:9.5px;margin-top:2px}
+ .flow>li{margin-top:13px}.flow>li::before{top:-12px;height:7px}.flow>li::after{top:-6px;border-width:4px;border-top-width:5px}.flow>li:first-child{margin-top:4px}
+ .s,.e,.start{font-size:9.6px;padding:3px 7px;line-height:1.28}.s b,.q b{font-size:10px}.start,.e{padding:3px 10px}.q b{padding:5px 16px}
+ .tag{font-size:8.5px;margin-top:2px}
+ .br{margin-top:11px;gap:6px}.br::before{top:-11px;height:9px}.br>div{font-size:9.3px;padding:4px 6px;line-height:1.3}.yn,.back{font-size:8.5px}
+ .sw{margin-top:10px;gap:3px}.sw li{font-size:9px}.sw b,.sw span{padding:2px 5px}
+ .proc li{padding:5px 0 5px 2.4em;font-size:10.5px}.proc li::before{font-size:17px;top:4px}
+ .done{font-size:10.5px;padding:5px 10px;margin-top:8px}
+ .msg{padding:6px 10px;break-inside:avoid}.msg h4{font-size:12px;padding-right:0}.msg h4 span{font-size:8.5px}.msg .use{font-size:9.3px;margin-bottom:4px}.msg blockquote{font-size:9.8px;line-height:1.35}
+ .two{gap:12px}
+ .inq{gap:5px 12px}.inq li{font-size:9.6px;line-height:1.3;break-inside:avoid}.inq b,.inq span{padding:4px 7px}
+ .note{font-size:9.5px}
+ .sign{margin-top:12px;font-size:10px}
+ .pb{break-before:page}
+ .gl{font-size:10.5px;columns:2}
+ .tw{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px}.fg{font-size:10px}.fg td,.fg th{padding:3px 8px 3px 0;line-height:1.3}
+ .mod .sh{margin-top:40px}.mod .big{font-size:120px}.mod h2{font-size:40px}.msubs{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px}.msubs b{font-size:14px}.msubs .no{font-size:20px}.msubs .ds{font-size:11px}.kt{font-size:11px;margin-top:2px}
+ .s .n{float:left;margin-right:5px}
+ .multi .sh .sub{display:none}.multi .big{font-size:40px}.multi .meta{margin-top:4px}.multi .lbl{margin:6px 0 4px}.multi .fl{display:none}.multi .routes .rh p{display:none}.multi .routes .rh{min-height:30px}.multi .flow>li{margin-top:11px}.multi .flow>li::before{top:-10px;height:5px}
+ .lbl{break-after:avoid}
+ .rev{font-size:11px}
+ footer.band{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Workbook sections"><div class="wrap" id="nav"><a href="#contents">Contents</a></div></nav>
+
+<header class="cover band" id="contents">
+ <div class="wrap">
+  <h1>Flowcharts and SOP</h1>
+  <p class="sub">Dasmesh School Winnipeg. Standard operating procedures for the school management software, in the same order as the app’s menu. Each SOP has a flowchart and the written steps. Print it one SOP per page for the binder.</p>
+  <div class="lbl">How every entry moves through the system</div>
+  <ol class="sys" id="sys" aria-label="System path diagram"></ol>
+  <p class="cap">Every SOP below happens inside this path: someone signs in, works from their dashboard and department screen, and the entry is saved to a student or employee record that reports read from.</p>
+  <div class="lbl">Contents</div>
+  <div class="toc" id="toc"></div>
+  <ul class="legend" aria-label="Flowchart legend">
+   <li><i class="k"></i>Action</li>
+   <li><i class="k r"></i>Record or system entry</li>
+   <li><i class="k d"></i>Decision</li>
+   <li><i class="k e"></i>Start or finish</li>
+   <li><span class="tag m" style="margin:0">Message</span>Default parent message</li>
+  </ul>
+ </div>
+</header>
+
+<main id="sops"></main>
+
+<section class="band revs" id="revisions">
+ <div class="wrap">
+  <h2>Revision history</h2>
+  <p class="sub">Add a line each time an SOP is added or changed.</p>
+  <div class="scroll" style="margin-top:16px"><table class="rev"><thead><tr><th>Date</th><th>SOP</th><th>Change</th></tr></thead><tbody id="rev"></tbody></table></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Dasmesh School Winnipeg SOP workbook. Track Visitor: employee school account, Menu Lookup, Track Visitor. Office inbox: dsw@dasmeshschoolwpg.ca</div></footer>
+
+<script>
+{
+/* ===== WORKBOOK DATA =====
+   To add an SOP: append an object to SOPS. Fields:
+   id, group (one of GROUPS), title, sum (one line for contents), status ('In use' | 'Draft to confirm'),
+   purpose, meta {who, when, uses, done},
+   routes: [{let, title, sub, nodes:[...]}]   one route = flowchart beside the steps; several = routes side by side
+   node types: {t:'start',x} {t:'s',n,b,x,rec,tag} {t:'d',q,yes,no} (branch: {l,x,rec,back}) {t:'sw',rows} {t:'e',x}
+   steps: [[title, text]], done: closing line, extras: ['messages','inquiry'] */
+/* MODULES mirror the app menu. Each sub is [name, SOP id or null]; null shows as "Not added yet".
+   To add an SOP: add its object to SOPS and put its id on the right sub (or add a new sub). Codes like 1A are made automatically. */
+const MODULES = [
+ {title:'Messages and calls', app:'inbox', sum:'Every message and phone call in one place, each linked to the parent and student.', subs:[['Messages','app-inbox'], ['Calls','phone-calls'], ['New message','send-message'], ['Contact history',null]]},
+ {title:'Circulars, polls and groups', app:'broadcast', sum:'Messages to many families at once, approvals, tracking, groups, templates and polls.', subs:[['Compose','circular'], ['Waiting for approval','approval'], ['Sent and tracking','tracking'], ['Groups and tags','tags'], ['Templates','templates'], ['Polls','poll']]},
+ {title:'Requests', app:'requests', sum:'Every form from parents lands here with an owner and a due date.', subs:[['Address and contact + transportation','req-transport'], ['Pickup and leave','req-pickup'], ['Fee and uniform','req-fee'], ['Any other concern','req-other']]},
+ {title:'Forms and request setup', app:'forms', sum:'Build and manage the request forms that employees and parents fill out.', subs:[['Requests by sender','req-setup'], ['Form builder','form-builder'], ['Form library','form-library'], ['Request rules','request-rules'], ['Approve and complete','approve-complete']]},
+ {title:'Visitors and outsiders', app:'front-desk', sum:'Records of visitors, parents, outsiders, appointments, gate passes and parcels for safety and security.', subs:[['Visitor log','visitor-log'], ['Add visitor','visitor-add'], ['Scheduled appointments',null], ['Gate pass',null], ['Parcels',null]]},
+ {title:'Daily logs', app:'logs', sum:'Create, fill and review daily logs and observation forms for employees and students.', subs:[['Today’s logs','logs-today'], ['Fill a log','logs-fill'], ['Create a log','logs-create'], ['Review','logs-review']]}];
+const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const SYS = [
+ ['User signs in', ''], ['Role dashboard', 'Student, teacher, driver, office, coordinator'], ['Today view and Search menu', ''],
+ ['Department screen', 'Communication to Transportation'], ['Entry saved', 'To the Student record or Employee record'],
+ ['AI tracks progress', 'Flags record discrepancies'], ['Reports and dashboards update', '']];
+const INQ = [
+ ['Academics, section, study, behaviour', 'Check with the respective coordinator, then answer the parent through school app communication.'],
+ ['Transportation, address, continue or discontinue', 'Parent fills the Transportation / Address Change Request form in the school app (Menu tab).'],
+ ['Fee or fee adjustment', 'Parent fills the Fee Adjustment form. Otherwise check with the Transportation and Accounts Supervisors before messaging the parent.'],
+ ['Uniform purchase', 'Parent pays online at the Uniform Shop. At least 2 business days; handed to the child Wednesdays and Fridays.'],
+ ['Absence or sick', 'Parent applies for leave in the school app: Menu tab, then Leave.'],
+ ['Early parent pickup', 'Parent fills the Early Pickup form before 1:30 pm. Transportation attendance is updated from it.'],
+ ['Late drop-off', 'Parent fills the Late Drop Off form in the school app (Menu tab).'],
+ ['Lost and found', 'Inform the class teacher, who looks in the lost and found area. A found item is handed to the student in class.'],
+ ['Teacher or coordinator meeting booking', 'Parent books online: Menu tab, then PCM, and waits for the coordinator’s approval of the appointment.'],
+ ['Any other inquiry', 'Check with the respective office supervisor before replying.']];
+const MSGS = [
+ {id:'m1', title:'Message 1', tag:'Default reply to a call', use:'Used in A2 and for missed calls in C. Send as written.',
+  text:'Thank you for your call!\nWe’ve received your call and we’re here to assist you.\nPlease send us a message through the school app with the details of your inquiry, and we’ll get back to you as soon as possible.\n\nDasmesh School Winnipeg'},
+ {id:'m2', title:'Message 2', tag:'After a phone conversation', use:'Used in B3. Edit it to match the conversation.',
+  text:'Dear Parent,\n\nAs per our phone conversation, we have received your message regarding [insert issue/topic]. It has been forwarded to the concerned person.\n\nPlease let us know if you need any further assistance.\n\nThank you.'}];
+const REV = [['7 Dec 2026', 'All', 'Workbook created with SOPs 1 to 8.'],
+ ['7 Dec 2026', '1', 'Added advice by inquiry type (route E) to phone call handling.'],
+ ['7 Dec 2026', '1C', 'Added how to send a new message through the school app.'],
+ ['7 Dec 2026', 'All', 'Workbook retitled Flowcharts and SOP and reorganised to match the app menu: 1 Messages and calls (1A to 1D), 2 Circulars, polls and groups (2A to 2F), 3 Other school processes. SOPs renumbered to codes such as 1A.'],
+ ['7 Dec 2026', '2A', 'Added circular protocol: how to send a new circular through the school app.'],
+ ['7 Dec 2026', '2A', 'Added approval by the respective coordinator and principal before sending, and Select Tags for tagged students only.'],
+ ['7 Dec 2026', '2A', 'Added a screenshot of the Add New Record form beside the field guide.'],
+ ['7 Dec 2026', '2F', 'Added how to send a new poll through the school app, with field guide and screenshot.'],
+ ['7 Dec 2026', '2B to 2E', 'Added Waiting for approval, Sent and tracking, Groups and tags and Templates as drafts to confirm, linked from 2A.'],
+ ['7 Dec 2026', '3A to 3D', 'Added section 3 Requests from the request forms; Other school processes moved to section 4.'],
+ ['7 Dec 2026', 'All', 'Removed the Other school processes section.'],
+ ['7 Dec 2026', '3A to 3C', 'Added pictures of the fields to fill in on each request form.'],
+ ['7 Dec 2026', '4A', 'Added section 4 Forms and request setup, with 4A Requests by sender: form creation protocol.'],
+ ['7 Dec 2026', '4B to 4D', 'Added Form builder, Form library and Request rules (3–5 business days; pickup, late drop-off and daycare forms daily).'],
+ ['7 Dec 2026', '1E, 4E', 'Added Visitor log (how to fill Track Visitor) and Approving and completing requests (parents notified on completion).'],
+ ['7 Dec 2026', '4D', 'Added the daily transportation logs: Pre-Trip Inspection, Daily School Bus Transportation, Post-Trip Bus Checking; PTM/PCM forms daily.'],
+ ['7 Dec 2026', '6A to 6D', 'Added section Daily logs: Today’s logs, Fill a log, Create a log, Review, with pictures.'],
+ ['7 Dec 2026', '6D', 'Rewrote Review around the Observation Report (filters, Include in Report, follow-up), with picture.'],
+ ['7 Dec 2026', '5, 6', 'New section 5 Visitors and outsiders: 5A Visitor log and 5B Add visitor (moved from 1E); appointments, gate pass and parcels to come. Daily logs is now section 6.'],
+ ['7 Dec 2026', '6A, 6C', 'Today’s Logs always shows the latest forms; a newly generated form appears there.'],
+ ['7 Dec 2026', '6A', 'Removed the Daily Logs menu picture.']];
+
+const SOPS = [
+{id:'phone-calls', group:'Messages and calls', title:'Phone call handling', status:'In use',
+ sum:'Every call logged in Track Visitor, messaged and followed up.',
+ purpose:'No call is left unanswered or without follow-up. Every call is linked to a student, logged in Track Visitor and closed with the parent.',
+ meta:{who:'Front office staff', when:'Every call, all day', uses:'School app, Track Visitor, DSW inbox', done:'Day’s record stamped in the binder'},
+ routes:[
+  {let:'A', title:'Any call received', sub:'Log it, message the parent, follow up.', nodes:[
+   {t:'start', x:'Call comes in on the school phone'},
+   {t:'s', n:'A1', b:'Find the student', x:'Search the caller’s name or number in the school app search bar to find which student the call is about.'},
+   {t:'s', n:'A2', b:'Send the default message', x:'Send it to that student’s parent through the school communication mode.', tag:'Message 1'},
+   {t:'s', n:'A3', b:'Record it in Track Visitor', rec:1, x:'Open your own employee school account, go to Menu Lookup, then Track Visitor. Fill in all required fields for the student and save.'},
+   {t:'s', n:'A4', b:'Watch for a reply for 10 minutes', x:'Keep an eye on the main school app account, where all parent messages arrive.'},
+   {t:'d', q:'Did the parent reply in the school app within 10 minutes?', yes:{x:'Answer their message in the app, using route <b>E</b>.'}, no:{x:'Call the parent, ask the reason for their call and guide them using route <b>E</b>.'}},
+   {t:'s', n:'A5', b:'Update the Track Visitor entry', rec:1, x:'Edit the entry to show the required action has been taken on the call.'},
+   {t:'e', x:'Call closed'}]},
+  {let:'B', title:'Phone rings more than 2 times', sub:'Answer straight away and confirm in writing.', nodes:[
+   {t:'start', x:'Phone rings a third time'},
+   {t:'s', n:'B1', b:'Take the call immediately', x:'Speak with the parent, find what the call is about and advise them using route E.'},
+   {t:'s', n:'B2', b:'Record it in Track Visitor', rec:1, x:'Menu Lookup, then Track Visitor. Fill in all required fields and save.'},
+   {t:'s', n:'B3', b:'Send the conversation message', x:'Send it through the school app. Change the wording to match the conversation and replace [insert issue/topic].', tag:'Message 2'},
+   {t:'e', x:'Call closed'}]},
+  {let:'C', title:'Every 10 minutes', sub:'Catch anything that came in while you were busy.', nodes:[
+   {t:'start', x:'10 minutes have passed'},
+   {t:'s', n:'C1', b:'Check the phone for missed calls', x:''},
+   {t:'d', q:'Any missed call?', yes:{rec:1, x:'Send <span class="tag m">Message 1</span>, record in Track Visitor as <b>Phone Enquiry</b>, then follow route A from A4.'}, no:{x:'Go to C2.'}},
+   {t:'s', n:'C2', b:'Check the DSW inbox', x:'Look in dsw@dasmeshschoolwpg.ca for voicemails and missed calls.'},
+   {t:'d', q:'Any voicemail or missed call?', yes:{rec:1, x:'Handle it the same way as a missed call above.'}, no:{x:'Nothing to do.'}},
+   {t:'e', x:'Check again in 10 minutes'}]},
+  {let:'D', title:'End of the day', sub:'Prove every call was handled.', nodes:[
+   {t:'start', x:'School day ends'},
+   {t:'s', n:'D1', b:'Review all Track Visitor entries', rec:1, x:'Go through every entry made today.'},
+   {t:'d', q:'Was every call answered and replied to?', yes:{x:'Go to D2.'}, no:{x:'Follow up the open calls now (route A, from A4), then review again.'}, noFirst:1},
+   {t:'s', n:'D2', b:'File the record in the binder', x:'Keep the day’s record in the call binder.'},
+   {t:'s', n:'D3', b:'Stamp it as complete', x:'The stamp confirms the task is completed and no call was left unattended or without follow-up.'},
+   {t:'e', x:'Day closed'}]}],
+ steps:[
+  ['When any call comes in', 'Search the caller’s name or number in the school app search bar to find which student the call is about.'],
+  ['Send Message 1', 'Send the default message to that parent through the school communication mode.'],
+  ['Record it in Track Visitor', 'Open your own employee school account, go to Menu Lookup, then Track Visitor. Fill in all required fields for the student and save.'],
+  ['Wait 10 minutes for a reply', 'Watch the main school app account, where all parent messages arrive. If the parent has not replied, call them, ask the reason for the call and advise them using the guide by inquiry type (E). Then edit the Track Visitor entry to show the required action has been taken.'],
+  ['If the phone rings more than 2 times', 'Take the call immediately, record it in Track Visitor and send Message 2 through the school app, changed to match the conversation.'],
+  ['Every 10 minutes, check for missed calls', 'For each missed call, send Message 1, record it in Track Visitor as Phone Enquiry and follow the same process from step 4.'],
+  ['Every 10 minutes, check the DSW inbox', 'Look in dsw@dasmeshschoolwpg.ca for voicemails and missed calls and handle them the same way.'],
+  ['At the end of the day', 'Review all Track Visitor entries and check that every call was answered and replied to. Keep the record in the binder and stamp it to confirm the task is completed and no call was left unattended or without follow-up.']],
+ done:'Done when every call of the day has a Track Visitor entry showing the action taken, and the binder record is stamped.',
+ extras:['messages','inquiry']},
+
+{id:'app-inbox', group:'Messages and calls', title:'School app inbox messages', status:'In use',
+ sum:'Sort each parent message by inquiry type and reply the same day.',
+ purpose:'Every inbox message is sorted by what it is about. Most concerns have a form under the Menu tab, so the reply points the parent to it; the rest are checked with a coordinator or supervisor first. Nothing is left unreplied at the end of the day, and nothing forwarded is left without follow-up.',
+ meta:{who:'Front office staff', when:'Every message, all day', uses:'Main school app account, Menu tab forms', done:'Every message replied by end of day'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Message arrives in the school app inbox'},
+  {t:'sw', q:'What is it about?', rows:INQ, x:'Give the advice for that type from the guide below, or forward it to the coordinator or supervisor named there.'},
+  {t:'s', b:'Reply to the parent in the school app', x:''},
+  {t:'d', q:'All forwarded messages answered?', yes:{x:'Go to end of day.'}, no:{x:'Follow up with the coordinator or teacher until replied or action taken.', back:'Back to reply'}, noFirst:1},
+  {t:'e', x:'End of day: every message replied'}]}],
+ steps:[
+  ['Open each new message', 'Read every message that arrives in the main school app account and decide what it is about.'],
+  ['Give the advice for that inquiry type', 'Use the guide by inquiry type below. Where it says to check with a coordinator or supervisor, forward the message first and reply once you have the answer.'],
+  ['Reply in the school app', 'Answer the parent through school app communication, pointing them to the right Menu tab form where there is one.'],
+  ['Follow up anything forwarded', 'Before the end of the day, check every forwarded message has been answered. If not, follow up with the coordinator or teacher until it is replied or action is taken.']],
+ done:'Done when every message of the day has a reply.',
+ extras:['inquiry']},
+
+{id:'send-message', group:'Messages and calls', title:'How to send a new message through the school app', status:'In use',
+ sum:'Compose, check and send a message to a parent or staff member.',
+ purpose:'Every new message from the school app goes to the right person, reads clearly and politely, and is confirmed in sent messages.',
+ meta:{who:'All staff', when:'Each new message', uses:'School app: Menu, Message Inbox', done:'Message shows in sent messages'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Open the School App'},
+  {t:'s', n:'1', b:'Log in', x:'Use your staff credentials.'},
+  {t:'s', n:'2', b:'Open the Message Inbox', x:'Click Menu, select Message Inbox, then click the “+” icon to compose a new message.'},
+  {t:'d', q:'Who are you writing to?', yes:{x:'Select <b>Parent</b>.'}, no:{x:'Select <b>Staff</b>.'}, yl:'Parent', nl:'Staff'},
+  {t:'s', n:'3', b:'Select the recipient', rec:1, x:'In the “To” field, search for and select the student’s or staff member’s name.'},
+  {t:'s', n:'4', b:'Compose the message', x:'Clear, relevant subject. Professional, polite language. Add attachments if required.'},
+  {t:'d', q:'5. Review: recipient, subject, spelling and attachments all correct?', yes:{x:'Go to Send.'}, no:{x:'Correct it.', back:'Back to compose'}, noFirst:1},
+  {t:'s', n:'6', b:'Send the message', rec:1, x:'Click Send, then verify the message appears in the sent messages.'},
+  {t:'e', x:'Message sent'}]}],
+ steps:[
+  ['Open the School App', 'Log in using your staff credentials.'],
+  ['Open the Message Inbox', 'Click on the Menu option, locate and select Message Inbox, then click on the “+” icon to compose a new message.'],
+  ['Select the recipient', 'Select Staff or Parent, depending on whom you wish to communicate with. In the “To” field, search for and select the particular student or staff member’s name.'],
+  ['Compose the message', 'Enter a clear and relevant subject. Type the message using professional and polite language. Add attachments, if required.'],
+  ['Review the message', 'Verify the selected recipient’s name. Check the subject, spelling, grammar and message content. Ensure all necessary attachments are included.'],
+  ['Send the message', 'Click on Send, then verify that the message appears in the sent messages.']],
+ done:'Done when the message appears in the sent messages.'},
+
+{id:'circular', group:'Circulars, polls and groups', title:'Circular protocol: how to send a new circular through the school app', status:'In use',
+ sum:'Write, get approval, then send or schedule a circular in Manage Circular.',
+ purpose:'Every circular reaches the right roles, classes or tagged students, is approved by the coordinator and principal, and is confirmed under Manage Circular.',
+ meta:{who:'Office admin and staff who send circulars', when:'Each new circular', uses:'School app: Menu Lookup, Manage Circular', done:'Circular shows under Manage Circular'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Open the School App'},
+  {t:'s', n:'1', b:'Log in and open Manage Circular', x:'Log in with your staff credentials. Click Menu Lookup, search for “Manage Circular” and click “Add New Record”.'},
+  {t:'s', n:'2', b:'Fill in the circular', x:'Write the message, circular or poll: title, full description, attachments (max 25 MB), department, Link Form (or None), Notify By Email if needed. See the field guide.'},
+  {t:'d', q:'Circular Type?', yes:{x:'Select the staff roles.'}, no:{x:'Select the classes. Only tagged students? Click <b>Select Tags</b> and pick only those tags.'}, yl:'Role-Wise', nl:'Class-Wise'},
+  {t:'d', q:'3. Review: everything correct?', yes:{x:'Go to send.'}, no:{x:'Correct it.', back:'Back to step 2'}, noFirst:1},
+  {t:'d', q:'4. Approved by coordinator and principal?', yes:{x:'Go to send.'}, no:{x:'Wait; make any changes asked for.', back:'Back to review'}, noFirst:1},
+  {t:'s', n:'5', b:'Send Now or Schedule for Later', rec:1, x:'Send Now publishes immediately; Schedule for Later sets the particular day, date and time. Submit, then verify under Manage Circular.'},
+  {t:'e', x:'Circular sent or scheduled'}]}],
+ steps:[
+  ['Open the School App', 'Log in using your staff credentials. Click on the Menu Lookup option, search for “Manage Circular” and click on “Add New Record”.'],
+  ['Write the message, circular or poll', 'Fill out the required fields as set out in the field guide below. If the circular is only for tagged students, select only those students by clicking on Select Tags.'],
+  ['Review the circular', 'Verify the circular title and description. Double-check the selected classes, roles and department. Ensure all required attachments are uploaded. Verify all dates, timings, links and other information. Confirm that the circular is being sent to the intended recipients.'],
+  ['Wait for approval', 'Wait for approval from the respective coordinator and the principal before sending. Make any changes they ask for.'],
+  ['Use the other tabs', 'Start from a template if one fits (2E) and use Select Tags for tagged students (2D). After submitting, it waits in Waiting for approval (2B); after sending, check it in Sent and tracking (2C).'],
+  ['Send the circular', 'Once approved, select Send Now to publish the circular immediately, or Schedule for Later if the circular needs to be published on a particular day, date and time. Complete the submission, then verify the circular under Manage Circular.']],
+ done:'Done when the circular appears under Manage Circular, sent or scheduled.',
+ table:{title:'Field guide: required fields', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'What the Add New Record form looks like', alt:'Screenshot of the Manage Circular Add New Record form in the school app, showing each field from Circular Title to Send / Schedule'}, head:['Field','Instructions'], rows:[
+  ['Circular Title','Enter a clear and relevant title for the circular.'],
+  ['Circular Description','Enter the complete circular message. Ensure proper formatting, spelling and grammar.'],
+  ['Attachment','Upload relevant documents, posters or notices, if required. Maximum file size: 25 MB.'],
+  ['Circular By Department','Select the appropriate department, e.g., Office Admin.'],
+  ['Link Form','Select the relevant form, if applicable. Otherwise, leave it as None.'],
+  ['Circular Type','Select Role-Wise or Class-Wise, depending on the intended recipients.'],
+  ['Select Roles','Select the appropriate staff roles, if applicable.'],
+  ['Select Classes','Select the specific classes to whom the circular needs to be sent.'],
+  ['Select Tag(s)','Select tags only if the circular is intended for specific groups of students.'],
+  ['Notify By Email','Check this box if an email notification is required.'],
+  ['Send / Schedule','Select Send Now or Schedule for Later, as required.']]},
+ extras:['table']},
+
+{id:'approval', group:'Circulars, polls and groups', title:'Waiting for approval: approving a message, circular or poll', status:'Draft to confirm',
+ sum:'Coordinator and principal check each item before it goes out.',
+ purpose:'Nothing written in Compose goes to families or staff until the respective coordinator and the principal have approved it, and nothing waits past its send date.',
+ meta:{who:'Sender, respective coordinator, principal', when:'Each item submitted from Compose', uses:'School app: Circulars, polls and groups, Waiting for approval', done:'Item approved and sent or scheduled'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Item submitted from Compose (2A or 2F)'},
+  {t:'s', n:'1', b:'It appears in Waiting for approval', rec:1, x:'The sender tells the coordinator it is ready, with the send date.'},
+  {t:'d', q:'2. Coordinator: content, recipients, dates and attachments correct?', yes:{x:'Passes to the principal.'}, no:{x:'Returned to the sender with the changes needed.', back:'Sender edits in Compose and resubmits'}, noFirst:1},
+  {t:'d', q:'3. Principal approves?', yes:{x:'Approved.'}, no:{x:'Returned with comments.', back:'Back to the sender'}, noFirst:1},
+  {t:'s', n:'4', b:'Send or schedule', rec:1, x:'Send Now, or Schedule for Later on the particular day and date.'},
+  {t:'e', x:'Check it in Sent and tracking (2C)'}]}],
+ steps:[
+  ['Submit from Compose', 'When the message, circular or poll is written and reviewed (2A or 2F), submit it. It appears under Waiting for approval. Tell the respective coordinator it is ready and when it must go out.'],
+  ['Coordinator review', 'The coordinator checks the title, wording, spelling, recipients (roles, classes, tags), dates, links and attachments. If anything needs changing, it goes back to the sender with clear comments; the sender edits it in Compose and resubmits.'],
+  ['Principal approval', 'Once the coordinator is satisfied, the principal approves it. If the principal asks for changes, it goes back to the sender in the same way.'],
+  ['Send or schedule', 'After approval, it is sent now or scheduled for the particular day and date chosen in Compose.'],
+  ['Check the queue daily', 'The sender checks Waiting for approval at least once a day. Anything close to its send date and still waiting is raised with the coordinator straight away, so nothing goes out late.']],
+ done:'Done when the item has left Waiting for approval and shows in Sent and tracking.'},
+
+{id:'tracking', group:'Circulars, polls and groups', title:'Sent and tracking: checking what went out', status:'Draft to confirm',
+ sum:'Confirm every item went to the right people and follow up where needed.',
+ purpose:'Every sent or scheduled item is confirmed: it went to the right recipients on the right date, and important notices are followed up.',
+ meta:{who:'Sender, front office', when:'After each send, and daily', uses:'School app: Sent and tracking', done:'Item confirmed and followed up'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Item sent or scheduled'},
+  {t:'s', n:'1', b:'Open Sent and tracking', x:'Find the item by title and date.'},
+  {t:'d', q:'2. Right recipients, date and status?', yes:{x:'Go on.'}, no:{x:'Report to the coordinator; correct and resend through approval.', back:'Back to 2A Compose'}, noFirst:1},
+  {t:'s', n:'3', b:'Track reads and responses', rec:1, x:'Check the counts shown for the item, or poll responses in Manage Poll.'},
+  {t:'d', q:'4. Important and not enough read or answered?', yes:{x:'Send a reminder (through Compose and approval) or call families.'}, no:{x:'Nothing more needed.'}, yl:'Yes', nl:'No'},
+  {t:'e', x:'Item confirmed'}]}],
+ steps:[
+  ['Open Sent and tracking', 'After sending, and once each day, open Sent and tracking and find each new item by title and date.'],
+  ['Check it went out correctly', 'Confirm the recipients (roles, classes, tags), the number of recipients, the date and the status. Scheduled items should show their scheduled day and date. If something is wrong, tell the coordinator, then correct it and resend through Compose and approval.'],
+  ['Track reads and responses', 'Check the read or response counts shown for the item. For polls, also check responses in Manage Poll.'],
+  ['Follow up important notices', 'If an important notice or poll has too few reads or responses before its deadline, send a reminder through Compose and approval, or call the families concerned.']],
+ done:'Done when every item of the day is confirmed and any follow-up is sent.'},
+
+{id:'tags', group:'Circulars, polls and groups', title:'Groups and tags: keeping student groups up to date', status:'Draft to confirm',
+ sum:'Create and maintain tags so items reach only the right students.',
+ purpose:'Tags group specific students (for example a team, trip or program) so a circular, message or poll can go only to them through Select Tags.',
+ meta:{who:'Office admin, coordinators', when:'New group, list change, end of term', uses:'School app: Groups and tags', done:'Tag list matches the approved student list'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Need to reach a specific group of students'},
+  {t:'d', q:'1. Does a tag already exist?', yes:{x:'Open it and check the students.'}, no:{x:'Create a tag with a clear name.'}},
+  {t:'s', n:'2', b:'Add or remove students', rec:1, x:'Use the coordinator’s approved list.'},
+  {t:'d', q:'3. List matches the approved list?', yes:{x:'Save.'}, no:{x:'Fix the names.', back:'Back to step 2'}, noFirst:1},
+  {t:'s', n:'4', b:'Use it in Compose or Polls', x:'Click Select Tags (circulars) or choose Yes for tagged students (polls).'},
+  {t:'e', x:'Review tags each term'}]}],
+ steps:[
+  ['Check for an existing tag', 'Open Groups and tags and look for a tag for this group before creating a new one, so there are no duplicates.'],
+  ['Create or update the tag', 'Give a new tag a clear name that says who it is for and when, for example the team or trip and the school year. Add or remove students using the coordinator’s approved list.'],
+  ['Check the list', 'Compare the tagged students with the approved list, name by name and class by class, then save.'],
+  ['Use it when sending', 'In Compose, click Select Tags and pick only that tag. In a poll, choose Yes to share with tagged students only.'],
+  ['Review each term', 'At the end of each term, remove tags that are no longer needed and update the ones that continue.']],
+ done:'Done when the tag matches the approved list and is ready to use.'},
+
+{id:'templates', group:'Circulars, polls and groups', title:'Templates: reusable messages and circulars', status:'Draft to confirm',
+ sum:'Approved standard wording, reused from Compose.',
+ purpose:'Messages that are sent often use approved standard wording, so they are quick to send, consistent and correct.',
+ meta:{who:'Office admin; coordinator and principal approve', when:'New standard message, or wording change', uses:'School app: Templates, Compose', done:'Template approved and saved'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'A message is sent often'},
+  {t:'d', q:'1. Template already exists?', yes:{x:'Use it in Compose.', back:'Skip to step 4'}, no:{x:'Write a new template.'}, noFirst:1},
+  {t:'s', n:'2', b:'Write the template', x:'Clear name, standard wording, placeholders such as [insert issue/topic].'},
+  {t:'d', q:'3. Approved by coordinator and principal?', yes:{x:'Save it in Templates.'}, no:{x:'Change it.', back:'Back to step 2'}, noFirst:1},
+  {t:'s', n:'4', b:'Use it in Compose', x:'Choose the template, fill every placeholder, then follow 2A.'},
+  {t:'e', x:'Review templates each term'}]}],
+ steps:[
+  ['Check for an existing template', 'Before writing a common message from scratch, look in Templates for one that fits.'],
+  ['Write a new template', 'Give it a clear name. Use the school’s standard wording and put square-bracket placeholders, such as [insert issue/topic], wherever details change. The default parent messages in 1B are examples.'],
+  ['Get approval', 'The respective coordinator and the principal approve the wording before it is saved as a template.'],
+  ['Use it in Compose', 'Choose the template, replace every placeholder, check the whole message, then follow 2A (review, approval, send or schedule).'],
+  ['Review each term', 'Check templates each term and update dates, names or wording that have changed.']],
+ done:'Done when the template is approved and saved, or used with every placeholder filled.'},
+
+{id:'poll', group:'Circulars, polls and groups', title:'How to send a new poll through the school app', status:'In use',
+ sum:'Set up, approve, publish and follow up a poll in Manage Poll.',
+ purpose:'Every poll asks a clear question, reaches the right roles, classes or tagged students, closes on the date it states, and its results go to the right people.',
+ meta:{who:'Office admin and staff who run polls', when:'Each new poll', uses:'School app: Menu Lookup, Manage Poll', done:'Results reviewed and shared'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Open the School App'},
+  {t:'s', n:'1', b:'Log in and open Manage Poll', x:'Menu Lookup, search “Manage Poll”, click “Add New Record”.'},
+  {t:'s', n:'2', b:'Fill in the poll', x:'Title, question, options, start and closing dates, status, Results Visible To, SMS or email. See the field guide.'},
+  {t:'d', q:'Share With?', yes:{x:'Select the staff roles.'}, no:{x:'Select the classes. Tagged students only? Choose Yes.'}, yl:'Roles', nl:'Classes'},
+  {t:'d', q:'3. Review: everything correct?', yes:{x:'Go on.'}, no:{x:'Correct it.', back:'Back to step 2'}, noFirst:1},
+  {t:'d', q:'Approved by coordinator and principal?', yes:{x:'Go on.'}, no:{x:'Wait; make any changes asked for.', back:'Back to review'}, noFirst:1},
+  {t:'s', n:'4', b:'Save and Close', rec:1, x:'Check the poll in Manage Poll and its status for the publication dates.'},
+  {t:'e', x:'5. Monitor, remind, then share results'}]}],
+ steps:[
+  ['Open Manage Poll', 'Log in with your staff credentials. Click Menu Lookup, search for “Manage Poll” and click “Add New Record”.'],
+  ['Fill out the required fields', 'Complete every field as set out in the field guide below.'],
+  ['Review the poll', 'Check the title, question and options; the start and closing dates, and that any deadline in the question matches the closing date; the roles, classes and tagged students; who can see the results; and the notification settings. Then get approval from the respective coordinator and the principal.'],
+  ['Save and send', 'Click “Save and Close” (or “Save and Continue” to keep working). In Manage Poll, check the poll was created and its status suits the publication dates.'],
+  ['Monitor responses', 'Watch the number of responses in Manage Poll and send reminders before the closing date if needed. After it closes, review the results and share them with the concerned department or authorized staff.']],
+ done:'Done when the poll has closed and its results are shared.',
+ table:{title:'Field guide: required fields', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'What the Add Poll form looks like', alt:'Screenshot of the Add Poll form in the school app, from Poll Title to Notify By EMAIL and the Save and close button'}, head:['Field','Instructions'], rows:[
+  ['Poll Title','Enter a clear and relevant title for the poll.'],
+  ['Question','Enter the question that parents or staff members are required to answer.'],
+  ['Total Options','Enter the total number of response options required.'],
+  ['Enter Option Names','Enter the response options, such as Yes, No, Not Sure, etc.'],
+  ['Poll Starts From','Select the date on which the poll should become available.'],
+  ['To','Select the closing date for the poll.'],
+  ['Status','Select the appropriate status to activate the poll when required.'],
+  ['Share With','Select Roles or Classes, depending on the intended recipients.'],
+  ['Select Roles','Select the appropriate staff roles, if the poll is intended for staff members.'],
+  ['Select Classes','Select the specific classes for which the poll is intended.'],
+  ['Tagged students only?','Select Yes for specific tagged students or No to share it with all students from the selected classes.'],
+  ['Results Visible To','Select the authorized staff roles that should have access to the poll results.'],
+  ['Notify By SMS','Check this box if an SMS notification is required.'],
+  ['Notify By EMAIL','Check this box if an email notification is required. Verify the number of recipients displayed.']]},
+ extras:['table']},
+
+{id:'req-transport', group:'Requests', title:'Address, contact and transportation changes', status:'In use',
+ sum:'Transportation / Address Change Request form, one month\u2019s notice.',
+ purpose:'Every new transportation request, address change or cancellation comes in on the Transportation/Address Change Request form, at least one month ahead.',
+ meta:{who:'Front office, Transportation Department', when:'Parent asks about address, contact or bus changes', uses:'Transportation/Address Change Request 2026', done:'Request approved or declined; parent told'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Parent asks to change address, contact or bus'},
+  {t:'s', n:'1', b:'Advise: fill out the Transportation/Address Change Request form', x:'In the school app, Menu tab. Tell them the Transportation Department needs at least one month\u2019s notice.'},
+  {t:'s', n:'2', b:'Request arrives in Requests', rec:1, x:'Communication, Requests, Address & contact or Transportation tab.'},
+  {t:'d', q:'3. Complete and within the rules?', yes:{x:'Approve.'}, no:{x:'Decline or ask for the missing details; tell the parent why.', back:'Parent resubmits'}, noFirst:1},
+  {t:'s', n:'4', b:'Update and confirm', rec:1, x:'Records updated on approval; confirm to the parent in the school app.'},
+  {t:'e', x:'Request closed'}]}],
+ steps:[
+  ['Advise the form', 'For a new transportation request, an address change or a cancellation, ask the parent to fill out the Transportation/Address Change Request form in the school app (Menu tab). All students requesting school transportation or a change must complete it.'],
+  ['Give the key points', 'One month\u2019s notice is required. Fees are annual and separate from tuition (see the table). Cancelling needs at least one month\u2019s written notice and does not reduce or refund the annual fee.'],
+  ['Check the request', 'In Requests, check the present address, new address with locality and postal code, reason, effective date, whether transportation is still needed, the new pickup and drop-off address and a contact number.'],
+  ['Approve or decline', 'Approve when it is complete and meets the policy; otherwise decline or ask for what is missing, and tell the parent why.'],
+  ['Confirm', 'Once approved, records update. Confirm the outcome and effective date to the parent in the school app.']],
+ done:'Done when the request is decided and the parent knows the outcome and date.',
+ table:{title:'What to tell the parent (from the form)', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'Fields to fill in on the form', alt:'Fields on the Transportation/Address Change Request form, from Present Address to Parent Contact Number'}, head:['Topic','Policy'], rows:[
+  ['Notice','At least one month\u2019s notice for any transportation change.'],
+  ['Fees 2026\u20132027','Maples, Tyndall Park, Waterford Green, Castlebury, Meadows West, Amber Trails, Amber Gates, Aurora Heights, Garden City, Riverbend, River Trails, Parkview: $1,500 first child, $1,250 siblings. East of Henderson (East St Paul, East Kildonan, River East, Valley Gardens, Transcona): $1,800 / $1,550. South of Portage Avenue: $2,000 / $1,750.'],
+  ['Service period','Scheduled school days, September to June. Fees are separate from tuition.'],
+  ['Annual commitment','Enrolment confirmed in or before September is for the full year, including after a voluntary withdrawal.'],
+  ['Starting after September','Charged the full term in which service begins and each remaining term to June; not prorated.'],
+  ['Cancelling','At least one month\u2019s written notice; this does not cancel, reduce, credit or refund the annual fee.'],
+  ['Refunds','Fees are not prorated, reduced, credited or refunded for absence, voluntary withdrawal or stopping the bus.'],
+  ['Unpaid fees','May lead to suspension of service and release of the seat after written notice.'],
+  ['Form fields','Present Address; New Address with Locality and Postal Code; Reason for Transportation Change; Effective Date; Does your child need School Transportation for New Address; New Pickup and Drop Off Address; Additional Comments; Parent Contact Number.']]},
+ extras:['table']},
+
+{id:'req-pickup', group:'Requests', title:'Pickup and leave: early or late pickup', status:'In use',
+ sum:'Early/Late Pickup Form by 1:30 PM the same day.',
+ purpose:'Every early pickup or after-school stay is requested on the Early/Late Pickup Form by 1:30 PM the same day, so class, bus and parent all know where the child goes.',
+ meta:{who:'Front office; principal for regular early pickups', when:'Parent asks to pick up early or late', uses:'Early/ Late Pickup Form', done:'Request decided; class and bus informed'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Parent asks to pick up early or late'},
+  {t:'s', n:'1', b:'Advise: fill out the Early/Late Pickup Form', x:'In the school app, Menu tab. Must be in by 1:30 PM the same day, one form per child.'},
+  {t:'s', n:'2', b:'Request arrives in Requests', rec:1, x:'Communication, Requests, Pickup & leave tab.'},
+  {t:'d', q:'3. Complete and within the rules?', yes:{x:'Approve.'}, no:{x:'Decline or ask for the missing details; tell the parent why.', back:'Parent resubmits'}, noFirst:1},
+  {t:'s', n:'4', b:'Update and confirm', rec:1, x:'Records updated on approval; confirm to the parent in the school app.'},
+  {t:'e', x:'Request closed'}]}],
+ steps:[
+  ['Advise the form', 'Ask the parent to fill out the Early/Late Pickup Form in the school app (Menu tab) by 1:30 PM on the same day. One form per child, including siblings; it is valid for that day only.'],
+  ['Tell them the details to fill in', 'Pick up date, pick up time (11:00 am to 5:30 pm, every 15 minutes), reason for pickup, the student\u2019s bus number or Personal Transportation, school location (L1 105 Holmes Road or L2 1770 King Edward Street), remarks and the parent or guardian signature.'],
+  ['Explain approval', 'Submitting the form does not mean it is approved. Early pickup on a regular or daily basis needs the principal\u2019s permission first. A reason is required; without approval or a valid reason the parent waits until regular dismissal.'],
+  ['Check and decide', 'In Requests, check the form is complete and in before 1:30 PM, then approve or decline and tell the parent.'],
+  ['If it is late or missing', 'After 1:30 PM the child follows regular dismissal: bus students go home by bus (buses leave at 3:40 PM). Parent-transport students stay only if a daycare form is in place.']],
+ done:'Done when the request is decided and the class and bus know.',
+ table:{title:'Key rules from the form', img:{wide:1, src:'data:image/png;base64,[EMBEDDED DATA]', cap:'Fields to fill in on the form', alt:'Fields on the Early/Late Pickup Form: pickup time, reason for pickup, student bus number, school location, remarks and parent or guardian signature'}, head:['Topic','Rule'], rows:[
+  ['Deadline','1:30 PM on the same day.'],
+  ['Approval','All early pickups need school approval; regular or daily early pickup needs the principal\u2019s permission.'],
+  ['Reason','Required. Without approval or a valid reason, wait until regular dismissal.'],
+  ['Collecting from the bus','Meet the assigned bus at 3:40 PM and sign the driver\u2019s attendance list.'],
+  ['After-school stay','Parent-transport students are picked up at regular dismissal unless a daycare form is submitted and confirmed.'],
+  ['Each form','Valid for the current day only; a separate form for each child; * fields are required.'],
+  ['Buses','Bus 1 to 8: 105 Holmes Rd. Bus 9 to 12: King Edward. Or Personal Transportation.']]},
+ extras:['table']},
+
+{id:'req-fee', group:'Requests', title:'Fee and uniform concerns', status:'In use',
+ sum:'Fee Concern Form for any fee question; Uniform Shop for uniforms.',
+ purpose:'Every fee question or adjustment is raised on the Fee Concern Form with proof of payment, and uniform orders go through the Uniform Shop.',
+ meta:{who:'Front office, Accounts', when:'Parent raises a fee or uniform question', uses:'FEE CONCERN FORM 2026-27, Uniform Shop', done:'Concern decided; parent told'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Parent raises a fee or uniform question'},
+  {t:'s', n:'1', b:'Advise: fill out the Fee Concern Form', x:'In the school app, Menu tab. Uniform orders: pay online at the Uniform Shop.'},
+  {t:'s', n:'2', b:'Request arrives in Requests', rec:1, x:'Communication, Requests, Fees & uniform tab.'},
+  {t:'d', q:'3. Complete and within the rules?', yes:{x:'Approve.'}, no:{x:'Decline or ask for the missing details; tell the parent why.', back:'Parent resubmits'}, noFirst:1},
+  {t:'s', n:'4', b:'Update and confirm', rec:1, x:'Records updated on approval; confirm to the parent in the school app.'},
+  {t:'e', x:'Request closed'}]}],
+ steps:[
+  ['Advise the form', 'For any fee question or adjustment, ask the parent to fill out the Fee Concern Form in the school app (Menu tab). For uniforms, they pay online at the Uniform Shop; allow at least 2 business days, handed to the child on Wednesdays and Fridays.'],
+  ['Tell them the details to fill in', 'Fee type (Tuition, Transportation, Registration, Uniform / Stationary or Other), a description of the adjustment, the date, parent contact number, email, and the receipt (screenshot image or PDF).'],
+  ['Give the key points', 'Tuition covers 10 months (September to June). Monthly payment is allowed, with a minimum commitment of one full term. See the table.'],
+  ['Check and decide', 'In Requests, check the form and receipt, then pass it to Accounts to approve or decline. If unsure, check with the Transportation and Accounts Supervisors before messaging the parent.'],
+  ['Confirm', 'Tell the parent the outcome in the school app.']],
+ done:'Done when the concern is decided and the parent is told.',
+ table:{title:'What to tell the parent (from the form)', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'Fields to fill in on the form', alt:'Fields on the Fee Concern Form, from Select Fee Type to Upload Receipt PDF'}, head:['Topic','Policy'], rows:[
+  ['Tuition','Charged for the 10-month year, September to June. Monthly payment is allowed, but enrolling commits to at least one full term.'],
+  ['Leaving mid-term','If a student withdraws, transfers or stops before the end of the term, the full tuition for that term is still due.'],
+  ['Paid fees','Tuition already paid is non-refundable; any balance for the term remains due.'],
+  ['Away 2 to 3 months','Parents pay the full amount for the absence to keep the spot.'],
+  ['Transportation fees','Not prorated, reduced, credited or refunded. Unpaid fees may suspend service.'],
+  ['Form fields','Select Fee Type; Describe the adjustment; Date; Parent Contact Number; Email Address; Upload Receipt Proof Screenshot Image of Payment; Upload Receipt PDF.']]},
+ extras:['table']},
+
+{id:'req-other', group:'Requests', title:'Any other concern', status:'In use',
+ sum:'Concern form for anything not covered by another form.',
+ purpose:'Any concern without its own form is raised on the Concern form, so it has an owner and a written answer.',
+ meta:{who:'Front office, respective coordinator or supervisor', when:'Any other concern', uses:'Concern form', done:'Concern answered; parent told'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Parent raises any other concern'},
+  {t:'s', n:'1', b:'Advise: fill out the Concern form', x:'In the school app, Menu tab. Ask for full details.'},
+  {t:'s', n:'2', b:'Request arrives in Requests', rec:1, x:'Communication, Requests, Concerns tab.'},
+  {t:'d', q:'3. Complete and within the rules?', yes:{x:'Approve.'}, no:{x:'Decline or ask for the missing details; tell the parent why.', back:'Parent resubmits'}, noFirst:1},
+  {t:'s', n:'4', b:'Update and confirm', rec:1, x:'Records updated on approval; confirm to the parent in the school app.'},
+  {t:'e', x:'Request closed'}]}],
+ steps:[
+  ['Advise the form', 'For any concern not covered by another form, ask the parent to fill out the Concern form in the school app (Menu tab) with full details.'],
+  ['Route it', 'In Requests, Concerns tab, pass it to the respective coordinator or office supervisor.'],
+  ['Follow up', 'Follow up until the parent has a reply or action is taken, as in 1A.'],
+  ['Confirm', 'Tell the parent the outcome in the school app.']],
+ done:'Done when the parent has a written answer.'},
+
+{id:'req-setup', group:'Forms and request setup', title:'Request by sender: form creation protocol', status:'In use',
+ sum:'Create a request form for employees or parents, with approvers and completers.',
+ purpose:'To create a request form in the School App that can be filled out by employees or parents and forwarded to the designated person for approval and completion.',
+ meta:{who:'Authorized staff', when:'Each new request form', uses:'School app: Menu Lookup, Request Setup', done:'Form tested and live'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Create Request Setup'},
+  {t:'s', n:'1', b:'Select Applicants', x:'Role-Wise (employees) or Class-Wise (parents).'},
+  {t:'s', n:'2', b:'Assign Approver(s)', x:''},
+  {t:'s', n:'3', b:'Assign Completer(s)', x:''},
+  {t:'s', n:'4', b:'Configure Notifications', x:''},
+  {t:'s', n:'5', b:'Save Request Form', rec:1, x:'Then test it before use.'},
+  {t:'s', n:'6', b:'Employee / Parent Submits Request', x:''},
+  {t:'s', n:'7', b:'Designated Approver Reviews Request', x:''},
+  {t:'s', n:'8', b:'Designated Completer Completes Request', rec:1, x:''},
+  {t:'e', x:'Completion Notification Sent'}]}],
+ steps:[
+  ['Open the School App', 'Log in using your authorized staff credentials. Click on the Menu Lookup option, search for “Request Setup” and click on “Add New Record”. The Add Request Setup window will open.'],
+  ['Fill out the Basic Details', 'Request Title, Request Description, Request No. Series (prefix and start number) and Limit Form By Date. See table 1.'],
+  ['Who Can Apply', 'Select Role-Wise for employees or Class-Wise for parents, then select the roles or classes. See table 1.'],
+  ['Who Will Approve', 'Select Approver 1, the notification method and whether a checklist is required before approval. Click Add More for additional approvers. See table 1.'],
+  ['Who Will Complete', 'Select the completer, checklist, completion notifications, maximum pending days, pending alerts, feedback rating, attendance marking and class teacher notification. See table 2.'],
+  ['Review and save', 'Verify the title and description; the applicants, approvers and completers; the checklist requirements; the notification settings; and the maximum pending days. Complete all mandatory fields marked with a red asterisk (*). Click on Save.'],
+  ['Verify and test', 'Open the new request form. Verify it is available to the intended employees or parents. Test the request submission process, ensure the request reaches the designated approver, and verify the approval, completion and notification process.']],
+ done:'Done when a test request has gone through approval, completion and notification.',
+ table:{title:'Table 1: Basic details, who can apply, who will approve', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'Reference picture 1: basic details, applicants and approvers', alt:'Add Request Setup window showing Basic Details, Who Can Apply and Who Will Approve'}, head:['Field','Instructions'], rows:[
+  ['Request Title','Enter the name of the request form.'],
+  ['Request Description','Enter the purpose, instructions and guidelines for completing the request form.'],
+  ['Request No. Series: Prefix','Enter a prefix for the request number, if required.'],
+  ['Start From','Enter the starting number for the request series.'],
+  ['Limit Form By Date?','Select whether the form should remain open permanently or be available for a specific period.'],
+  ['Request Type','Select Role-Wise (designated employees or user roles) or Class-Wise (parents of selected classes).'],
+  ['Select Roles / Classes','Select the intended applicants according to the request type.'],
+  ['Select Approver 1','Select the designated person responsible for reviewing and approving the request.'],
+  ['Notification','Select the appropriate notification method for the approver.'],
+  ['Require Checklist Before Approval?','Select Yes if the approver must complete a checklist before approving. Otherwise, select No.'],
+  ['Add More','Click this option if additional approvers are required.']]},
+ table2:{title:'Table 2: Who will complete', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'Reference picture 2: approval and completion settings', alt:'Add Request Setup window showing Who Will Approve and Who Will Complete settings and the Save button'}, head:['Field','Instructions'], rows:[
+  ['Select Completer','Select the employee responsible for completing the request after approval.'],
+  ['Require Checklist Before Completion?','Select Yes if a checklist must be completed before closing the request. Otherwise, select No.'],
+  ['Send Notification After Completion To','Select who should receive a notification once the request is completed.'],
+  ['Additional User(s) To Be Notified','Select any additional employees who need to be informed.'],
+  ['Maximum Number of Days Pending','Enter the maximum number of days the request can remain pending.'],
+  ['Notification for Pending Request','Select who should be notified when a request remains pending beyond the allowed period.'],
+  ['Take Feedback Rating After Completion?','Select Yes if feedback is required from the applicant after completion.'],
+  ['Mark Student Attendance on Approval?','Select Yes if the final approver must mark student attendance while approving.'],
+  ['Notify Class Teacher on Approval?','Select Yes if the class teacher needs an app and email notification upon approval.']]},
+ guide:['Every request form must have a clear purpose and description.','Assign the correct employees for approval and completion.','Ensure the form is accessible only to the intended applicants.','Set appropriate deadlines to avoid unnecessary delays.','Maintain confidentiality of employee, parent and student information.','Verify all settings before making the form available.','Regularly monitor pending requests.'],
+ extras:['table','table2','guide']},
+
+{id:'form-builder', group:'Forms and request setup', title:'Form builder: designing the fields of a request form', status:'In use',
+ sum:'Request Setup, choose the form, Design Form, add the required fields.',
+ purpose:'Every request form asks for exactly the information the department needs, with the right field types and required fields marked.',
+ meta:{who:'Authorized staff', when:'New form, or a form needs new fields', uses:'School app: Request Setup, Design Form', done:'Form Preview shows every required field'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Open Request Setup'},
+  {t:'s', n:'1', b:'Find the form and click Design Form', x:'In the Request Setup list (4C).'},
+  {t:'s', n:'2', b:'Add Field', x:'Field Name, Field Type, Mandatory. For a dropdown or radio field, enter the number of values and each value.'},
+  {t:'d', q:'More fields needed?', yes:{x:'Click Add More Fields.', back:'Back to step 2'}, no:{x:'Go on.'}},
+  {t:'d', q:'3. Form Preview correct?', yes:{x:'Go on.'}, no:{x:'Fix the field.', back:'Back to step 2'}, noFirst:1},
+  {t:'s', n:'4', b:'Test the form', rec:1, x:'Submit a test request as in 4A step 7.'},
+  {t:'e', x:'Form ready'}]}],
+ steps:[
+  ['Open Request Setup', 'Click Menu Lookup, search for “Request Setup” and open it.'],
+  ['Open the form', 'Find the particular form in the list and click on Design Form.'],
+  ['Design the required fields', 'For each field: enter the Field Name, choose the Field Type (for example Text Box, Dropdown, Date or Radio) and set Mandatory to Yes or No. For a dropdown or radio field, enter the Number of Values and type each value. Click Add More Fields for the next one.'],
+  ['Check the Form Preview', 'The Form Preview on the right shows the form as parents or employees will see it, including the instructions from the description. Check every field, label and option.'],
+  ['Test', 'Submit a test request and check it reaches the approver (4A step 7).']],
+ done:'Done when the preview shows every required column and a test request works.',
+ table:{title:'Good to know', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'The Design Form screen: Add Field on the left, Form Preview on the right', alt:'Design Form screen for the Transportation/Address Change Request form, with Add Field panels and the Form Preview'}, head:['Point','Detail'], rows:[
+  ['Existing fields','Once a form has received one or more requests, its existing fields cannot be edited. Add new fields instead, or create a new form (Duplicate Record in 4C).'],
+  ['Mandatory','Mark a field Mandatory: Yes only if the request cannot be handled without it.'],
+  ['Field names','Use clear names that say what to enter, for example “New Address with Locality and Postal Code”.'],
+  ['Choices','Use Dropdown or Radio for fixed choices (such as bus number or pickup time) so answers are consistent.']]},
+ extras:['table']},
+
+{id:'form-library', group:'Forms and request setup', title:'Form library: managing all request forms', status:'In use',
+ sum:'Request Setup lists every form: Edit, Design Form, Archive.',
+ purpose:'Request Setup is the library of every request form. From here each form is edited, designed or archived, so only current forms are open to parents and employees.',
+ meta:{who:'Authorized staff', when:'Any change to an existing form', uses:'School app: Request Setup', done:'Only current forms are active'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Open Request Setup'},
+  {t:'s', n:'1', b:'Find the form in the list', x:'Request Type, Visible To, Approvers, Completers, Status.'},
+  {t:'d', q:'2. What needs changing?', yes:{x:'<b>Edit</b>: title, applicants, approvers, completers, notifications (4A).'}, no:{x:'<b>Design Form</b>: the fields (4B).'}, yl:'Settings', nl:'Fields'},
+  {t:'d', q:'3. Form no longer used?', yes:{x:'Click <b>Archive</b>. Show Archived lists it later.'}, no:{x:'Keep it Active.'}},
+  {t:'e', x:'Library up to date'}]}],
+ steps:[
+  ['Open Request Setup', 'Click Menu Lookup, search for “Request Setup”. Every request form is listed with who it is visible to, its approvers, completers and status.'],
+  ['Edit', 'Click Edit to change the form’s settings: title, description, applicants, approvers, completers and notifications (as in 4A).'],
+  ['Design Form', 'Click Design Form to add or change the fields (as in 4B).'],
+  ['Archive', 'Click Archive for a form that is no longer used. Use Show Archived to see archived forms.'],
+  ['New forms', 'Click Add New Record for a new form (4A), or Duplicate Record to start from a similar form.']],
+ done:'Done when every active form is current and old forms are archived.',
+ table:{title:'Actions in the list', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'The Request Setup list (form library)', alt:'Request Setup list of 17 request forms with Visible To, Approvers, Completers, Status and Edit, Design Form and Archive actions'}, head:['Action','Use it to'], rows:[
+  ['Edit','Change settings: title, description, applicants, approvers, completers, notifications.'],
+  ['Design Form','Add or change the form’s fields.'],
+  ['Archive','Remove a form that is no longer used from the active list.'],
+  ['Status','Shows whether the form is Active.'],
+  ['Add New Record','Create a new form (4A).'],
+  ['Duplicate Record','Copy an existing form as a starting point.'],
+  ['Show Archived','See forms that were archived.']]},
+ extras:['table']},
+
+{id:'request-rules', group:'Forms and request setup', title:'Request rules: review and update times', status:'In use',
+ sum:'Department review within 3–5 business days; pickup and daycare forms daily.',
+ purpose:'Every submitted form is reviewed by the concerned department and updated on time, and parents and staff know when to expect it.',
+ meta:{who:'Concerned department: Transportation, Accounts, Academics', when:'Every submitted request', uses:'School app: Requests', done:'Request updated and applicant notified'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Person applies for a particular form'},
+  {t:'d', q:'Late drop-off, early/late pickup, daycare supervision, PTM/PCM form, or a daily bus log?', yes:{x:'Updated on a <b>daily</b> basis.'}, no:{x:'Reviewed by the concerned department; updated within <b>3–5 business days</b>.'}},
+  {t:'s', b:'Concerned department reviews', rec:1, x:'Transportation, Accounts or Academics.'},
+  {t:'e', x:'Request updated; applicant notified'}]}],
+ steps:[
+  ['Apply', 'The applied person fills out and submits the particular form in the school app.'],
+  ['Review by the concerned department', 'The form is reviewed by the concerned department, such as Transportation, Accounts or Academics.'],
+  ['Update within 3–5 business days', 'The request is updated within 3–5 business days.'],
+  ['Daily forms', 'Only Late Drop-Off forms, Early/Late Pickup forms, Before/After Daycare Supervision forms, PTM/PCM (Parent Teacher / Coordinator Meeting) forms and the transportation logs (Pre-Trip Inspection Log before leaving the yard, Daily School Bus Transportation Log after reaching school, Post-Trip Bus Checking Log) are updated on a daily basis.'],
+  ['Tell parents the timeline', 'When advising a parent to fill out a form (section 3), tell them when to expect an update.']],
+ done:'Done when the request is updated within its time limit.',
+ table:{title:'Update times', head:['Form','Updated'], rows:[
+  ['Late Drop-Off form','Daily'],
+  ['Early/Late Pickup form','Daily'],
+  ['Before/After Daycare Supervision form','Daily'],
+  ['PTM / PCM form (Parent Teacher / Coordinator Meeting)','Daily'],
+  ['Pre-Trip Inspection Log (transportation)','Daily, before leaving the yard'],
+  ['Daily School Bus Transportation Log (transportation)','Daily, after reaching school'],
+  ['Post-Trip Bus Checking Log (transportation)','Daily, after the trip'],
+  ['All other forms (for example Transportation/Address Change, Fee Concern)','Within 3–5 business days, by the concerned department (Transportation, Accounts, Academics)']]},
+ extras:['table']},
+
+{id:'approve-complete', group:'Forms and request setup', title:'Approving and completing requests', status:'In use',
+ sum:'Approver approves; completer marks it completed; parents are then notified.',
+ purpose:'Every submitted request is approved (or rejected) by its approver and then marked completed by its completer. On completion, parents are notified that their request was approved.',
+ meta:{who:'Approvers and completers set in Request Setup (4A)', when:'Within the times in 4D', uses:'School app: Approve Request(s), Mark Request as Completed', done:'Request completed; parent notified'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Open Approve Request(s)'},
+  {t:'s', n:'1', b:'Filter and Show List', x:'Request From/To, Request Title, Status.'},
+  {t:'d', q:'2. Approve this request?', yes:{x:'Tick it (or select all), click <b>Approve</b>.'}, no:{x:'Click <b>Reject</b> and give the reason.', back:'Ends here'}},
+  {t:'s', n:'3', b:'Action Selected Requests', rec:1, x:'Set transport attendance (or leave --Select-- to skip), enter Remarks/Reasons*, click Approve.'},
+  {t:'s', n:'4', b:'Open Mark Request as Completed', x:'Filter, Show List, tick the requests.'},
+  {t:'s', n:'5', b:'Mark Completed', rec:1, x:'Enter Remarks/Reasons*, click Mark Completed.'},
+  {t:'e', x:'Parents notified of the approval'}]}],
+ steps:[
+  ['Open Approve Request(s)', 'In the school app, open Approve Request(s). Under Filter Criteria choose Request From and Request To dates, the Request Title (for example Early/Late Pickup Form) and Status, then click Show List.'],
+  ['Check each request', 'Click View Details to read a request before deciding. Pending requests show Approve and Reject actions.'],
+  ['Approve or reject', 'Tick the requests to approve (the top box selects all) and click Approve, or use Approve/Reject on a single row. A rejected request needs a reason.'],
+  ['Action Selected Requests', 'Set Transport Attendance (date, session, status) and use Apply to all if it is the same for all; leave a status as --Select-- to skip that request. Enter Remarks/Reasons* (for example APPROVED) and click Approve. This cannot be undone. Requests with a checklist must be actioned one at a time and are listed as skipped.'],
+  ['Mark Request as Completed', 'The completer opens Mark Request as Completed, sets Request From/To, Sort By and Request Type, clicks Show List and ticks the requests that are done (or clicks Mark Completed on one row).'],
+  ['Confirm completion', 'In Mark Selected Requests as Completed, enter Remarks/Reasons* and click Mark Completed. This cannot be undone. On completion, parents are notified that their request was approved.']],
+ done:'Done when the request shows as completed and the parent has been notified.',
+ table:{title:'Step 1: Approve', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'Approve Request(s): filter, select, Approve/Reject', alt:'Approve Request(s) screen with filter criteria and a list of pending requests with Approve and Reject actions'}, img2:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'Action Selected Requests: transport, remarks, Approve', alt:'Action Selected Requests dialog with transport attendance, Apply to all, Remarks/Reasons and Approve button'}, head:['Item','What to do'], rows:[
+  ['Request From / To','Date range of the requests.'],
+  ['Request Title','The form, e.g. Early/Late Pickup Form.'],
+  ['Status','Usually Pending.'],
+  ['View Details','Read the request before acting.'],
+  ['Approve / Reject','One request, or tick several and click Approve.'],
+  ['Transport Attendance','Set date, session and status; Apply to all; --Select-- skips that request.'],
+  ['Remarks/Reasons*','Required, e.g. APPROVED. Cannot be undone.']]},
+ table2:{title:'Step 2: Complete', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'Mark Request as Completed: filter, select, Mark Completed', alt:'Mark Request as Completed screen with filter criteria and a list of pending requests with Mark Completed actions'}, img2:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'Mark Selected Requests as Completed: remarks, Mark Completed', alt:'Mark Selected Requests as Completed dialog with Remarks/Reasons and Mark Completed button'}, head:['Item','What to do'], rows:[
+  ['Request From / To','Date range of the requests.'],
+  ['Sort By / Request Type','Sort by Request No; choose the form type.'],
+  ['Mark Completed','One request, or tick several.'],
+  ['Remarks/Reasons*','Required. Cannot be undone.'],
+  ['On completion','Parents are notified that the request was approved.']]},
+ guide:['Approving and completing cannot be undone: check View Details first.','Requests with a checklist must be approved one at a time; in a group action they are skipped.','Leave a transport status as --Select-- to skip that request in a group approval.','Remarks/Reasons is required for every approval and completion.','Parents are notified only when the request is marked completed, so complete it as soon as the change is in place.','Follow the time limits in 4D: daily for pickup, late drop-off and daycare forms; 3–5 business days for the rest.'],
+ extras:['table','table2','guide']},
+
+{id:'visitor-log', group:'Visitors and outsiders', title:'Visitor log: record every visit, check out on leaving', status:'In use',
+ sum:'Every visitor is registered (5B) and checked out in the Visitor Log when they leave.',
+ purpose:'To keep a proper record of all visitors, parents, outsiders, scheduled appointments, gate passes and parcels for school safety, security and administration. All visitors must be properly registered before being allowed to proceed inside the school.',
+ meta:{who:'Reception / front desk', when:'Every visitor, on arrival and departure', uses:'Menu Lookup > Track Visitor (Visitor Log)', done:'Visitor checked out; record closed'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Visitor arrives at reception'},
+  {t:'s', n:'1', b:'Register the visitor', rec:1, x:'Add Visitor (5B). Entry shows in the Visitor Log.'},
+  {t:'s', n:'2', b:'Visitor leaves: open the Visitor Log', x:'Locate the visitor’s entry.'},
+  {t:'s', n:'3', b:'Check out', rec:1, x:'Record departure time; collect the visitor pass.'},
+  {t:'d', q:'4. Any entries still open?', yes:{x:'Follow up and close them.'}, no:{x:'Go to finish.'}},
+  {t:'e', x:'Record closed'}]}],
+ steps:[
+  ['Register on arrival', 'Every visitor, parent or outsider is registered at reception with Add Visitor (5B) before going inside.'],
+  ['Open the Visitor Log', 'When the visitor leaves, open the Visitor Log (Menu Lookup > Track Visitor) and locate the visitor’s entry.'],
+  ['Check out', 'Record the departure time with the checkout option and collect the visitor pass, if issued.'],
+  ['Close the record', 'Make sure the record is properly closed. Review the log regularly so no entries stay open.']],
+ done:'Done when the visitor is checked out and the record is closed.',
+ guide:['Every visitor must be registered at the school reception.','No unauthorized visitor may enter the school premises.','Confirm the purpose of the visit before granting access.','Inform the concerned employee or department.','Visitors must not enter classrooms without authorization.','Keep accurate arrival and departure records.','Keep visitor information confidential.','Review the visitor log regularly so no entries stay open.','<b>All visitors must be properly registered before being allowed to proceed inside the school.</b>'],
+ extras:['guide']},
+
+{id:'visitor-add', group:'Visitors and outsiders', title:'Add visitor: how to fill', status:'In use',
+ sum:'Track Visitor > Add New Record; complete all * fields; inform the employee; save.',
+ purpose:'Every visitor is registered in the School App before entering, and the concerned employee is informed.',
+ meta:{who:'Reception / front desk', when:'Every visitor, on arrival', uses:'Menu Lookup > Track Visitor > Add New Record', done:'Record saved and showing in the Visitor Log'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Visitor arrives at reception'},
+  {t:'s', n:'1', b:'Open Track Visitor', x:'Menu Lookup > Track Visitor > Add New Record.'},
+  {t:'s', n:'2', b:'Fill out Add Visitors', rec:1, x:'Visitor Type: Outsider, Parcel, etc. Search by mobile no.; complete all * fields.'},
+  {t:'d', q:'3. Purpose confirmed and employee informed?', yes:{x:'Save; check the entry is in the Visitor Log. Visitor may proceed.'}, no:{x:'Do not allow entry until confirmed.', back:'Back to step 3'}},
+  {t:'e', x:'Visitor registered; check out on leaving (5A)'}]}],
+ steps:[
+  ['Open the School App', 'Log in with your staff credentials, click Menu Lookup, search for “Track Visitor” and click Add New Record. The Add Visitors window opens.'],
+  ['Fill out the details', 'Search by the visitor’s mobile number to check for an existing record, then complete every field marked * (see the table). For a delivery, choose the <b>Parcel</b> option.'],
+  ['Review and save', 'Verify the visitor’s name and contact, confirm the purpose of the visit and the person to meet, and inform that employee before the visitor proceeds. Complete all mandatory fields, save, and check the entry appears in the Visitor Log.'],
+  ['When the visitor leaves', 'Check them out in the Visitor Log (5A).']],
+ done:'Done when the record is saved and shows in the Visitor Log.',
+ table:{title:'Add Visitors fields (* = mandatory)', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'Add Visitors form', alt:'Add Visitors form with Visitor Type, Pass Number, Full Name, Mobile No, Address, Purpose, To Meet, Name, No Of Visitor and Time In'}, head:['Field','Instructions'], rows:[
+  ['Visitor Type*','e.g. Outsider, or <b>Parcel</b> for a delivery.'],
+  ['Search By Mobile No.','Check for an existing record.'],
+  ['Pass Number*','Verify the assigned pass number.'],
+  ['Full Name* / Mobile No.*','Complete name and contact number.'],
+  ['Email / Vehicle Number','If available / if applicable.'],
+  ['Address*','Visitor’s address.'],
+  ['Country / State / City / Pin Code','Select; enter postal code.'],
+  ['Phone Enquiry','Details of a phone enquiry, if any.'],
+  ['Upload Files / Click Photo','Documents or photo, if required by policy.'],
+  ['Purpose*','Purpose of the visit.'],
+  ['To Meet* / Name*','Category and name of the person to meet; Add More for more than one.'],
+  ['No. of Visitor*','Total number of visitors.'],
+  ['Time In*','Verify actual arrival date and time.'],
+  ['Remarks','Any additional information.']]},
+ extras:['table']},
+
+{id:'logs-today', group:'Daily logs', title:'Today’s logs: check the day’s submissions', status:'In use',
+ sum:'Review what was submitted today and follow up on missing logs.',
+ purpose:'To create, maintain, submit and review daily logs, employee observations, student observations, duty reports, checklists and other records through the School App. Today’s Logs shows the logs and observations submitted during the current day, and always holds the latest forms: when a new log form is generated (6C), it appears under Today’s Logs.',
+ meta:{who:'Coordinators and designated supervisors', when:'Every school day', uses:'School app: Daily Logs > Today’s Logs', done:'All assigned logs submitted for the day'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Open the School App'},
+  {t:'s', n:'1', b:'Daily Logs > Today’s Logs', x:''},
+  {t:'s', n:'2', b:'Review submitted logs and observations', x:'Latest forms, including newly created ones.'},
+  {t:'d', q:'3. Has every required employee submitted?', yes:{x:'Go to finish.'}, no:{x:'Follow up on missing or incomplete logs.', back:'Rejoins at finish'}},
+  {t:'e', x:'Day’s logs complete'}]}],
+ steps:[
+  ['Open Today’s Logs', 'Open the School App, go to the Daily Logs section and click Today’s Logs. The section has four tabs: Today’s Logs, Fill a Log, Create a Log and Review.'],
+  ['Review', 'Review the logs and observations submitted today. Today’s Logs always shows the latest forms; a newly generated form appears here.'],
+  ['Check who submitted', 'Check whether the required employees have submitted their assigned logs.'],
+  ['Follow up', 'Follow up with employees about missing or incomplete logs.']],
+ done:'Done when every required log for the day is submitted.',
+ table:{title:'Daily logs: complete workflow', head:['#','Step'], rows:[
+  ['1','Identify the need for a new log'],
+  ['2','Open Manage Observations Category (6C)'],
+  ['3','Add New Record or Copy Category & Form'],
+  ['4','Create and design the form; save and verify it'],
+  ['5','Inform the concerned employees'],
+  ['6','Employee: My Info > Observations > Add a new observation (6B)'],
+  ['7','Select the category; complete and submit the form'],
+  ['8','Review submitted logs (6A, 6D)'],
+  ['9','Follow up on missing or incomplete logs']]},
+ guide:['All employees must complete their assigned logs regularly.','Daily logs must be completed on the same day.','Select the correct observation category before entering information.','All information must be accurate, factual and professional.','Complete all mandatory fields before submitting.','Attach supporting evidence wherever required.','Coordinators and designated supervisors must regularly review submitted logs.','Missing or incomplete logs must be brought to the attention of the concerned employee.','Maintain employee and student confidentiality.','Do not delete, archive or modify existing observation forms without authorization.','<b>Creating, filling and reviewing daily logs is an essential part of employee accountability and school documentation.</b>'],
+ extras:['table','guide']},
+
+{id:'logs-fill', group:'Daily logs', title:'Fill a log: submit an observation form', status:'In use',
+ sum:'My Info > Observations > Add a new observation; pick the category, fill, submit.',
+ purpose:'Every employee submits their assigned logs and observations in the School App, in the correct category, the same day.',
+ meta:{who:'All employees, for their assigned logs', when:'Daily logs: the same day', uses:'School app: profile > My Info > Observations', done:'Observation recorded'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Log in with staff credentials'},
+  {t:'s', n:'1', b:'Profile > My Info', x:''},
+  {t:'s', n:'2', b:'Observations > Add a new observation', x:''},
+  {t:'s', n:'3', b:'Select the observation category', x:'The form for your assigned duty.'},
+  {t:'s', n:'4', b:'Complete the form', x:'All * fields; attach evidence if required.'},
+  {t:'s', n:'5', b:'Verify, save or submit', rec:1, x:'Check it was recorded.'},
+  {t:'e', x:'Observation recorded'}]}],
+ steps:[
+  ['Open My Info', 'Log in with your staff credentials, click your profile and click “My Info”.'],
+  ['Open Observations', 'Click the “Observations” tab, then “Add a new observation”.'],
+  ['Select the category', 'Select the observation category for your assigned responsibility (see the table). Make sure the correct form is selected.'],
+  ['Complete the form', 'Enter all required information. Employee Daily Log: duties for each period, activities during breaks, assigned responsibilities. Exam Readiness Form (coordinators): grade(s) coordinated, whether the final exam schedule is prepared and shared with parents/students and the date, whether the syllabus is shared and the date, then the remaining sections.'],
+  ['Review and submit', 'Complete all fields marked with a red *, verify the information, attach supporting documents or photos where required, save or submit, and check the observation was recorded.']],
+ done:'Done when the observation shows as recorded.',
+ table:{title:'Observation categories', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'1. Profile > My Info', alt:'Profile card with the My Info link'}, img2:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'2. Observations tab > Add a new observation', alt:'My Info with the Observations tab and Add a new observation box'}, head:['Category','For'], rows:[
+  ['Employee Daily Log','Employee'],
+  ['Employee Review / Classroom Observation Report','Employee'],
+  ['Extra Duty Log','Employee'],
+  ['Pre-Trip Inspection Log','Employee'],
+  ['Post-Trip Bus Checking Log','Employee'],
+  ['Daily School Bus Transportation Log','Employee'],
+  ['Parent Concern Form','Employee'],
+  ['Exam Readiness Form – Coordinators','Employee'],
+  ['Student Pending Work','Student'],
+  ['Incident Report','Student'],
+  ['Student Behaviour Report','Student'],
+  ['Bus Incident Report','Student'],
+  ['Uniform Report','Student'],
+  ['Late Arrival Report','Student'],
+  ['PTM / PCM','Student']]},
+ table2:{title:'Examples', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'3. Employee Daily Log', alt:'Add Observation with category Employee Daily Log and a box for each period'}, img2:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'4. Exam Readiness Form – Coordinators', alt:'Add Observation with category Exam Readiness Form, grade coordinated and exam schedule questions'}, head:['Form','What to enter'], rows:[
+  ['A. Employee Daily Log','Duties performed in each period; activities during breaks; assigned responsibilities. Complete all sections that apply.'],
+  ['B. Exam Readiness Form – Coordinators','Grade(s) coordinated; final exam schedule prepared?; shared with parents/students? and date; syllabus shared? and date; remaining sections.']]},
+ extras:['table','table2']},
+
+{id:'logs-create', group:'Daily logs', title:'Create a log: generate a new observation form', status:'In use',
+ sum:'Manage Observations Category: add or copy a category, then Create Form.',
+ purpose:'New logs and observation forms are set up correctly, tested, and made available to the right employees. Do not delete any category or data without authorization from school management.',
+ meta:{who:'Authorized administrators and coordinators', when:'A new log is needed', uses:'Menu Lookup > Manage Observations Category', done:'Form saved, tested and employees informed'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Need for a new log'},
+  {t:'s', n:'1', b:'Open Manage Observations Category', x:'Menu Lookup.'},
+  {t:'d', q:'2. Does a similar category and form exist?', yes:{x:'<b>Copy Category & Form</b>.'}, no:{x:'<b>Add New Record</b>.'}},
+  {t:'s', n:'3', b:'Set up the category', x:'Name; Category For: Employee or Student.'},
+  {t:'s', n:'4', b:'Create Form', x:'Questions, sections; mark essentials mandatory.'},
+  {t:'s', n:'5', b:'Save, verify and test', rec:1, x:'It now shows under Today’s Logs; inform the employees.'},
+  {t:'e', x:'Form ready for use'}]}],
+ steps:[
+  ['Open Manage Observations Category', 'Open the School App, click Menu Lookup and search for “Manage Observations Category”.'],
+  ['Create a new category', 'Option A, Add New Record: an entirely new category and form. Option B, Copy Category & Form: when a similar category and form already exist.'],
+  ['Set up the category', 'Enter a clear Category Name, select Category For (Employee or Student), and check Form Created and Status.'],
+  ['Design the form', 'Find the new category and click Create Form in the Action column. Add the questions, instructions and sections the department or duty needs, mark essential questions mandatory and choose suitable response fields.'],
+  ['Save and verify', 'Review the title and category, check all questions and mandatory fields, save, open the form to check layout and function, make sure the intended employees can see it, and test it before regular use. Once saved, the new form appears under Today’s Logs (6A).'],
+  ['Manage existing categories', 'Use Edit, Create Form, Archive, Delete Data, Delete, Copy Category & Form and Show List (see the table). Do not delete any category or existing data without authorization from school management.']],
+ done:'Done when the form is saved, tested and the concerned employees are informed.',
+ table:{title:'Category setup and actions', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'5. Manage Observations Category', alt:'Manage Observations Category list with Add New Record, Copy Category & form, and Edit, Create Form, Archive, Delete actions'}, head:['Item','Use'], rows:[
+  ['Category Name','A clear, relevant name for the form.'],
+  ['Category For','Employee or Student.'],
+  ['Form Created','Yes/No: whether a form exists.'],
+  ['Status','Archived or unarchived.'],
+  ['Edit','Change category details.'],
+  ['Create Form','Create or configure the form.'],
+  ['Archive','Category no longer in regular use.'],
+  ['Delete Data / Delete','Delete data or the category: <b>only with management’s authorization</b>.'],
+  ['Copy Category & Form','Duplicate for a similar need.'],
+  ['Show List','Show categories by filter and status.']]},
+ table2:{title:'Suggested form fields', head:['Field type','Purpose'], rows:[
+  ['Text Field','Short answers, names and details'],
+  ['Description Box','Detailed observations or remarks'],
+  ['Yes / No Options','Confirm a task is done'],
+  ['Date Field','Dates'],
+  ['Time Field','Timings'],
+  ['Multiple Choice','Select applicable responses'],
+  ['Checklist','Verify assigned responsibilities'],
+  ['File Upload','Supporting documents or photos']]},
+ extras:['table','table2']},
+
+{id:'logs-review', group:'Daily logs', title:'Review: employee observation forms', status:'In use',
+ sum:'Observation Report: filter, choose fields, check submissions, follow up.',
+ purpose:'To review, verify and monitor observation forms, daily logs, inspection reports and other records that employees submit through the School App.',
+ meta:{who:'Coordinators, department heads, designated supervisors', when:'Regularly; daily forms each day', uses:'Menu Lookup > Observation Report', done:'Report checked; gaps followed up and reported'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Menu Lookup > Observation Report'},
+  {t:'s', n:'1', b:'Set Filter Criteria', x:'Category For*, Category Name*, Department, From/To.'},
+  {t:'s', n:'2', b:'Tick fields under Include in Report; Show List', x:''},
+  {t:'s', n:'3', b:'Review the report', x:'Who submitted, date/time, details, photos.'},
+  {t:'d', q:'4. Missing, incomplete or incorrect?', yes:{x:'List them; inform the employees; ask for an explanation.'}, no:{x:'Go to step 5.'}},
+  {t:'s', n:'5', b:'Report and keep the record', rec:1, x:'Discrepancies to coordinator/department head; safety concerns to management at once.'},
+  {t:'e', x:'Review complete'}]}],
+ steps:[
+  ['Open the Observation Report', 'Log in with your staff credentials, click Menu Lookup, search for “Observation Report” and open it.'],
+  ['Select the filter criteria', 'Choose Category For (Employee), Category Name (the form), Department, and the From/To dates. Use Role Name, Field Name and Field Value only if needed (see the table).'],
+  ['Choose what to include', 'Under “Include in Report”, tick the fields you need. For the Pre-Trip Inspection Log: employee no. and name, department, date and time, bus number, unit and plate number, route AM/PM, fuel fill-up date, litres on fuel tank screen and its picture, fuel tank key return time, documents and engine compartment inspections. Fields depend on the category. Click Show List.'],
+  ['Review the report', 'Check which employees submitted and when, review the information, and verify photos and documents. Find missing, incomplete or incorrect entries and cross-check against the list of employees who must complete the form.'],
+  ['Follow up and report', 'List employees who have not submitted, inform them about missing or incomplete submissions and ask for an explanation where needed. Report discrepancies to the concerned coordinator or department head, keep the report for administrative review, and make sure corrective action is taken.']],
+ done:'Done when every required form is checked and gaps are followed up and reported.',
+ table:{title:'Filter criteria', img:{src:'data:image/png;base64,[EMBEDDED DATA]', cap:'Observation Report: filters and Include in Report', alt:'Observation Report filter criteria with Category For Employee, Category Name Pre-Trip Inspection Log, Department Transportation, From and To dates, Show List, and Include in Report checkboxes'}, head:['Field','Instructions'], rows:[
+  ['Category For*','Employee, to review employee forms.'],
+  ['Category Name*','The form, e.g. Pre-Trip Inspection Log, Employee Daily Log, Exam Readiness Form.'],
+  ['Department','e.g. Transportation, Office Administration, Academics.'],
+  ['Role Name','Specific roles, if required.'],
+  ['From / To','Start and end dates of the report.'],
+  ['Field Name','A particular field, otherwise Any.'],
+  ['Field Value','Values separated by commas, if applicable.'],
+  ['Sort By','e.g. Employee Order Ascending.'],
+  ['Show List','Generate the report.']]},
+ guide:['Review daily observation forms regularly.','Select the correct observation category, department and date range.','Verify all mandatory information submitted by employees.','Report any safety-related concerns immediately to management.','Maintain confidentiality of employee records.','Make sure employees complete their assigned logs within the required timeframe.','<b>All assigned observation forms must be regularly reviewed to ensure employee accountability and compliance with school protocols.</b>'],
+ extras:['table','guide']},
+
+{id:'visitor-call', group:'Messages and calls', title:'Communication: visitor or call', status:'In use',
+ sum:'Log every visitor or call against the parent and student.',
+ purpose:'Every visitor and every call is logged at the desk and linked to the parent and student, so the outcome shows on the student record.',
+ meta:{who:'Front desk', when:'Each visitor or call', uses:'Communication screen, student record', done:'Log closed with the outcome'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Visitor arrives or parent calls'},
+  {t:'s', b:'Desk logs it', rec:1, x:'Linked to the parent and student.'},
+  {t:'d', q:'Settled at the desk?', yes:{x:'Go to log closed.'}, no:{x:'The request goes to the right department.', back:'Rejoins at log closed'}},
+  {t:'s', b:'Log closed with the outcome', rec:1, x:''},
+  {t:'e', x:'Visible on the student record'}]}],
+ steps:[
+  ['Log the visit or call', 'Record it at the desk and link it to the parent and the student.'],
+  ['Settle it if you can', 'If the desk can resolve it, close the log with the outcome.'],
+  ['Otherwise pass it on', 'Send the request to the right department, then close the log with the outcome once it is handled.']],
+ done:'Done when the log is closed and the outcome is visible on the student record.'},
+
+{id:'admissions', group:'Students and families', title:'Admissions: new student', status:'In use',
+ sum:'From admission form to student record and portal access.',
+ purpose:'A new student is admitted only with complete documents, and leaves the process with a class, bus, fee plan and an open portal.',
+ meta:{who:'Office, parent', when:'Each new application', uses:'Admission form, student record', done:'Student record made; portal opens'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Parent submits admission form'},
+  {t:'s', b:'Office checks documents', x:''},
+  {t:'d', q:'Documents complete?', yes:{x:'Go on.'}, no:{x:'Office asks the parent for the missing papers.', back:'Back to document check'}},
+  {t:'s', b:'Assign class, bus and fee plan', rec:1, x:''},
+  {t:'e', x:'Student record made; portal opens'}]}],
+ steps:[
+  ['Receive the form', 'The parent submits the admission form.'],
+  ['Check the documents', 'The office checks every required document. If any are missing, ask the parent for them and check again.'],
+  ['Assign class, bus and fee plan', 'Once documents are complete, set the class, bus and fee plan.'],
+  ['Open the record', 'The student record is made and the parent portal opens.']],
+ done:'Done when the student record exists and the portal is open.'},
+
+{id:'attendance', group:'Students and families', title:'Daily attendance: bus and class cross-check', status:'In use',
+ sum:'Bus and class attendance matched by 10:00 am every day.',
+ purpose:'Bus and class attendance are compared every morning so every student is accounted for, and any mismatch is found and fixed.',
+ meta:{who:'Drivers, teachers, office', when:'Every school day by 10:00 am', uses:'Attendance screens', done:'Day’s attendance confirmed'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Driver marks bus attendance'},
+  {t:'s', b:'Teacher marks class by 9:45 am', rec:1, x:''},
+  {t:'d', q:'Bus and class match?', yes:{x:'Go on.'}, no:{x:'10:00 am list to office; student found, record fixed.', back:'Back to class attendance'}},
+  {t:'s', b:'Day’s attendance confirmed', rec:1, x:''},
+  {t:'e', x:'Office and parents see it'}]}],
+ steps:[
+  ['Bus attendance', 'Drivers mark bus attendance.'],
+  ['Class attendance by 9:45 am', 'Teachers mark class attendance by 9:45 am.'],
+  ['Cross-check', 'The system compares bus and class. Any mismatch goes to the office on the 10:00 am list; the office finds the student and fixes the record.'],
+  ['Confirm', 'The day’s attendance is confirmed and the office and parents can see it.']],
+ done:'Done when bus and class match and the day is confirmed.'},
+
+{id:'ptm', group:'Students and families', title:'Parent-teacher meeting booking', status:'In use',
+ sum:'Parents book 15-minute slots; siblings back to back.',
+ purpose:'Parents book their own meeting slots in the portal, siblings are kept back to back, and teachers get printed timetables.',
+ meta:{who:'Admin, parents, teachers', when:'Each meeting round', uses:'Portal: Menu tab, then PCM', done:'Timetables printed'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Admin opens dates and slots per grade'},
+  {t:'s', b:'Parent picks a 15-min slot in the portal', x:''},
+  {t:'d', q:'Slot still free?', yes:{x:'Go on.'}, no:{x:'Slot is closed; parent picks another.', back:'Back to pick a slot'}},
+  {t:'s', b:'Booked, shown approved', rec:1, x:'Siblings back to back.'},
+  {t:'e', x:'Teacher closes booking; timetables print'}]}],
+ steps:[
+  ['Open the slots', 'Admin opens meeting dates and slots for each grade.'],
+  ['Parent books', 'The parent picks a 15-minute slot in the portal. If it has just been taken, they pick another.'],
+  ['Confirm', 'The booking shows as approved. Siblings are booked back to back.'],
+  ['Close', 'The teacher closes booking and the timetables print.']],
+ done:'Done when booking is closed and timetables are printed.'},
+
+{id:'fees', group:'Accounts and staff', title:'Accounts: fee collection', status:'Draft to confirm',
+ sum:'Fee plan, invoice, reminder, receipt and overdue follow-up.',
+ purpose:'Every student’s fees are invoiced, reminded and receipted, and overdue accounts are flagged for the office to follow up.',
+ meta:{who:'Accounts office', when:'Each fee cycle', uses:'Fee plan, ledger, Accounts reports', done:'Receipt issued; ledger updated'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Fee plan set for the student'},
+  {t:'s', b:'Invoice and reminder go to the parent', x:''},
+  {t:'d', q:'Paid by due date?', yes:{x:'Go on.'}, no:{x:'Flagged overdue; office follows up.', back:'Back to invoice and reminder'}},
+  {t:'s', b:'Receipt issued; ledger updated', rec:1, x:''},
+  {t:'e', x:'Shows in Accounts reports'}]}],
+ steps:[
+  ['Set the fee plan', 'Each student has a fee plan.'],
+  ['Invoice and remind', 'The invoice and reminder go to the parent.'],
+  ['Check payment', 'If not paid by the due date, it is flagged overdue and the office follows up.'],
+  ['Receipt', 'When paid, the receipt is issued and the ledger is updated; it shows in Accounts reports.']],
+ done:'Done when the payment is receipted and shows in Accounts reports.'},
+
+{id:'hiring', group:'Accounts and staff', title:'Human resources: hiring to payroll', status:'Draft to confirm',
+ sum:'From vacancy to employee record, training and payroll.',
+ purpose:'Each vacancy is filled through interview and offer, and the new employee is set up with a record, training and timesheets that feed payroll.',
+ meta:{who:'HR, hiring lead', when:'Each vacancy', uses:'Employee record, timesheets', done:'Timesheets feed payroll'},
+ routes:[{let:'', title:'', sub:'', nodes:[
+  {t:'start', x:'Vacancy posted; applications in'},
+  {t:'s', b:'Interview and selection', x:''},
+  {t:'d', q:'Offer accepted?', yes:{x:'Go on.'}, no:{x:'Move to the next candidate.', back:'Back to interview'}},
+  {t:'s', b:'Employee record made; training set', rec:1, x:''},
+  {t:'e', x:'Timesheets feed payroll'}]}],
+ steps:[
+  ['Post the vacancy', 'Post it and collect applications.'],
+  ['Interview and select', 'Interview and choose a candidate, then make the offer. If it is declined, move to the next candidate.'],
+  ['Set up the employee', 'Make the employee record and set their training.'],
+  ['Payroll', 'Timesheets feed payroll.']],
+ done:'Done when the new employee’s timesheets feed payroll.'}
+];
+
+/* ===== RENDERING ===== */
+const br = (b, l) => b ? `<div class="${b.rec ? 'r' : ''}"><span class="yn">${l}</span>${b.x}${b.back ? `<span class="back">↺ ${b.back}</span>` : ''}</div>` : '';
+const node = n => {
+ if (n.t === 'start') return `<li class="start">${n.x}</li>`;
+ if (n.t === 'e') return `<li class="e">${n.x}</li>`;
+ if (n.t === 's') return `<li class="s${n.rec ? ' r' : ''}">${n.n ? `<span class="n">${n.n}</span>` : ''}<b>${n.b}</b>${n.x}${n.tag ? `<br><span class="tag m">${n.tag}</span>` : ''}</li>`;
+ if (n.t === 'd') return `<li class="d"><div class="q"><b>${n.q}</b></div><div class="br">${n.noFirst ? br(n.no, n.nl || 'No') + br(n.yes, n.yl || 'Yes') : br(n.yes, n.yl || 'Yes') + br(n.no, n.nl || 'No')}</div></li>`;
+ if (n.t === 'sw') return `<li class="d"><div class="q"><b>${n.q}</b></div><ul class="sw">${n.rows.map(r => `<li><b>${r[0]}</b></li>`).join('')}</ul>${n.x ? `<p class="note" style="margin-top:8px">${n.x}</p>` : ''}</li>`;
+ return '';
+};
+const flow = r => `<ol class="flow">${r.nodes.map(node).join('')}</ol>`;
+const route = r => `<article class="route"><div class="rh"><span class="let">${r.let}</span><h4>${r.title}</h4><p>${r.sub}</p></div>${flow(r)}</article>`;
+const msgs = () => `<div class="lbl">Default parent messages</div><div class="two">${MSGS.map(m => `<div class="msg"><h4>${m.title} <span>${m.tag}</span></h4><p class="use">${m.use}</p><blockquote id="${m.id}">${m.text}</blockquote><button class="copy" type="button" data-t="${m.id}">Copy</button></div>`).join('')}</div>`;
+const inq = (s) => `<div class="lbl">${s.id === 'phone-calls' ? 'E. ' : ''}Advice by inquiry type</div>${s.id === 'phone-calls' ? '<p class="note" style="margin:0 0 10px">When you speak with a parent (A, after no reply; B1; any follow-up), find what the call is about and give this advice. Same guidance as SOP 1A.</p>' : ''}<ol class="inq">${INQ.map(r => `<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ol><p class="note">If the inquiry was forwarded to a coordinator, teacher or supervisor, follow up until the parent has a reply or action is taken.</p>`;
+const proc = s => `<div class="lbl">Written process</div><ol class="proc">${s.steps.map(p => `<li><strong>${p[0]}</strong>${p[1]}</li>`).join('')}</ol><p class="done">${s.done}</p>`;
+const meta = m => `<dl class="meta">${[['Who', m.who], ['When', m.when], ['Uses', m.uses], ['Finished when', m.done]].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`;
+
+const tbl = t => `<div class="pb"></div><div class="${t.img ? (t.img.wide ? 'tw wide' : 'tw') : ''}"><div><div class="lbl">${t.title}</div><div class="scroll"><table class="rev fg stack"><thead><tr>${t.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${t.head[i]}">${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>${t.img ? `<figure class="shot"><div class="lbl">${t.img.cap}</div><img src="${t.img.src}" alt="${t.img.alt}">${t.img2 ? `<div class="lbl" style="margin-top:10px">${t.img2.cap}</div><img src="${t.img2.src}" alt="${t.img2.alt}">` : ''}</figure>` : ''}</div>`;
+const SIGN = '<div class="sign"><span>Reviewed by:<span></span></span><span>Date:<span></span></span></div>';
+const SOPBY = Object.fromEntries(SOPS.map(x => [x.id, x]));
+const ITEMS = [];
+MODULES.forEach((m, mi) => m.subs.forEach((sb, si) => { if (sb[1] && SOPBY[sb[1]]) ITEMS.push({code: `${mi + 1}${L[si]}`, name: sb[0], s: SOPBY[sb[1]], mi}); }));
+const codeOf = id => (ITEMS.find(it => it.s.id === id) || {}).code;
+const sopHtml = it => {
+ const s = it.s, multi = s.routes.length > 1;
+ const body = multi
+  ? `<div class="lbl fl">Flowchart</div><div class="routes" style="--n:${s.routes.length}">${s.routes.map(route).join('')}</div><div class="pb"></div>${proc(s)}`
+  : `<div class="solo"><div class="flowcol"><div class="lbl">Flowchart</div>${flow(s.routes[0])}</div><div>${proc(s)}${SIGN}</div></div>`;
+ const ex = (s.extras || []).map(e => e === 'messages' ? msgs() : e === 'table' ? tbl(s.table) : e === 'table2' ? tbl(s.table2) : e === 'guide' ? `<div class="lbl">Important guidelines</div><ul class="gl">${s.guide.map(g => `<li>${g}</li>`).join('')}</ul>` : inq(s)).join('');
+ return `<section class="sop band${multi ? ' multi' : ''}" id="sop-${it.code.toLowerCase()}" aria-labelledby="h-${s.id}"><div class="wrap">
+  <div class="sh"><span class="big">${it.code}</span><div><h2 id="h-${s.id}">${it.name}${s.status !== 'In use' ? ` <span class="st dr">${s.status}</span>` : ''}</h2><p class="kt">${MODULES[it.mi].title}: ${s.title}</p>${appLink(it.mi)}<p class="sub">${s.purpose}</p></div>${meta(s.meta)}</div>
+  ${body}${ex}
+  ${multi ? SIGN : ''}
+ </div></section>`;
+};
+const INAPP = (() => { try { return window.self !== window.parent && !!window.parent.document.getElementById('sopFrame'); } catch (e) { return false; } })();
+const appLink = mi => INAPP && MODULES[mi].app ? `<a class="applink" href="../index.html#${MODULES[mi].app}" target="_parent" data-app="${MODULES[mi].app}">Open this screen in the app ↗</a>` : '';
+document.addEventListener('click', e => { const a = e.target.closest('a[data-app]'); if (!a) return; try { window.parent.location.hash = a.dataset.app; e.preventDefault(); } catch (_) {} });
+const subRow = (m, mi) => (sb, si) => {
+ const code = `${mi + 1}${L[si]}`, s = sb[1] && SOPBY[sb[1]];
+ return s ? `<li><a href="#sop-${code.toLowerCase()}"><span class="no">${code}</span><b>${sb[0]}${s.status !== 'In use' ? '<span class="st dr">Draft</span>' : ''}</b><span class="ds">${s.sum}</span></a></li>`
+  : `<li class="todo"><div><span class="no">${code}</span><b>${sb[0]}</b><span class="ds">Not added yet</span></div></li>`;
+};
+const modHtml = (m, mi) => `<section class="mod band" id="mod-${mi + 1}"><div class="wrap">
+ <div class="sh"><span class="big">${mi + 1}</span><div><h2>${m.title}</h2><p class="sub">${m.sum}</p>${appLink(mi)}</div></div>
+ <ol class="msubs">${m.subs.map(subRow(m, mi)).join('')}</ol></div></section>`;
+
+document.getElementById('sys').innerHTML = SYS.map((x, i) => `<li class="${i === 5 ? 'ai' : ''}"><b>${i + 1}</b><span>${x[0]}${x[1] ? `<br><small style="font-size:13px;opacity:.8">${x[1]}</small>` : ''}</span></li>`).join('');
+document.getElementById('toc').innerHTML = MODULES.map((m, mi) => `<div><h3><a href="#mod-${mi + 1}" style="text-decoration:none">${mi + 1}. ${m.title}</a></h3><ol>${m.subs.map(subRow(m, mi)).join('')}</ol></div>`).join('');
+document.getElementById('nav').innerHTML += MODULES.map((m, mi) => `<a href="#mod-${mi + 1}">${mi + 1}. ${m.title}</a>`).join('') + '<a href="#revisions">Revisions</a>';
+document.getElementById('sops').innerHTML = MODULES.map((m, mi) => modHtml(m, mi) + ITEMS.filter(it => it.mi === mi).map(sopHtml).join('')).join('');
+document.getElementById('rev').innerHTML = REV.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+for (const b of document.querySelectorAll('.copy')) {
+ b.addEventListener('click', async () => {
+  const t = document.getElementById(b.dataset.t).innerText;
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; }
+  catch (e) { b.textContent = 'Select text to copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+ });
+}
+}
+
+// Jump to the anchor after the page is built (e.g. opened from the app at #mod-1 or #sop-1a)
+window.addEventListener('load', () => { const id = new URLSearchParams(location.search).get('at') || location.hash.slice(1); const h = id && document.getElementById(id); if (h) { const n = document.querySelector('nav.top'); window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - (n ? n.offsetHeight : 0)); } });
+</script>
+</body>
+</html>

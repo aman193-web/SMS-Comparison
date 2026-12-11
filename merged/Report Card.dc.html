@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="vendor/fonts.css"><script src="vendor/react.js"></script><script src="vendor/react-dom.js"></script><script src="./support.js"></script>
+</head>
+<body>
+<template data-ds-template><x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/base.css">
+  <style>a{color:var(--foreground)}a:hover{color:var(--muted-foreground)}</style>
+</helmet>
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0;font-family:var(--font-sans, Geist, sans-serif);color:var(--foreground)">
+  <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden">
+    <div style="padding:16px;display:flex;flex-direction:column;gap:14px;background:var(--card)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600"><img src="icons/sliders-horizontal.svg" alt="" style="width:16px;height:16px">Filters</span><button onClick="{{ reset }}" style="height:28px;padding:0 10px;border-radius:6px;border:0;background:transparent;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;color:var(--muted-foreground)" style-hover="background:var(--accent);color:var(--foreground)"><img src="icons/rotate-ccw.svg" alt="" style="width:14px;height:14px">Reset</button></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted-foreground);font-weight:500;min-width:0">Class<select value="{{ cls }}" onChange="{{ setCls }}" style="height:36px;border-radius:8px;border:1px solid var(--input, var(--border));background:var(--card);padding:0 10px;font-size:14px;color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.04);width:100%;box-sizing:border-box"><sc-for list="{{ clsOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted-foreground);font-weight:500;min-width:0">Reporting period<select value="{{ per }}" onChange="{{ setPer }}" style="height:36px;border-radius:8px;border:1px solid var(--input, var(--border));background:var(--card);padding:0 10px;font-size:14px;color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.04);width:100%;box-sizing:border-box"><sc-for list="{{ perOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+        <sc-if value="{{ fmtLocked }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted-foreground);font-weight:500;min-width:0">Format<div title="Set by the student’s grade" style="height:36px;border-radius:8px;border:1px solid var(--border);background:var(--muted);padding:0 10px;font-size:14px;color:var(--foreground);display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;font-weight:400"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ fmtLockLabel }}</span><img src="icons/lock.svg" alt="Locked" style="width:14px;height:14px;opacity:.55;flex:none"></div></div></sc-if>
+        <sc-if value="{{ fmtMulti }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted-foreground);font-weight:500;min-width:0">Format<select value="{{ fmt }}" onChange="{{ setFmt }}" style="height:36px;border-radius:8px;border:1px solid var(--input, var(--border));background:var(--card);padding:0 10px;font-size:14px;color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.04);width:100%;box-sizing:border-box"><sc-for list="{{ fmtPills }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label></sc-if>
+        <sc-if value="{{ provPick }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted-foreground);font-weight:500;min-width:0">Province / state template<select value="{{ prov }}" onChange="{{ setProv }}" style="height:36px;border-radius:8px;border:1px solid var(--input, var(--border));background:var(--card);padding:0 10px;font-size:14px;color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.04);width:100%;box-sizing:border-box"><sc-for list="{{ provOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label></sc-if>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted-foreground);font-weight:500;min-width:0">Grading scale<select value="{{ scale }}" onChange="{{ setScale }}" style="height:36px;border-radius:8px;border:1px solid var(--input, var(--border));background:var(--card);padding:0 10px;font-size:14px;color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.04);width:100%;box-sizing:border-box"><sc-for list="{{ scaleOpts }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+        <sc-if value="{{ isMarks }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted-foreground);font-weight:500;min-width:0">Marks out of<input type="number" min="1" value="{{ out }}" onChange="{{ setOut }}" style="height:36px;border-radius:8px;border:1px solid var(--input, var(--border));background:var(--card);padding:0 10px;font-size:14px;color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.04);width:100%;box-sizing:border-box"></label></sc-if>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border)"><span style="font-size:12px;color:var(--muted-foreground);font-weight:500;margin-right:4px">Include</span><sc-for list="{{ toggles }}" as="t" hint-placeholder-count="3"><label style="display:inline-flex;gap:8px;align-items:center;cursor:pointer;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--border);font-size:13px;font-weight:500;background:var(--card)" style-hover="background:var(--accent)"><input type="checkbox" checked="{{ t.on }}" onChange="{{ t.tog }}" style="margin:0;accent-color:var(--primary)">{{ t.l }}</label></sc-for></div>
+      <sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:8px;padding:14px;border:1px dashed var(--border);border-radius:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-weight:600;font-size:13px">Custom scale · bands from highest to lowest</b><button onClick="{{ addBand }}" style="height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--border);background:var(--card);font-size:12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;color:var(--foreground)"><img src="icons/plus.svg" alt="" style="width:14px;height:14px">Add band</button></div>
+          <div style="display:grid;grid-template-columns:90px 130px minmax(0,1fr) 28px;gap:6px;font-size:11px;color:var(--muted-foreground);font-weight:500"><span>Min %</span><span>Label</span><span>Descriptor</span><span></span></div>
+          <sc-for list="{{ custRows }}" as="b" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:90px 130px minmax(0,1fr) 28px;gap:6px;align-items:center"><input type="number" value="{{ b.min }}" onChange="{{ b.setMin }}" style="height:30px;border-radius:6px;border:1px solid var(--border);padding:0 8px;font-size:13px;background:var(--card);color:var(--foreground)"><input value="{{ b.lab }}" onChange="{{ b.setLab }}" style="height:30px;border-radius:6px;border:1px solid var(--border);padding:0 8px;font-size:13px;background:var(--card);color:var(--foreground)"><input value="{{ b.d }}" onChange="{{ b.setD }}" style="height:30px;border-radius:6px;border:1px solid var(--border);padding:0 8px;font-size:13px;background:var(--card);color:var(--foreground);min-width:0"><button onClick="{{ b.del }}" title="Remove band" style="width:28px;height:28px;border-radius:6px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center"><img src="icons/x.svg" alt="" style="width:14px;height:14px"></button></div></sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;min-width:0">
+    <sc-if value="{{ hasStudents }}" hint-placeholder-val="{{ true }}"><section style="flex:1 1 260px;max-width:340px;min-width:0;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden;align-self:flex-start"><div style="padding:10px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="display:flex;flex-direction:column"><b style="font-weight:600;font-size:14px">Students</b><span style="font-size:12px;color:var(--muted-foreground)">Select one student to view their report card</span></div></div><sc-for list="{{ stuRows }}" as="r" hint-placeholder-count="12"><label style="display:grid;grid-template-columns:28px 40px minmax(0,1fr) auto;padding:0 16px;height:42px;align-items:center;border-bottom:1px solid var(--muted);cursor:pointer;font-size:14px;background:{{ r.bg }}" style-hover="background:var(--muted)"><input type="radio" name="rc-student" checked="{{ r.on }}" onChange="{{ r.tog }}" style="margin:0;accent-color:var(--primary)"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted-foreground)">{{ r.roll }}</span><span style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><sc-if value="{{ r.ready }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:var(--success-ink, #15803d)">Ready</span></sc-if></label></sc-for></section></sc-if>
+    <div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden">
+    <div style="padding:14px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-weight:600;font-size:15px">{{ name }}</b><span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">{{ summary }}</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button onClick="{{ openView }}" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center;color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.04)" style-hover="background:var(--accent)"><img src="icons/eye.svg" alt="" style="width:16px;height:16px">View</button>
+        <button onClick="{{ download }}" style="height:36px;padding:0 14px;border-radius:8px;border:0;background:var(--primary);color:var(--primary-foreground);font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center" style-hover="opacity:.9"><img src="icons/download.svg" alt="" style="width:16px;height:16px;filter:invert(1)">Download PDF</button>
+      </div>
+    </div>
+      </section>
+
+
+  <div onClick="{{ bgClose }}" style="{{ wrapStyle }}">
+    <sc-if value="{{ view }}" hint-placeholder-val="{{ false }}">
+      <div style="position:sticky;top:0;z-index:2;max-width:816px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--border);box-shadow:0 4px 12px rgba(0,0,0,.12);box-sizing:border-box;flex-wrap:wrap"><div style="display:flex;flex-direction:column;min-width:0"><b style="font-weight:600;font-size:14px">{{ docTitle }}</b><span style="font-size:12px;color:var(--muted-foreground)">{{ nPages }} pages</span></div><div style="display:flex;gap:8px"><button onClick="{{ download }}" style="height:32px;padding:0 12px;border-radius:8px;border:0;background:var(--primary);color:var(--primary-foreground);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;gap:6px;align-items:center"><img src="icons/download.svg" alt="" style="width:14px;height:14px;filter:invert(1)">Download PDF</button><button onClick="{{ closeView }}" style="height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;color:var(--foreground)"><img src="icons/x.svg" alt="" style="width:14px;height:14px">Close</button></div></div>
+    </sc-if>
+    <div ref="{{ docRef }}" style="display:flex;flex-direction:column;gap:16px">
+
+      <sc-if value="{{ showLeg }}" hint-placeholder-val="{{ true }}">
+        <div data-pg="1" style="background:#fff;color:#171717;border:1px solid #e5e5e5;box-shadow:0 1px 3px rgba(0,0,0,.08);border-radius:4px;width:100%;max-width:816px;margin:0 auto;padding:36px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;font-size:12px;line-height:1.4;font-family:var(--font-sans, Geist, sans-serif)">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:start">
+            <div style="display:flex;flex-direction:column;gap:2px;font-size:11px;color:#525252"><span>{{ division }}</span><span>{{ yearLine }}</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center"><b style="font-size:18px;font-weight:700;letter-spacing:-.01em">{{ school }}</b><b style="font-size:14px;font-weight:600">{{ fTitle }}</b><span style="font-size:11px;color:#525252">{{ provLine }}</span></div>
+            <div style="justify-self:end;display:flex;align-items:flex-start;gap:10px">
+              <sc-if value="{{ gradeBox }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;align-items:center;border:1.5px solid #171717;border-radius:4px;padding:4px 12px"><span style="font-size:9px;text-transform:uppercase;letter-spacing:.08em">Grade</span><b style="font-size:24px;line-height:1.1;font-weight:700">{{ gradeN }}</b><span style="font-size:9px;text-transform:uppercase;letter-spacing:.08em">Report Card</span></div></sc-if>
+              <span style="font-size:11px;color:#525252">1</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 20px"><sc-for list="{{ coverInfo }}" as="i" hint-placeholder-count="4"><div style="display:flex;gap:6px;border-bottom:1px solid #a3a3a3;padding:4px 0"><span style="color:#525252;white-space:nowrap">{{ i.k }}:</span><b style="font-weight:600">{{ i.v }}</b></div></sc-for></div>
+          <sc-if value="{{ showAtt }}" hint-placeholder-val="{{ true }}">
+            <div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3">
+              <div style="display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));background:#f2f2f2;font-weight:600;font-size:11px"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px">Attendance</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">Term 1</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">Term 2</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">Term 3</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">Total</span></div>
+              <sc-for list="{{ attRows }}" as="r" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr))"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px">{{ r.k }}</span><sc-for list="{{ r.c }}" as="c" hint-placeholder-count="4"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center;font-variant-numeric:tabular-nums">{{ c.x }}</span></sc-for></div></sc-for>
+            </div>
+          </sc-if>
+          <div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3">
+            <div style="display:grid;grid-template-columns:{{ legCols }};background:#f2f2f2;font-weight:600;font-size:11px"><sc-for list="{{ legHead }}" as="h" hint-placeholder-count="2"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px">{{ h.h }}</span></sc-for></div>
+            <sc-for list="{{ legRows }}" as="r" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:{{ legCols }}"><sc-for list="{{ r.c }}" as="c" hint-placeholder-count="2"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;font-weight:{{ c.fw }};text-wrap:pretty">{{ c.x }}</span></sc-for></div></sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px"><b style="font-size:12px;font-weight:600">Additional Codes</b><div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3"><sc-for list="{{ codes }}" as="c" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:60px minmax(0,1fr)"><b style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;font-weight:700">{{ c.c }}</b><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-wrap:pretty">{{ c.d }}</span></div></sc-for></div></div>
+          <sc-if value="{{ skLeg }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:4px"><b style="font-size:12px;font-weight:600">Learning Skills</b>
+              <div style="display:flex;gap:4px 16px;flex-wrap:wrap;font-size:11px;padding:4px 0"><span style="font-weight:600">Scale</span><sc-for list="{{ skScale }}" as="c" hint-placeholder-count="4"><span><b style="font-weight:700">{{ c.c }}:</b> {{ c.d }}</span></sc-for></div>
+              <div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3"><sc-for list="{{ skList }}" as="l" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:200px minmax(0,1fr)"><b style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;font-weight:600">{{ l.n }}</b><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-wrap:pretty">{{ l.d }}</span></div></sc-for></div>
+            </div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:4px"><sc-if value="{{ indIntro }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;color:#404040">The following indicator checkboxes are used when the grade-level curricular learning outcomes have been changed through the student-specific planning process.</span></sc-if><div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3"><sc-for list="{{ indicators }}" as="c" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:170px minmax(0,1fr)"><b style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;font-weight:600">{{ c.k }}</b><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-wrap:pretty">{{ c.d }}</span></div></sc-for></div></div>
+        </div>
+      </sc-if>
+
+      <sc-for list="{{ elemPages }}" as="pg" hint-placeholder-count="0">
+        <div data-pg="1" style="background:#fff;color:#171717;border:1px solid #e5e5e5;box-shadow:0 1px 3px rgba(0,0,0,.08);border-radius:4px;width:100%;max-width:816px;margin:0 auto;padding:36px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;font-size:12px;line-height:1.4;font-family:var(--font-sans, Geist, sans-serif)">
+          <div style="display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px solid #171717;padding-bottom:6px"><span><span style="color:#525252">Student Name:</span> <b style="font-weight:600">{{ pg.name }}</b></span><span style="font-size:11px;color:#525252">{{ pg.n }}</span></div>
+          <sc-for list="{{ pg.subs }}" as="sb" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:8px;break-inside:avoid">
+              <div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3">
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;background:#e5e5e5"><b style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:5px 8px;font-size:13px;font-weight:700">{{ sb.n }}</b><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:5px 8px;min-width:200px">Teacher: {{ sb.t }}</span></div>
+                <div style="display:grid;grid-template-columns:{{ pg.cols }};background:#f2f2f2;font-weight:600;font-size:11px"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;display:flex;gap:14px;align-items:center"><sc-for list="{{ sb.ind }}" as="i" hint-placeholder-count="2"><span style="display:inline-flex;gap:5px;align-items:center"><span style="width:11px;height:11px;border:1px solid #171717;display:inline-grid;place-items:center;font-size:9px;line-height:1">{{ i.ck }}</span>{{ i.k }}</span></sc-for></span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">Term 1</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">Term 2</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">Final</span><sc-if value="{{ sb.sk }}" hint-placeholder-val="{{ false }}"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px">Learning Skills</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">T1</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">T2</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">T3</span></sc-if></div>
+                <sc-for list="{{ sb.rows }}" as="r" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:{{ pg.cols }}"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px"><b style="font-weight:600;font-size:11px">{{ r.g }}</b><span>{{ r.c }}</span></span><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums">{{ c.x }}</span></sc-for><sc-if value="{{ sb.sk }}" hint-placeholder-val="{{ false }}"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;font-size:11px">{{ r.skn }}</span><sc-for list="{{ r.skc }}" as="c" hint-placeholder-count="3"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center;font-weight:600">{{ c.x }}</span></sc-for></sc-if></div></sc-for>
+                <sc-if value="{{ sb.hasOv }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:{{ pg.cols }};background:#fafafa"><b style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;font-weight:700">Overall grade</b><sc-for list="{{ sb.ov }}" as="c" hint-placeholder-count="3"><b style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums">{{ c.x }}</b></sc-for><sc-if value="{{ sb.sk }}" hint-placeholder-val="{{ false }}"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;grid-column:span 4"></span></sc-if></div></sc-if>
+                <sc-if value="{{ sb.showCm }}" hint-placeholder-val="{{ true }}"><div style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:6px 8px;min-height:34px;text-wrap:pretty"><b style="font-weight:600">Comments:</b> {{ sb.cm }}</div></sc-if>
+              </div>
+              <sc-if value="{{ sb.ers }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px"><sc-for list="{{ sb.ersRows }}" as="e" hint-placeholder-count="2"><div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3;font-size:11px"><b style="display:block;border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;background:#f2f2f2;font-weight:600">{{ e.h }}</b><div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;font-weight:600;color:#404040"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:3px 8px">ERS Completed</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:3px 8px">Date of Screening</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:3px 8px">Benchmark Results</span></div><div style="display:grid;grid-template-columns:1.3fr 1fr 1fr"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ e.done }}" as="o" hint-placeholder-count="3"><span style="display:inline-flex;gap:4px;align-items:center"><span style="width:10px;height:10px;border:1px solid #171717;display:inline-grid;place-items:center;font-size:8px;line-height:1">{{ o.ck }}</span>{{ o.k }}</span></sc-for></span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px">{{ e.d }}</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ e.res }}" as="o" hint-placeholder-count="2"><span style="display:inline-flex;gap:4px;align-items:center"><span style="width:10px;height:10px;border:1px solid #171717;display:inline-grid;place-items:center;font-size:8px;line-height:1">{{ o.ck }}</span>{{ o.k }}</span></sc-for></span></div></div></sc-for></div>
+              </sc-if>
+            </div>
+          </sc-for>
+          <sc-if value="{{ pg.note }}" hint-placeholder-val="{{ false }}"><span style="font-size:10.5px;color:#525252">{{ pg.note }}</span></sc-if>
+        </div>
+      </sc-for>
+
+      <sc-for list="{{ senPages }}" as="pg" hint-placeholder-count="0">
+        <div data-pg="1" style="background:#fff;color:#171717;border:1px solid #e5e5e5;box-shadow:0 1px 3px rgba(0,0,0,.08);border-radius:4px;width:100%;max-width:816px;margin:0 auto;padding:36px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;font-size:12px;line-height:1.4;font-family:var(--font-sans, Geist, sans-serif)">
+          <div style="display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px solid #171717;padding-bottom:6px"><span><span style="color:#525252">Student Name:</span> <b style="font-weight:600">{{ pg.name }}</b></span><span style="font-size:11px;color:#525252">{{ pg.n }}</span></div>
+          <div style="display:flex;gap:4px 14px;flex-wrap:wrap;font-size:10.5px;color:#404040"><b style="font-weight:600;color:#171717">Learning skills key</b><sc-for list="{{ pg.key }}" as="k" hint-placeholder-count="3"><span>{{ k.k }}</span></sc-for><span>· Scale {{ pg.scaleKey }}</span></div>
+          <sc-for list="{{ pg.courses }}" as="c" hint-placeholder-count="4">
+            <div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3;break-inside:avoid">
+              <div style="display:grid;grid-template-columns:{{ c.stripCols }};background:#e5e5e5;font-size:11.5px"><sc-for list="{{ c.strip }}" as="x" hint-placeholder-count="4"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:5px 8px"><span style="color:#404040">{{ x.k }}:</span> <b style="font-weight:{{ x.fw }}">{{ x.v }}</b></span></sc-for></div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+                <div style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:6px;display:flex;flex-direction:column;gap:4px">
+                  <b style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#404040">Attendance and Achievement</b>
+                  <div style="border-top:1px solid #d4d4d4;border-left:1px solid #d4d4d4;font-size:11px">
+                    <div style="display:grid;grid-template-columns:{{ c.aCols }};background:#f2f2f2;font-weight:600"><sc-for list="{{ c.aHead }}" as="h" hint-placeholder-count="4"><span style="border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;padding:3px 6px;text-align:center">{{ h.h }}</span></sc-for></div>
+                    <sc-for list="{{ c.aRows }}" as="r" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:{{ c.aCols }}"><sc-for list="{{ r.c }}" as="x" hint-placeholder-count="4"><span style="border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;padding:3px 6px;text-align:center;font-weight:{{ x.fw }};font-variant-numeric:tabular-nums;min-height:15px">{{ x.x }}</span></sc-for></div></sc-for>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #d4d4d4;border-left:1px solid #d4d4d4;font-size:11px"><span style="border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;padding:3px 6px;background:#f2f2f2;font-weight:600">{{ c.exLabel }}</span><span style="border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;padding:3px 6px;background:#f2f2f2;font-weight:600">Final grade</span><b style="border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;padding:3px 6px;text-align:center;font-weight:600;min-height:15px">{{ c.exam }}</b><b style="border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;padding:3px 6px;text-align:center;font-weight:700;min-height:15px">{{ c.final }}</b></div>
+                </div>
+                <sc-if value="{{ c.showSk }}" hint-placeholder-val="{{ true }}"><div style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:6px;display:flex;flex-direction:column;gap:4px">
+                  <b style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#404040">Learning Skills</b>
+                  <div style="border-top:1px solid #d4d4d4;border-left:1px solid #d4d4d4;font-size:11px">
+                    <div style="display:grid;grid-template-columns:{{ c.sCols }};background:#f2f2f2;font-weight:600"><sc-for list="{{ c.sHead }}" as="h" hint-placeholder-count="4"><span style="border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;padding:3px 6px;text-align:center">{{ h.h }}</span></sc-for></div>
+                    <sc-for list="{{ c.sRows }}" as="r" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:{{ c.sCols }}"><sc-for list="{{ r.c }}" as="x" hint-placeholder-count="4"><span style="border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;padding:3px 6px;text-align:center;font-weight:{{ x.fw }};min-height:15px">{{ x.x }}</span></sc-for></div></sc-for>
+                  </div>
+                </div></sc-if>
+                <sc-if value="{{ c.showCm }}" hint-placeholder-val="{{ true }}"><div style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:6px;display:flex;flex-direction:column;gap:4px"><b style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#404040">Teacher Comments</b><span style="font-size:11.5px;text-wrap:pretty">{{ c.cm }}</span></div></sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ closeElem }}" hint-placeholder-val="{{ false }}">
+        <div data-pg="1" style="background:#fff;color:#171717;border:1px solid #e5e5e5;box-shadow:0 1px 3px rgba(0,0,0,.08);border-radius:4px;width:100%;max-width:816px;margin:0 auto;padding:36px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;font-size:12px;line-height:1.4;font-family:var(--font-sans, Geist, sans-serif)">
+          <div style="display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px solid #171717;padding-bottom:6px"><span><span style="color:#525252">Student Name:</span> <b style="font-weight:600">{{ name }}</b></span><span style="font-size:11px;color:#525252">{{ closeN }}</span></div>
+          <sc-if value="{{ closeSk }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px;font-weight:700">Learning Skills</b>
+              <div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3;max-width:420px"><div style="display:grid;grid-template-columns:60px minmax(0,1fr);background:#f2f2f2;font-weight:600;font-size:11px"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px">Scale</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px">Descriptor</span></div><sc-for list="{{ skScale }}" as="c" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:60px minmax(0,1fr)"><b style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;font-weight:700;text-align:center">{{ c.c }}</b><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px">{{ c.d }}</span></div></sc-for></div>
+              <div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3"><div style="display:grid;grid-template-columns:170px minmax(0,1fr) 60px 60px 60px;background:#f2f2f2;font-weight:600;font-size:11px"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px">Learning Skills</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px"></span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">Term 1</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">Term 2</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center">Term 3</span></div>
+                <sc-for list="{{ closeSkRows }}" as="r" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:170px minmax(0,1fr) 60px 60px 60px"><b style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;font-weight:600">{{ r.n }}</b><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;font-size:11px;text-wrap:pretty">{{ r.d }}</span><sc-for list="{{ r.c }}" as="c" hint-placeholder-count="3"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;text-align:center;font-weight:700">{{ c.x }}</span></sc-for></div></sc-for>
+                <sc-if value="{{ showCm }}" hint-placeholder-val="{{ true }}"><div style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:6px 8px;text-wrap:pretty"><b style="font-weight:600">Comments:</b> {{ skCm }}</div></sc-if>
+              </div>
+            </div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px;font-weight:700">Principal’s Comments</b><div style="border:1px solid #a3a3a3;padding:8px;min-height:60px;text-wrap:pretty">{{ prinCm }}</div></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px;font-weight:700">Next School Year <span style="font-weight:400;font-size:12px">(final report card only)</span></b><div style="border:1px solid #a3a3a3;padding:8px">Next school year, your child will be in Grade <b style="display:inline-block;min-width:40px;border-bottom:1px solid #171717;text-align:center;font-weight:700">{{ nextGrade }}</b>.</div></div>
+          <div style="display:flex;align-items:flex-end;gap:10px;padding-top:12px"><span>Principal’s Signature:</span><span style="flex:1;max-width:320px;border-bottom:1px solid #171717;font-family:cursive;font-size:20px;padding:0 6px">{{ prinSig }}</span></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ closeSen }}" hint-placeholder-val="{{ false }}">
+        <div data-pg="1" style="background:#fff;color:#171717;border:1px solid #e5e5e5;box-shadow:0 1px 3px rgba(0,0,0,.08);border-radius:4px;width:100%;max-width:816px;margin:0 auto;padding:36px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;font-size:12px;line-height:1.4;font-family:var(--font-sans, Geist, sans-serif)">
+          <div style="display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px solid #171717;padding-bottom:6px"><span><span style="color:#525252">Student Name:</span> <b style="font-weight:600">{{ name }}</b></span><span style="font-size:11px;color:#525252">{{ closeN }}</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px;font-weight:700">Student Programming</b><span style="text-wrap:pretty">Senior Years courses have an identification system that uses 3-character course designations; e.g., 20E. One of the following codes is used as the 3rd character when the grade-level curricular learning outcomes in a course have been changed through the student-specific planning process.</span>
+            <div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3"><div style="display:grid;grid-template-columns:200px minmax(0,1fr)"><b style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;font-weight:600">E (EAL–English as an Additional Language)</b><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px">This course designation indicates that an EAL student-specific plan is in place to support English language development within the course.</span></div><div style="display:grid;grid-template-columns:200px minmax(0,1fr)"><b style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;font-weight:600">M (Modification)</b><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px">This course designation indicates that a Curriculum Modification Plan (CMP) is in place and that the learner meets the established eligibility and suitability criteria for course modifications.</span></div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px;font-weight:700">Completion of Credit Requirements for Graduation</b>
+            <div style="border-top:1px solid #a3a3a3;border-left:1px solid #a3a3a3">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 84px 84px;background:#f2f2f2;font-weight:600;font-size:10.5px;line-height:1.25"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;display:flex;align-items:flex-end">Diploma Requirements</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 6px;text-align:center">Credits Required for Graduation</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 6px;text-align:center">Credits Enrolled This Year</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 6px;text-align:center">Credits Earned This Report</span><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 6px;text-align:center">Total Credits Earned to Date</span></div>
+              <sc-for list="{{ credits }}" as="r" hint-placeholder-count="8"><div style="display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 84px 84px;background:{{ r.bg }}"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 8px;padding-left:{{ r.pl }};font-weight:{{ r.fw }}">{{ r.n }}</span><sc-for list="{{ r.c }}" as="c" hint-placeholder-count="4"><span style="border-right:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3;padding:4px 6px;text-align:center;font-weight:{{ r.fw }};font-variant-numeric:tabular-nums">{{ c.x }}</span></sc-for></div></sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px;font-weight:700">Principal’s Comments</b><div style="border:1px solid #a3a3a3;padding:8px;min-height:60px;text-wrap:pretty">{{ prinCm }}</div></div>
+          <div style="display:flex;align-items:flex-end;gap:10px;padding-top:12px"><span>Principal’s Signature:</span><span style="flex:1;max-width:320px;border-bottom:1px solid #171717;font-family:cursive;font-size:20px;padding:0 6px">{{ prinSig }}</span></div>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+    </div>
+  </div>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:400;background:var(--foreground);color:var(--background);padding:10px 16px;border-radius:8px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.18)">{{ toast }}</div></sc-if>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1000,&quot;height&quot;:1200},&quot;student&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{name:string,reg?:string}&quot;},&quot;grade&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:3,&quot;min&quot;:1,&quot;max&quot;:12,&quot;tsType&quot;:&quot;number&quot;},&quot;teacher&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Harpreet Kaur&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+const DESC=['Very good to excellent understanding and application of concepts and skills','Good understanding and application of concepts and skills','Basic understanding and application of concepts and skills','Limited understanding and application of concepts and skills; see teacher comments','Does not yet demonstrate the required understanding and application of concepts and skills; see teacher comments'];
+const SCALES={
+  pts4:{l:'4-point scale (4 · 3 · 2 · 1 · NYD)',k:'band',b:[[80,'4',DESC[0]],[70,'3',DESC[1]],[60,'2',DESC[2]],[50,'1',DESC[3]],[0,'NYD',DESC[4]]]},
+  pct:{l:'Percentage (%)',k:'pct'},
+  marks:{l:'Numerical marks',k:'marks'},
+  letter:{l:'Letter grade (A–F)',k:'band',b:[[80,'A',DESC[0]],[70,'B',DESC[1]],[60,'C',DESC[2]],[50,'D',DESC[3]],[0,'F',DESC[4]]]},
+  prof:{l:'Proficiency scale (EX · PR · DV · EM)',k:'band',b:[[86,'EX','Extending — demonstrates a sophisticated understanding of concepts and competencies'],[73,'PR','Proficient — demonstrates a complete understanding of concepts and competencies'],[60,'DV','Developing — demonstrates a partial understanding of concepts and competencies'],[0,'EM','Emerging — demonstrates an initial understanding of concepts and competencies']]},
+  custom:{l:'Custom school scale',k:'band'}
+};
+const SKMB={sc:[['C','Consistently – almost all or all of the time'],['U','Usually – more than half of the time'],['S','Sometimes – less than half of the time'],['R','Rarely – almost never or never']],l:[['Personal management skills','Uses class time effectively; works independently; completes homework and assignments on time'],['Active participation in learning','Participates in class activities; self-assesses; sets learning goals'],['Social responsibility','Works well with others; resolves conflicts appropriately; respects self, others and the environment; contributes in a positive way to communities']]};
+const PROV={
+  MB:{n:'Manitoba',def:{g16:'pts4',g78:'pts4',x:'pct'},sk:SKMB},
+  ON:{n:'Ontario',def:{g16:'letter',g78:'letter',x:'pct'},sk:{sc:[['E','Excellent'],['G','Good'],['S','Satisfactory'],['N','Needs improvement']],l:[['Responsibility','Fulfils responsibilities and commitments; takes responsibility for own behaviour'],['Organization','Devises and follows a plan; manages time and resources'],['Independent work','Monitors and assesses own work; uses class time appropriately'],['Collaboration','Accepts roles; responds positively to others; builds healthy relationships'],['Initiative','Looks for new opportunities; demonstrates curiosity and interest'],['Self-regulation','Sets goals; seeks clarification; perseveres with challenges']]}},
+  BC:{n:'British Columbia',def:{g16:'prof',g78:'prof',x:'letter'},sk:{sc:SKMB.sc,l:[['Communication','Connects and engages with others; acquires, interprets and presents information'],['Thinking','Creative and critical thinking; generates and evaluates ideas'],['Personal and social','Personal awareness and responsibility; social awareness; positive identity']]}},
+  AB:{n:'Alberta',def:{g16:'pts4',g78:'pct',x:'pct'},sk:SKMB},
+  CU:{n:'School-defined',def:{g16:'custom',g78:'custom',x:'custom'},sk:SKMB}
+};
+const FMTS=[['g16','Grades 1–6'],['g78','Grades 7–8'],['sem','Gr 9–12 · Semestered'],['non','Gr 9–12 · Non-semestered'],['mix','Gr 9–12 · Mixed semestered']];
+const FTITLE={g16:'Grades 1 to 6 Report Card',g78:'Grades 7 and 8 Report Card',sem:'Grades 9 to 12 Report Card · Semestered',non:'Grades 9 to 12 Report Card · Non-semestered',mix:'Grades 9 to 12 Report Card · Mixed semestered'};
+const PERIODS={g16:['Term 1','Term 2','Final · Term 3'],g78:['Term 1','Term 2','Final · Term 3'],non:['Term 1','Term 2','Final · Term 3'],mix:['Term 1','Term 2','Term 3','Final · Term 4'],sem:['Semester 1 · Term 1','Semester 1 · Final','Semester 2 · Term 1','Semester 2 · Final']};
+const ISSUED={3:['2026-11-27','2027-03-12','2027-06-25'],4:['2026-11-06','2027-01-29','2027-04-16','2027-06-25']};
+const ELEM=[
+  {n:'English Language Arts',b:80,rows:[['Comprehension','Reading'],['','Listening and viewing'],['Communication','Writing'],['','Speaking and representing'],['','Critical thinking']],ers:true,cm:'{n} reads grade-level texts fluently and retells key events in order. Next step: supporting opinions in writing with evidence from the text.'},
+  {n:'Mathematics',b:84,rows:[['','Knowledge and understanding'],['','Mental math and estimation'],['','Problem solving']],cm:'{n} is confident with place value and addition strategies. Next step: explaining her thinking when solving multi-step problems.'},
+  {n:'Science',b:76,rows:[['','Knowledge and understanding'],['','Scientific inquiry processes'],['','Scientific applications and implications']],cm:'{n} asks thoughtful questions during investigations and records observations carefully.'},
+  {n:'Social Studies',b:79,rows:[['','Knowledge and understanding'],['','Research and communication'],['','Critical thinking and citizenship']],cm:'{n} made thoughtful contributions to our communities project and works well in groups.'},
+  {n:'Arts · Music',t:'Gurleen Sidhu',b:88,rows:[['','Making'],['','Creating'],['','Connecting'],['','Responding']],cm:'{n} keeps a steady beat and sings with expression in ensemble work.'},
+  {n:'Physical and Health Education',t:'Daniel Ruiz',b:86,rows:[['Physical Education','Movement'],['','Fitness management'],['Health Education','Healthy lifestyles']],cm:'{n} participates with enthusiasm and shows good sportsmanship.'},
+  {n:'French',t:'Claire Dubois',b:71,noEal:true,rows:[['','Oral communication'],['','Reading'],['','Writing']],cm:'{n} uses familiar French phrases in class routines. Next step: building vocabulary for short written sentences.'},
+  {n:'Punjabi · Local option',t:'Manpreet Gill',b:83,rows:[['','Oral communication'],['','Reading'],['','Writing']],cm:'{n} reads Gurmukhi letters accurately and is growing in confidence speaking.'}
+];
+const SEN=[
+  {c:'English Language Arts 30S',t:'M. Sandhu',cv:1,b:81,s:1,k:'ela'},
+  {c:'Pre-Calculus Mathematics 30S',t:'R. Thompson',cv:1,b:76,s:1,k:'math'},
+  {c:'Chemistry 30S',t:'A. Patel',cv:1,b:72,s:1,k:'opt'},
+  {c:'Physical Education/Health Education 30F',t:'D. Ruiz',cv:1,b:90,s:1,k:'pe',co:true},
+  {c:'History of Canada 30F',t:'J. Morin',cv:1,b:84,s:2,k:'ss'},
+  {c:'Physics 30S',t:'A. Patel',cv:1,b:69,s:2,k:'opt'},
+  {c:'French 30S',t:'C. Dubois',cv:1,b:78,s:2,k:'opt'},
+  {c:'Psychology 40S',t:'L. Grewal',cv:1,b:88,s:2,k:'opt'}
+];
+const SCM=['{n} writes with a clear voice; focus next on integrating quotations smoothly.','{n} handles functions well; review of trigonometric identities is recommended before the exam.','Lab work is careful and well documented. Stoichiometry needs more practice.','Consistent effort and leadership in team activities.','{n} builds strong historical arguments and participates thoughtfully in seminars.','Good conceptual grasp; show full working on problem sets.','Oral fluency is improving; keep reading independently in French.','Insightful contributions to discussions on development and behaviour.'];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const V=(b,a,c,d)=>clamp(b+((a*3+c*7+d*5)%11)-5+d*2,38,99);
+const chunk=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o;};
+
+class Component extends DCLogic {
+  state={cls:null,fmt:null,prov:'MB',scale:'auto',per:null,showCm:true,showSk:true,showLeg:true,view:false,out:100,toast:'',
+    cust:[[85,'Exemplary','Consistently exceeds expectations'],[70,'Accomplished','Meets expectations with confidence'],[55,'Developing','Approaching expectations'],[0,'Beginning','Not yet meeting expectations; see teacher comments']]};
+  docRef=React.createRef();
+  defFmt(){const g=parseInt(this.props.grade??3)||3;return g<=6?'g16':g<=8?'g78':'non';}
+  flash(t){this.setState({toast:t});clearTimeout(this._t);this._t=setTimeout(()=>this.setState({toast:''}),3000);}
+  componentWillUnmount(){clearTimeout(this._t);}
+  download=()=>{
+    const el=this.docRef.current;if(!el)return;
+    const links=[...document.querySelectorAll('link[rel="stylesheet"]')].map(l=>'<link rel="stylesheet" href="'+l.href+'">').join('');
+    const html='<!doctype html><html><head><meta charset="utf-8"><title>'+this._title+'</title>'+links+'<style>@page{size:letter;margin:.45in}html,body{margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}[data-pg]{box-shadow:none!important;border:0!important;border-radius:0!important;max-width:none!important;padding:0!important;margin:0!important;break-after:page;page-break-after:always}[data-pg]:last-child{break-after:auto;page-break-after:auto}</style></head><body>'+el.innerHTML+'</body></html>';
+    const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);
+    const d=fr.contentDocument;d.open();d.write(html);d.close();
+    let done=false;const run=()=>{if(done)return;done=true;try{fr.contentWindow.focus();fr.contentWindow.print();}catch(e){}setTimeout(()=>fr.remove(),60000);};
+    fr.onload=run;setTimeout(run,900);
+    this.flash('Print dialog opened — choose “Save as PDF” to download');
+  };
+  renderVals(){
+    const s=this.state,p=this.props;
+    const gpr=parseInt(p.grade);const allowed=!gpr?FMTS.map(x=>x[0]):gpr<=6?['g16']:gpr<=8?['g78']:['sem','non','mix'];
+    const f=s.fmt&&allowed.includes(s.fmt)?s.fmt:allowed.includes(this.defFmt())?this.defFmt():allowed[0];const sen=f==='sem'||f==='non'||f==='mix';
+    const pers=PERIODS[f];const P=Math.min(s.per==null?pers.length-1:s.per,pers.length-1);const isFin=P===pers.length-1;
+    const provFixed=!!(p.province&&PROV[p.province]);const provK=provFixed?p.province:s.prov;
+    const pv=PROV[provK];const sk=pv.sk;
+    const scKey=s.scale==='auto'?pv.def[sen?'x':f]:s.scale;
+    const sc=scKey==='custom'?{l:SCALES.custom.l,k:'band',b:[...s.cust].map(b=>[parseFloat(b[0])||0,b[1],b[2]]).sort((a,b)=>b[0]-a[0])}:SCALES[scKey];
+    const out=Math.max(1,parseInt(s.out)||100);
+    const fv=v=>v==null?'':sc.k==='pct'?v+'%':sc.k==='marks'?String(Math.round(v*out/100)):((sc.b.find(b=>v>=b[0])||sc.b[sc.b.length-1])[1]);
+    const skc=v=>sk.sc[v>=85?0:v>=72?1:v>=60?2:3][0];
+    const st=p.student||{};const name=st.name||'Ava Thompson';const first=name.split(' ')[0];
+    const teacher=p.teacher||'Harpreet Kaur';
+    const gp=parseInt(p.grade??3)||3;const gradeN=f==='g16'?(gp<=6?gp:5):f==='g78'?(gp>=7&&gp<=8?gp:8):(gp>=9?gp:11);
+    const issued=ISSUED[pers.length][P];const pn=st.reg?String(st.reg):'102847106';
+    const provWord=provK==='CU'?'School':'Provincial';
+    let n=0;const nx=()=>++n;
+    if(s.showLeg)nx();
+    // legend
+    const B=sc.k==='band'?sc.b:SCALES.pts4.b;const unit=sc.k==='marks'?'':'%';const toU=v=>sc.k==='marks'?Math.round(v*out/100):v;
+    const bi=B.map((b,i)=>{const lo=b[0],hi=i===0?100:B[i-1][0]-1;const rng=lo===0&&i>0?'Less than '+toU(B[i-1][0])+unit:toU(lo)+unit+' to '+toU(hi)+unit;return{code:sc.k==='band'?b[1]:rng,rng,d:b[2]};});
+    const achT='Academic Achievement of '+provWord+' Expectations';
+    const cl=(x,b)=>({x,fw:b?700:400});
+    let legHead,legCols,legRows;
+    if(sen){legHead=[achT,sc.k==='band'?'Grade':sc.k==='marks'?'Marks (out of '+out+')':'Percentage Grade'];legCols='minmax(0,1fr) 170px';legRows=bi.map((r,i)=>({c:[cl(i===bi.length-1?r.d+'; students with a final grade below the pass mark are not granted course credit':r.d),cl(sc.k==='band'?r.code+'  ·  '+r.rng:r.rng,true)]}));}
+    else if(f==='g78'&&sc.k==='band'){legHead=['Grade Scale','Range','Descriptor'];legCols='90px 130px minmax(0,1fr)';legRows=bi.map(r=>({c:[cl(r.code,true),cl(r.rng),cl(r.d)]}));}
+    else{legHead=[sc.k==='band'?'Grade Scale':sc.k==='pct'?'Percentage':'Marks (out of '+out+')',achT];legCols='130px minmax(0,1fr)';legRows=bi.map(r=>({c:[cl(r.code,true),cl(r.d)]}));}
+    const codes=sen?[['CO','Course Complete: final passing grade for courses using CO/IN for grades, e.g., Grades 11 and 12 Physical Education/Health Education.'],['IN','Course Incomplete: final grade showing insufficient evidence of learning for courses using CO/IN for grades. May also be used in other courses but not as a final grade.'],['NE','No exam applies'],['NM','No mark for the school-based final exam or provincial test, where applicable'],['CC','Continuing Credit/Course: no final grade has been assigned yet and the course has been extended beyond the point at which a final grade would normally be determined.']]:[['NA','Not Applicable'],['IN','Incomplete: not enough evidence available to determine a grade at this time']];
+    const I_IND=['I (Individualized Programming)','The I indicator checkbox is used when student progress is based solely on student-specific outcomes documented in an Individualized Education Plan (IEP). Student-specific outcomes are not assigned '+(sen?'percentage':'ordinal')+' grades.'];
+    const indicators=(sen?[I_IND]:[['EAL (English as an Additional Language)','The EAL indicator checkbox is used when the focus of instruction is 50% or more on EAL learning goals at a specific stage, with some subject-area curricular learning outcomes at grade level.'],['M (Modified subject)','The M indicator checkbox is used when achievement is based on changes made to the number, essence, or content of grade-level curricular learning outcomes documented in the Curriculum Modification Plan (CMP).'],I_IND]).map(([k,d])=>({k,d}));
+    const attRows=[['Days Absent',[2,1,3]],['Times Late',[1,0,2]]].map(([k,a])=>{const vis=a.map((x,i)=>i<=P?x:null);const tot=vis.reduce((t,x)=>t+(x||0),0);return{k,c:vis.map(x=>({x:x==null?'':String(x)})).concat([{x:String(tot)}])};});
+    // elementary pages
+    let elemPages=[];
+    if(!sen){
+      const mid=f==='g78',useSk=mid&&s.showSk;
+      const subs=ELEM.map((sb,si)=>{
+        const rows=sb.rows.map((r,j)=>{const t=[0,1].map(i=>i<=P?V(sb.b,si,j,i):null);const fin=P>=2?Math.round(t[0]*.4+t[1]*.6):null;const raw=[t[0],t[1],fin];
+          const skr=sk.l[j];
+          return{g:r[0],c:r[1],raw,cells:raw.map(x=>({x:fv(x)})),skn:skr?skr[0]:'',skc:[0,1,2].map(i=>({x:skr&&i<=P?skc(sb.b+((j*5+i*3+si)%9)-4):''}))};});
+        if(useSk)for(let j=rows.length;j<sk.l.length;j++){rows.push({g:'',c:'',raw:[null,null,null],cells:[{x:''},{x:''},{x:''}],skn:sk.l[j][0],skc:[0,1,2].map(i=>({x:i<=P?skc(sb.b+((j*5+i*3+si)%9)-4):''}))});}
+        const ov=[0,1,2].map(i=>{const xs=rows.map(r=>r.raw[i]).filter(x=>x!=null);return xs.length?Math.round(xs.reduce((a,b)=>a+b,0)/xs.length):null;});
+        const ers=f==='g16'&&!!sb.ers;
+        const box=(on,ks,pick)=>ks.map(k=>({k,ck:on&&k===pick?'✓':''}));
+        return{n:sb.n,t:sb.t||teacher,ind:(sb.noEal?[]:[{k:'EAL',ck:''}]).concat([{k:'M',ck:''}]),rows,sk:useSk,hasOv:mid,ov:ov.map(x=>({x:x==null?'':x+'%'})),
+          cm:sb.cm.split('{n}').join(first),showCm:s.showCm,ers,
+          ersRows:[{h:'Term 1: Early Reading Screening (ERS)',done:box(true,['Yes','No','N/A'],'Yes'),d:'2026-10-16',res:box(true,['Met','Not Yet'],'Met')},{h:'Term 2: Early Reading Screening (ERS)',done:box(P>=1,['Yes','No','N/A'],'Yes'),d:P>=1?'2027-02-05':'MM/DD/YYYY',res:box(P>=1,['Met','Not Yet'],'Met')}]};
+      });
+      const cols=useSk?'minmax(0,1.6fr) 54px 54px 54px minmax(0,1.3fr) 40px 40px 40px':'minmax(0,1fr) 72px 72px 72px';
+      const groups=mid?chunk(subs,2):[subs.slice(0,3),subs.slice(3,6),subs.slice(6)];
+      const note='For detailed information concerning reporting on the Arts subjects and the multi-subject grading box, refer to the '+(provK==='CU'?'school':pv.n)+' report card policy and guidelines.';
+      elemPages=groups.map((g,gi)=>({n:nx(),name,cols,subs:g,note:(gi===(mid?2:1))?note:''}));
+    }
+    // senior pages
+    let senPages=[];const ccs=[];
+    if(sen){
+      const N=pers.length,cur=P<2?1:2,tIn=P%2,kc=sk.l.length;
+      const key=sk.l.map((l,i)=>({k:(i+1)+'. '+l[0]}));const scaleKey=sk.sc.map(x=>x[0]).join(' · ');
+      const H=x=>({h:x}),X=(x,b)=>({x:x==null?'':String(x),fw:b?700:500});
+      const list=f==='sem'?[...SEN].sort((a,b)=>a.s-b.s):SEN;
+      const courses=list.map(c=>{const ci=SEN.indexOf(c);
+        let aHead,aCols,aRows,exam,final,earned,earnNow,sHead,sCols,sRows,strip,stripCols,showC;
+        if(f==='sem'){
+          const stage=c.s<cur?2:c.s===cur?(tIn===1?2:1):0;
+          const t=[0,1].map(i=>i<stage?V(c.b,ci,1,i):null);const l=[0,1].map(i=>i<stage?(ci+i)%3:null),a=[0,1].map(i=>i<stage?(ci*2+i)%4:null);
+          const ex=V(c.b,ci,2,2);const fin=stage===2?Math.round((t[0]+t[1])/2*.7+ex*.3):null;
+          aHead=['','Term 1','Term 2','Final'].map(H);aCols='minmax(0,1.2fr) 1fr 1fr 1fr';
+          aRows=[{c:[X('Lates',1),X(l[0]),X(l[1]),X(stage===2?l[0]+l[1]:'')]},{c:[X('Absences',1),X(a[0]),X(a[1]),X(stage===2?a[0]+a[1]:'')]},{c:[X('Grade',1),X(fv(t[0]),1),X(fv(t[1]),1),X(stage===2?(c.co?'CO':fv(fin)):'',1)]}];
+          exam=stage===2?(c.co?'NE':fv(ex)):'';final=stage===2?(c.co?'CO':fv(fin)):'';
+          earned=stage===2&&(c.co||fin>=50);earnNow=earned&&c.s===cur&&tIn===1;
+          sHead=['Skill','Term 1','Term 2'].map(H);sCols='minmax(0,2fr) 1fr 1fr';
+          sRows=sk.l.map((x,k)=>({c:[{x:(k+1)+'. '+x[0],fw:500},...[0,1].map(i=>X(i<stage?skc(c.b+((k*5+i*3+ci)%9)-4):'',1))]}));
+          strip=[{k:'Semester',v:String(c.s),fw:700},{k:'Course',v:c.c,fw:700},{k:'Teacher',v:c.t,fw:500},{k:'Credit Value',v:c.cv.toFixed(1),fw:500},{k:'Credits Earned',v:stage===2?(earned?c.cv.toFixed(1):'0.0'):'',fw:700}];
+          stripCols='90px minmax(0,2fr) minmax(0,1fr) 120px 130px';showC=stage>0;
+        }else{
+          const rows=[...Array(N)].map((_,i)=>{const on=i<=P;const v=V(c.b,ci,1,i);return{on,v,l:(ci+i)%3,a:(ci*2+i)%4};});
+          const ex=V(c.b,ci,2,N);const avg=Math.round(rows.reduce((t,r)=>t+r.v,0)/N);const fin=isFin?Math.round(avg*.7+ex*.3):null;
+          aHead=['Term','Lates','Absences','Grade'].map(H);aCols='44px 1fr 1fr 1fr';
+          aRows=rows.map((r,i)=>({c:[X(i+1,1),X(r.on?r.l:''),X(r.on?r.a:''),X(r.on?fv(r.v):'',1)]}));
+          const vis=rows.filter(r=>r.on);aRows.push({c:[X('Total',1),X(vis.reduce((t,r)=>t+r.l,0),1),X(vis.reduce((t,r)=>t+r.a,0),1),X('')]});
+          exam=isFin?(c.co?'NE':fv(ex)):'';final=isFin?(c.co?'CO':fv(fin)):'';
+          earned=isFin&&(c.co||fin>=50);earnNow=earned;
+          sHead=['Term',...sk.l.map((_,k)=>String(k+1))].map(H);sCols='44px repeat('+kc+',1fr)';
+          sRows=rows.map((r,i)=>({c:[X(i+1,1),...sk.l.map((_,k)=>X(r.on?skc(c.b+((k*5+i*3+ci)%9)-4):'',1))]}));
+          strip=[{k:'Course',v:c.c,fw:700},{k:'Teacher',v:c.t,fw:500},{k:'Credit Value',v:c.cv.toFixed(1),fw:500},{k:'Credits Earned',v:isFin?(earned?c.cv.toFixed(1):'0.0'):'',fw:700}];
+          stripCols='minmax(0,2fr) minmax(0,1fr) 120px 130px';showC=true;
+        }
+        ccs.push({k:c.k,cv:c.cv,earned,earnNow});
+        return{strip,stripCols,aHead,aCols,aRows,exLabel:f==='sem'?'Final exam':'Exam mark',exam,final,sHead,sCols,sRows,showSk:s.showSk,showCm:s.showCm,cm:showC?SCM[ci].split('{n}').join(first):''};
+      });
+      senPages=chunk(courses,4).map(g=>({n:nx(),name,key,scaleKey,courses:g}));
+    }
+    const PRIOR={ela:2,math:2,pe:2,ss:2,sci:2,opt:6};
+    const agg=fn=>{const o={ela:0,math:0,pe:0,ss:0,sci:0,opt:0};ccs.forEach(c=>{o[c.k]+=fn(c);});return o;};
+    const enr=agg(c=>c.cv),now=agg(c=>c.earnNow?c.cv:0),tot=agg(c=>c.earned?c.cv:0);Object.keys(tot).forEach(k=>tot[k]+=PRIOR[k]);
+    const comp=o=>o.ela+o.math+o.pe+o.ss+o.sci;
+    const cred=[['Compulsory Credits',17,'comp'],['English Language Arts (1 credit per grade)',4,'ela'],['Mathematics (1 credit per grade)',4,'math'],['Physical Education/Health Education (1 credit per grade)',4,'pe'],['Social Studies (1 credit in each of Grades 9, 10 and 11)',3,'ss'],['Science (1 credit in each of Grades 9 and 10)',2,'sci'],['Optional Credits (minimum 1 Grade 11 credit and 2 Grade 12 credits)',13,'opt'],['Totals',30,'tot']];
+    const gv=(o,k)=>k==='comp'?comp(o):k==='tot'?comp(o)+o.opt:o[k];
+    const credits=cred.map(([nm,req,k])=>{const b=k==='comp'||k==='opt'||k==='tot';return{n:nm,fw:b?700:400,pl:b?'8px':'20px',bg:k==='tot'?'#f2f2f2':'#fff',c:[req,gv(enr,k),gv(now,k),gv(tot,k)].map(x=>({x:String(x)}))};});
+    const closeN=nx();
+    const prinCm=isFin?first+' has had a successful year. We are proud of the effort and growth shown and look forward to seeing continued success next year.':first+' is off to a positive start this term. Please review the teacher comments together and reach out if you have questions.';
+    const scaleOpts=[{v:'auto',l:'Province default · '+SCALES[pv.def[sen?'x':f]].l},...Object.keys(SCALES).map(k=>({v:k,l:SCALES[k].l}))];
+    const title=name+' · '+FTITLE[f]+' · '+pers[P]+' · 2026–27';this._title=title;
+    const clsList=p.classOpts||['GRADE 3-A','GRADE 3-B','GRADE 4-A'];const fmtLabel=FMTS.find(x=>x[0]===f)[1];
+    const wrapStyle=s.view?'position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.6);overflow:auto;padding:24px 16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box':'background:var(--muted);border-radius:14px;padding:20px 12px;display:flex;flex-direction:column;gap:12px;min-width:0';
+    return{
+      summary:(provFixed?'':pv.n+' · ')+fmtLabel+' · '+pers[P]+' · '+sc.l.split(' (')[0]+' · '+n+' pages',
+      cls:s.cls||clsList[0],setCls:e=>this.setState({cls:e.target.value}),clsOpts:clsList.map(v=>({v})),
+      fmt:f,setFmt:e=>this.setState({fmt:e.target.value,per:null}),
+      reset:()=>this.setState({fmt:null,per:null,scale:'auto',out:100,showCm:true,showSk:true,showLeg:true}),
+      fmtLocked:allowed.length===1,fmtMulti:allowed.length>1,fmtLockLabel:FTITLE[f].split(' · ')[0]+' · Grade '+gradeN,
+      fmtPills:FMTS.filter(x=>allowed.includes(x[0])).map(([k,l])=>{const on=k===f;return{v:k,l,bd:on?'var(--primary)':'var(--border)',bg:on?'var(--primary)':'var(--card)',fg:on?'var(--primary-foreground)':'var(--foreground)',go:()=>this.setState({fmt:k,per:null})};}),
+      provFixed,provPick:!provFixed,prov:s.prov,setProv:e=>this.setState({prov:e.target.value,scale:'auto'}),provOpts:Object.keys(PROV).map(k=>({v:k,l:k==='CU'?'Custom (school-defined)':PROV[k].n})),
+      scale:s.scale,setScale:e=>this.setState({scale:e.target.value}),scaleOpts,
+      per:String(P),setPer:e=>this.setState({per:parseInt(e.target.value)}),perOpts:pers.map((l,i)=>({v:String(i),l})),
+      isMarks:sc.k==='marks',out:s.out,setOut:e=>this.setState({out:e.target.value}),
+      isCustom:scKey==='custom',
+      custRows:s.cust.map((b,i)=>{const set=j=>e=>{const c=s.cust.map(x=>[...x]);c[i][j]=e.target.value;this.setState({cust:c});};return{min:b[0],lab:b[1],d:b[2],setMin:set(0),setLab:set(1),setD:set(2),del:()=>this.setState({cust:s.cust.filter((_,k)=>k!==i)})};}),
+      addBand:()=>this.setState({cust:[...s.cust,[0,'New band','Descriptor']]}),
+      toggles:[['showLeg','Grade scale & codes page'],['showSk','Learning skills'],['showCm','Teacher comments']].map(([k,l])=>({l,on:!!s[k],tog:()=>this.setState({[k]:!s[k]})})),
+      view:s.view,openView:()=>this.setState({view:true}),closeView:()=>this.setState({view:false}),bgClose:e=>{if(s.view&&e.target===e.currentTarget)this.setState({view:false});},
+      hasStudents:Array.isArray(p.students),stuRows:p.students||[],stuTotal:(p.students||[]).length,selCount:p.selCount??(p.students||[]).filter(r=>r.on).length,selectAll:p.onSelectAll||(()=>{}),
+      wrapStyle,docRef:this.docRef,download:this.download,docTitle:title,nPages:n,toast:s.toast,
+      showLeg:s.showLeg,division:'Dasmesh Educational Society',school:'Dasmesh School · Main Campus',yearLine:'School year 2026–27',fTitle:FTITLE[f].split(' · ')[0]+(sen?' · '+fmtLabel.split(' · ')[1]:''),provLine:(provK==='CU'?'School-defined template':pv.n+' provincial template')+' · '+pers[P],
+      gradeBox:!sen,gradeN,
+      coverInfo:(sen?[['Student Name',name],['Date Issued',issued],['Provincial Student #',pn]]:[['Student Name',name],['Provincial Student #',pn],['Homeroom Teacher',teacher],['Date Issued',issued]]).map(([k,v])=>({k,v})),
+      showAtt:!sen,attRows,legHead:legHead.map(h=>({h})),legCols,legRows,codes:codes.map(([c,d])=>({c,d})),
+      skLeg:f!=='g16'&&s.showSk,skScale:sk.sc.map(([c,d])=>({c,d})),skList:sk.l.map(([n,d])=>({n,d})),indIntro:!sen,indicators,
+      elemPages,senPages,name,closeN,
+      closeElem:!sen,closeSk:f==='g16'&&s.showSk,showCm:s.showCm,
+      closeSkRows:sk.l.map(([nm,d],k)=>({n:nm,d,c:[0,1,2].map(i=>({x:i<=P?skc(82+((k*5+i*3)%9)-4):''}))})),
+      skCm:first+' is a kind classmate who helps others and takes pride in finished work. Next step: managing time during independent tasks.',
+      prinCm,prinSig:'S. Brar',nextGrade:isFin?String(gradeN+1):'',
+      closeSen:sen,credits
+    };
+  }
+}
+</script>
+</body>
+</html>

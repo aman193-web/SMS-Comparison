@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="vendor/fonts.css"><script src="vendor/react.js"></script><script src="vendor/react-dom.js"></script><script src="./support.js"></script>
+</head>
+<body>
+<template data-ds-template><x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/styles.css">
+  <script src="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/_ds_bundle.js"></script>
+<style>
+:root{--background:#F2F4F5;--foreground:#111827;--card:#FFFFFF;--card-foreground:#111827;--popover:#FFFFFF;--popover-foreground:#111827;--primary:#054431;--primary-foreground:#FFFFFF;--secondary:#F2F4F5;--secondary-foreground:#111827;--muted:#F4F5F7;--muted-foreground:#6B7280;--accent:#F2F4F5;--accent-foreground:#111827;--border:#E3E6EA;--input:#D5D9DF;--ring:#054431;--chart-1:#054431;--chart-2:#00B894;--chart-3:#3B82F6;--chart-4:#9CA3AF;--chart-5:#111827;--sidebar:#FFFFFF;--sidebar-foreground:#111827;--sidebar-primary:#054431;--sidebar-primary-foreground:#FFFFFF;--sidebar-accent:color-mix(in oklab,#054431 9%,#FFFFFF);--sidebar-accent-foreground:#054431;--sidebar-border:#E3E6EA;--sidebar-ring:#054431;--success:#00B894;--success-soft:color-mix(in oklab,#00B894 13%,#FFFFFF);--success-ink:color-mix(in oklab,#00B894 55%,#054431);--info:#3B82F6;--info-soft:color-mix(in oklab,#3B82F6 11%,#FFFFFF);--info-ink:color-mix(in oklab,#3B82F6 75%,#111827)}
+.ui-btn--outline,.ui-input-group,.ui-input,.ui-select-trigger,.ui-native-select,.ui-textarea{background:var(--card)}.ui-btn--outline:hover{background:var(--accent)}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;gap:24px">
+
+<sc-if value="{{ r.list }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Staff Directory" style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Staff</h1>
+        <p style="margin:0;font-size:14px;color:var(--muted-foreground)">{{ total }} employees across 2 campuses. Designation is the job title; role controls what they can do in the software.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="ui-btn ui-btn--outline" onClick="{{ goImport }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="upload" hint-size="16px,16px"></x-import>Bulk Import Staff</button>
+        <button type="button" class="ui-btn ui-btn--default" onClick="{{ goNew }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="user-plus" hint-size="16px,16px"></x-import>Add Staff</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <div class="ui-input-group" style="height:36px;flex:1 1 220px;max-width:320px">
+        <span style="display:flex;padding-left:10px;color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="search" hint-size="16px,16px"></x-import></span>
+        <input type="search" aria-label="Filter staff" placeholder="Filter by name, ID or email" value="{{ q }}" onChange="{{ onQ }}" style="flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;padding:0 10px;font-size:14px;color:inherit">
+      </div>
+      <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+          <div class="ui-native-select-wrap" style="width:168px">
+            <select aria-label="{{ f.label }}" class="ui-select-trigger ui-select-trigger--sm ui-native-select" value="{{ f.value }}" onChange="{{ f.set }}" style="height:36px;padding-right:32px;border-style:{{ f.border }}">
+              <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+            </select>
+            <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import>
+          </div>
+        </sc-for>
+      </sc-if>
+      <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ openMore }}" style="height:36px;border-style:dashed">
+        <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="filter" hint-size="14px,14px"></x-import>{{ moreLabel }}
+      </button>
+      <sc-if value="{{ hasActiveFilters }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick="{{ reset }}" style="height:36px">Reset<x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="x" hint-size="14px,14px"></x-import></button>
+      </sc-if>
+      <span style="margin-left:auto;font-size:13px;color:var(--muted-foreground);font-variant-numeric:tabular-nums">{{ shown }} shown</span>
+    </div>
+
+    <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+      <div role="toolbar" aria-label="Bulk actions" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--muted)">
+        <span style="font-size:14px;font-weight:500;margin-right:8px;font-variant-numeric:tabular-nums">{{ selCount }} selected</span>
+        <sc-for list="{{ bulk }}" as="b" hint-placeholder-count="5"><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ b.run }}" style="height:32px">{{ b.label }}</button></sc-for>
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick="{{ clearSel }}" style="height:32px;margin-left:auto">Clear</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showTable }}" hint-placeholder-val="{{ true }}">
+      <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+        <table class="ui-table">
+          <thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)">
+            <th style="width:44px;padding-left:16px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" checked="{{ allSel }}" on-checked-change="{{ toggleAll }}" aria-label="Select all" hint-size="16px,16px"></x-import></th>
+            <th>Employee</th><th>Employee ID</th><th>Designation</th><th>Department</th><th>Role</th><th>Branch</th><th>Teaching</th><th>Contact</th><th>Status</th><th style="width:48px"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Actions</span></th>
+          </tr></thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="s" hint-placeholder-count="8">
+              <tr data-state="{{ s.rowState }}" style="height:56px;opacity:{{ s.opacity }}">
+                <td style="padding-left:16px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" checked="{{ s.sel }}" on-checked-change="{{ s.toggle }}" aria-label="Select {{ s.name }}" hint-size="16px,16px"></x-import></td>
+                <td><button type="button" onClick="{{ s.open }}" style="display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:0;cursor:pointer;color:inherit;text-align:left"><span class="ui-avatar" style="width:32px;height:32px"><span class="ui-avatar-fallback" style="font-size:12px">{{ s.initials }}</span></span><span style="display:flex;flex-direction:column"><span style="font-weight:500">{{ s.name }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ s.email }}</span></span></button></td>
+                <td style="font-family:var(--font-mono);font-size:13px">{{ s.id }}</td>
+                <td>{{ s.designation }}</td>
+                <td>{{ s.dept }}</td>
+                <td><span style="display:flex;gap:4px;align-items:center"><span class="ui-badge ui-badge--secondary">{{ s.role }}</span><sc-if value="{{ s.extraRoles }}" hint-placeholder-val="{{ false }}"><span class="ui-badge ui-badge--outline" title="Multiple roles">+{{ s.extra }}</span></sc-if></span></td>
+                <td>{{ s.branch }}</td>
+                <td>{{ s.teaching }}</td>
+                <td style="font-variant-numeric:tabular-nums">{{ s.phone }}</td>
+                <td><span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ s.dot }}"></span>{{ s.status }}</span></td>
+                <td><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon-sm" aria-label="Open {{ s.name }}" onClick="{{ s.open }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-right" hint-size="16px,16px"></x-import></button></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </sc-if>
+    <sc-if value="{{ showCards }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+        <sc-for list="{{ rows }}" as="s" hint-placeholder-count="6">
+          <button type="button" onClick="{{ s.open }}" style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;min-height:64px;border:0;border-bottom:1px solid var(--border);background:transparent;text-align:left;color:inherit;opacity:{{ s.opacity }}">
+            <span class="ui-avatar" style="width:40px;height:40px;flex-shrink:0"><span class="ui-avatar-fallback" style="font-size:13px">{{ s.initials }}</span></span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+              <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:500;font-size:15px">{{ s.name }}</span><span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ s.dot }}"></span>{{ s.status }}</span></span>
+              <span style="font-size:13px;color:var(--muted-foreground)">{{ s.designation }} · {{ s.branch }}</span>
+              <span style="font-size:12px;color:var(--muted-foreground);font-family:var(--font-mono)">{{ s.id }}</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+      <div class="ui-empty ui-empty--outline" style="min-height:320px">
+        <div class="ui-empty-header"><div class="ui-empty-media ui-empty-media--icon"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="users" hint-size="24px,24px"></x-import></div><div class="ui-empty-title">{{ emptyTitle }}</div><div class="ui-empty-description">{{ emptyDesc }}</div></div>
+        <div class="ui-empty-content" style="flex-direction:row;justify-content:center;flex-wrap:wrap"><button type="button" class="ui-btn ui-btn--outline" onClick="{{ goImport }}" style="height:40px">Bulk Import Staff</button><button type="button" class="ui-btn ui-btn--default" onClick="{{ goNew }}" style="height:40px">Add Staff</button></div>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ r.add }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Add Staff" style="display:flex;flex-direction:column;gap:20px">
+    <nav aria-label="Breadcrumb"><ol style="display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted-foreground)"><li><a href="#staff" onClick="{{ goList }}" style="color:var(--muted-foreground)">Staff</a></li><li aria-hidden="true">/</li><li aria-current="page" style="color:var(--foreground)">Add Staff</li></ol></nav>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+      <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Add Staff</h1><p style="margin:0;font-size:14px;color:var(--muted-foreground)">Six short steps. Your progress is saved as a draft.</p></div>
+      <span style="font-size:13px;color:var(--muted-foreground);display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="circle-check" hint-size="14px,14px"></x-import>{{ draftMsg }}</span>
+    </div>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}">
+      <div style="overflow-x:auto;padding-bottom:4px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Stepper" steps="{{ stepList }}" current="{{ step }}" on-step-click="{{ goStep }}" hint-size="100%,48px"></x-import></div>
+    </sc-if>
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;color:var(--muted-foreground)">Step {{ stepNo }} of 6</span><span style="font-size:17px;font-weight:600">{{ stepTitle }}</span><div class="ui-progress"><div class="ui-progress-indicator" style="transform:translateX(-{{ stepRemain }}%)"></div></div></div>
+    </sc-if>
+
+    <div style="max-width:760px;display:flex;flex-direction:column;gap:24px">
+      <sc-if value="{{ st.s0 }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;align-items:center;gap:16px"><span class="ui-avatar" style="width:64px;height:64px"><span class="ui-avatar-fallback"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="camera" hint-size="20px,20px"></x-import></span></span><div style="display:flex;flex-direction:column;gap:6px"><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" style="height:36px;width:fit-content">Upload photo</button><span style="font-size:12px;color:var(--muted-foreground)">PNG or JPG up to 5 MB (optional)</span></div></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="fn">First name <span style="color:var(--destructive)">*</span></label><input id="fn" class="ui-input" value="{{ f.first }}" onChange="{{ set.first }}" style="height:40px"></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="mn">Middle name <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><input id="mn" class="ui-input" style="height:40px"></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ln">Last name <span style="color:var(--destructive)">*</span></label><input id="ln" class="ui-input" value="{{ f.last }}" onChange="{{ set.last }}" aria-invalid="{{ lastInvalid }}" style="height:40px"><sc-if value="{{ lastInvalid }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--destructive)">Last name is required.</span></sc-if></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="pn">Preferred name <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><input id="pn" class="ui-input" placeholder="Shown in the Teacher Portal" style="height:40px"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="eid">Employee ID <span style="color:var(--destructive)">*</span></label><input id="eid" class="ui-input" defaultValue="EMP-1142" style="height:40px;font-family:var(--font-mono)"><span style="font-size:12px;color:var(--muted-foreground)">Auto-generated. Edit to match an existing HR number.</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="wem">Work email <span style="color:var(--destructive)">*</span></label><input id="wem" type="email" class="ui-input" value="{{ f.email }}" onChange="{{ set.email }}" style="height:40px"></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="wph">Mobile phone <span style="color:var(--destructive)">*</span></label><input id="wph" type="tel" class="ui-input" defaultValue="(204) 555-0199" style="height:40px"></div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Portal login</span><span style="font-size:13px;color:var(--muted-foreground)">Required for teachers to use the Teacher Portal.</span></div><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Switch" checked="{{ f.login }}" on-checked-change="{{ set.login }}" aria-label="Portal login" hint-size="36px,20px"></x-import></div>
+            <sc-if value="{{ f.login }}" hint-placeholder-val="{{ true }}">
+              <div style="border-top:1px solid var(--border);padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:var(--muted-foreground)">Username</span><span style="font-size:14px;font-family:var(--font-mono)">{{ f.email }}</span></div>
+                <div role="radiogroup" aria-label="Account activation" style="display:flex;flex-direction:column;gap:8px">
+                  <sc-for list="{{ inviteOpts }}" as="o" hint-placeholder-count="2">
+                    <button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border:1px solid {{ o.border }};border-radius:var(--radius-md);background:transparent;cursor:pointer;color:inherit">
+                      <span class="ui-radio" data-state="{{ o.state }}" style="margin-top:2px;width:16px;height:16px;border-radius:9999px;border:1px solid var(--input);display:flex;align-items:center;justify-content:center;flex-shrink:0"><sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><span style="width:8px;height:8px;border-radius:9999px;background:var(--primary)"></span></sc-if></span>
+                      <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">{{ o.label }}</span><span style="font-size:13px;color:var(--muted-foreground)">{{ o.desc }}</span></span>
+                    </button>
+                  </sc-for>
+                </div>
+                <span style="font-size:12px;color:var(--muted-foreground)">No default passwords. Staff set their own password and MFA from the activation link.</span>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ st.s1 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="br">Primary campus <span style="color:var(--destructive)">*</span></label><div class="ui-native-select-wrap"><select id="br" class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Weston Campus</option><option>Second Campus</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="dp">Department <span style="color:var(--destructive)">*</span></label><div class="ui-native-select-wrap"><select id="dp" class="ui-select-trigger ui-native-select" value="{{ f.dept }}" onChange="{{ set.dept }}" style="width:100%;height:40px"><sc-for list="{{ depts }}" as="o" hint-placeholder-count="5"><option>{{ o }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="dg">Designation <span style="color:var(--destructive)">*</span></label><div class="ui-native-select-wrap"><select id="dg" class="ui-select-trigger ui-native-select" value="{{ f.designation }}" onChange="{{ set.designation }}" style="width:100%;height:40px"><sc-for list="{{ designations }}" as="o" hint-placeholder-count="8"><option>{{ o }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div><span style="font-size:12px;color:var(--muted-foreground)">Job title. Does not grant access.</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span class="ui-label">Roles <span style="color:var(--destructive)">*</span></span>
+            <span style="font-size:12px;color:var(--muted-foreground)">Roles grant permissions. Staff can hold more than one; permissions combine.</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+              <sc-for list="{{ roleChips }}" as="c" hint-placeholder-count="8">
+                <button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.toggle }}" class="ui-toggle ui-toggle--outline" data-state="{{ c.state }}" style="height:36px;padding:0 12px;border-radius:9999px;gap:6px"><sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="check" hint-size="14px,14px"></x-import></sc-if>{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border)"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Teaching employee</span><span style="font-size:13px;color:var(--muted-foreground)">Can be assigned to classes and subjects.</span></div><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Switch" checked="{{ f.teaching }}" on-checked-change="{{ set.teaching }}" aria-label="Teaching employee" hint-size="36px,20px"></x-import></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Eligible as substitute teacher</span><span style="font-size:13px;color:var(--muted-foreground)">Appears in substitute pickers for the timetable.</span></div><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Switch" default-checked="{{ false }}" aria-label="Substitute eligible" hint-size="36px,20px"></x-import></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="doj">Date of joining <span style="color:var(--destructive)">*</span></label><input id="doj" type="date" class="ui-input" defaultValue="2026-10-05" style="height:40px"></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="es">Employment status <span style="color:var(--destructive)">*</span></label><div class="ui-native-select-wrap"><select id="es" class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Full-time</option><option>Part-time</option><option>Casual / Substitute</option><option>Term contract</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="sh">Assigned shift <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><div class="ui-native-select-wrap"><select id="sh" class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>None</option><option>School day 8:00–3:30</option><option>Child care early 7:00–3:00</option><option>Child care late 10:00–6:00</option><option>Bus route AM/PM</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ st.s2 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ad1">Address line 1 <span style="color:var(--destructive)">*</span></label><input id="ad1" class="ui-input" defaultValue="42 Sample Crescent" style="height:40px"></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ad2">Address line 2 <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><input id="ad2" class="ui-input" style="height:40px"></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ac">City <span style="color:var(--destructive)">*</span></label><input id="ac" class="ui-input" defaultValue="Winnipeg" style="height:40px"></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ap">{{ provLabel }} <span style="color:var(--destructive)">*</span></label><sc-if value="{{ isCA }}" hint-placeholder-val="{{ true }}"><div class="ui-native-select-wrap"><select id="ap" class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Manitoba</option><option>Alberta</option><option>British Columbia</option><option>New Brunswick</option><option>Newfoundland and Labrador</option><option>Nova Scotia</option><option>Northwest Territories</option><option>Nunavut</option><option>Ontario</option><option>Prince Edward Island</option><option>Quebec</option><option>Saskatchewan</option><option>Yukon</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></sc-if><sc-if value="{{ notCA }}" hint-placeholder-val="{{ false }}"><input id="apx" class="ui-input" placeholder="Province / state / region" style="height:40px"></sc-if></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="apc">Postal code <span style="color:var(--destructive)">*</span></label><input id="apc" class="ui-input" defaultValue="R3M 1B7" placeholder="A1A 1A1" style="height:40px;font-family:var(--font-mono)"></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="aco">Country</label><div class="ui-native-select-wrap"><select id="aco" class="ui-select-trigger ui-native-select" value="{{ country }}" onChange="{{ onCountry }}" style="width:100%;height:40px"><sc-for list="{{ countries }}" as="c" hint-placeholder-count="5"><option value="{{ c.n }}">{{ c.n }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ae">Alternate email <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><input id="ae" type="email" class="ui-input" style="height:40px"></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="aph">Alternate phone <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><input id="aph" type="tel" class="ui-input" style="height:40px"></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ st.s3 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="ui-alert has-icon"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="16px,16px"></x-import><div class="ui-alert-title">Showing checks for {{ f.designation }}</div><div class="ui-alert-description">{{ complianceNote }}</div></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="hq">Highest qualification <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><input id="hq" class="ui-input" defaultValue="B.Ed., University of Manitoba" style="height:40px"></div>
+          <div style="display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+            <sc-for list="{{ compliance }}" as="c" hint-placeholder-count="5">
+              <div style="border-bottom:1px solid var(--border)">
+                <button type="button" aria-expanded="{{ c.open }}" onClick="{{ c.toggle }}" style="display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 16px;border:0;background:transparent;cursor:pointer;text-align:left;color:inherit">
+                  <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">{{ c.name }}</span><span style="font-size:13px;color:var(--muted-foreground)">{{ c.summary }}</span></span>
+                  <span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ c.dot }}"></span>{{ c.status }}</span>
+                  <span style="display:flex;transform:rotate({{ c.rot }});transition:transform 150ms"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></span>
+                </button>
+                <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:4px 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px">
+                    <sc-if value="{{ c.hasNumber }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><label class="ui-label" style="font-size:13px">{{ c.numberLabel }}</label><input class="ui-input" defaultValue="{{ c.number }}" style="height:40px;font-family:var(--font-mono)"></div></sc-if>
+                    <sc-if value="{{ c.hasProv }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><label class="ui-label" style="font-size:13px">Licence province</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Manitoba</option><option>Ontario</option><option>Saskatchewan</option><option>Alberta</option><option>British Columbia</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div></sc-if>
+                    <div style="display:flex;flex-direction:column;gap:6px"><label class="ui-label" style="font-size:13px">Status</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" defaultValue="{{ c.status }}" style="width:100%;height:40px"><option>Verified</option><option>Submitted</option><option>Not started</option><option>Expired</option><option>Not required</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+                    <div style="display:flex;flex-direction:column;gap:6px"><label class="ui-label" style="font-size:13px">Issued</label><input type="date" class="ui-input" defaultValue="{{ c.issued }}" style="height:40px"></div>
+                    <sc-if value="{{ c.expires }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:6px"><label class="ui-label" style="font-size:13px">Expiry</label><input type="date" class="ui-input" defaultValue="{{ c.expiry }}" style="height:40px"></div></sc-if>
+                    <div style="display:flex;flex-direction:column;gap:6px"><label class="ui-label" style="font-size:13px">Reminder</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>30 days before</option><option>60 days before</option><option>90 days before</option><option>No reminder</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+                    <div style="grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px dashed var(--border);border-radius:var(--radius-md);font-size:13px;color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="upload" hint-size="16px,16px"></x-import><span style="flex:1">{{ c.fileLabel }}</span><button type="button" class="ui-btn ui-btn--outline ui-btn--xs" style="height:28px">Attach</button></div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <span style="font-size:13px;color:var(--muted-foreground)">Legacy fields (e.g. payroll IDs) can be added by your school as Custom Fields.</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ st.s4 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="ui-dropzone" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:32px;border:1px dashed var(--border);border-radius:var(--radius-lg);text-align:center">
+            <span class="ui-dropzone-icon" style="width:40px;height:40px;border-radius:var(--radius-lg);background:var(--muted);display:flex;align-items:center;justify-content:center"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="upload" hint-size="20px,20px"></x-import></span>
+            <span style="font-size:14px;font-weight:500">Drop files or browse</span>
+            <span style="font-size:13px;color:var(--muted-foreground)">PDF, JPG or PNG up to 25 MB. Tag each file with a category.</span>
+          </div>
+          <div style="display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+            <sc-for list="{{ docs }}" as="d" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+                <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="file-text" hint-size="18px,18px"></x-import>
+                <span style="flex:1 1 180px;display:flex;flex-direction:column"><span style="font-size:14px;font-weight:500">{{ d.name }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ d.size }} · {{ d.linked }}</span></span>
+                <span class="ui-badge ui-badge--secondary">{{ d.cat }}</span>
+                <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon-sm" aria-label="Remove {{ d.name }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="trash" hint-size="14px,14px"></x-import></button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ st.s5 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <sc-if value="{{ lastInvalid }}" hint-placeholder-val="{{ false }}">
+            <div class="ui-alert ui-alert--destructive has-icon"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="circle-alert" hint-size="16px,16px"></x-import><div class="ui-alert-title">1 required field is missing</div><div class="ui-alert-description">Last name · Account &amp; Identity</div></div>
+          </sc-if>
+          <sc-for list="{{ review }}" as="rv" hint-placeholder-count="5">
+            <div style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)"><span style="font-size:14px;font-weight:600">{{ rv.title }}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick="{{ rv.edit }}" style="height:32px">Edit</button></div>
+              <dl style="margin:0;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 24px">
+                <sc-for list="{{ rv.items }}" as="it" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:2px"><dt style="font-size:12px;color:var(--muted-foreground)">{{ it.k }}</dt><dd style="margin:0;font-size:14px">{{ it.v }}</dd></div></sc-for>
+              </dl>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="position:sticky;bottom:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--border);background:var(--background);max-width:760px">
+      <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button type="button" class="ui-btn ui-btn--outline" onClick="{{ back }}" style="height:44px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="arrow-left" hint-size="16px,16px"></x-import>Back</button></sc-if>
+      <span style="flex:1"></span>
+      <button type="button" class="ui-btn ui-btn--ghost" onClick="{{ saveDraft }}" style="height:44px">Save Draft</button>
+      <button type="button" class="ui-btn ui-btn--default" onClick="{{ next }}" style="height:44px;min-width:120px">{{ nextLabel }}</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ r.detail }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Staff Detail" style="display:flex;flex-direction:column;gap:20px">
+    <nav aria-label="Breadcrumb"><ol style="display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted-foreground)"><li><a href="#staff" onClick="{{ goList }}" style="color:var(--muted-foreground)">Staff</a></li><li aria-hidden="true">/</li><li aria-current="page" style="color:var(--foreground)">{{ p.name }}</li></ol></nav>
+    <sc-if value="{{ p.deactivated }}" hint-placeholder-val="{{ false }}">
+      <div class="ui-alert has-icon" style="background:var(--muted)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="16px,16px"></x-import><div class="ui-alert-title">Deactivated on 2026-08-30</div><div class="ui-alert-description"><p>Login is disabled and this employee is removed from class and subject assignments. Records are kept for audit.</p><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ reactivate }}" style="height:32px;margin-top:6px">Reactivate</button></div></div>
+    </sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+      <span class="ui-avatar" style="width:64px;height:64px"><span class="ui-avatar-fallback" style="font-size:20px;font-weight:500">{{ p.initials }}</span></span>
+      <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ p.name }}</h1><span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ p.dot }}"></span>{{ p.status }}</span></div>
+        <span style="font-size:14px;color:var(--muted-foreground)">{{ p.designation }} · {{ p.dept }} · {{ p.branch }} · <span style="font-family:var(--font-mono)">{{ p.id }}</span></span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="ui-btn ui-btn--outline" onClick="{{ resend }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="mail" hint-size="16px,16px"></x-import>Resend invite</button>
+        <button type="button" class="ui-btn ui-btn--default" onClick="{{ goNew }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="pencil" hint-size="16px,16px"></x-import>Edit</button>
+      </div>
+    </div>
+    <div class="ui-tabs-list ui-tabs-list--line" role="tablist" style="border-bottom:1px solid var(--border);width:100%;justify-content:flex-start;border-radius:0;height:40px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none">
+      <sc-for list="{{ dTabs }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" class="ui-tabs-trigger" data-state="{{ t.state }}" onClick="{{ t.pick }}" style="height:40px;flex:0 0 auto">{{ t.label }}</button></sc-for>
+    </div>
+
+    <sc-if value="{{ dt.overview }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+        <dl style="flex:2 1 420px;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 32px">
+          <sc-for list="{{ overview }}" as="o" hint-placeholder-count="8"><div style="display:flex;flex-direction:column;gap:4px"><dt style="font-size:13px;color:var(--muted-foreground)">{{ o.k }}</dt><dd style="margin:0;font-size:14px">{{ o.v }}</dd></div></sc-for>
+          <div style="display:flex;flex-direction:column;gap:4px"><dt style="font-size:13px;color:var(--muted-foreground);display:flex;align-items:center;gap:6px">Date of birth <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="eye" hint-size="12px,12px"></x-import></dt><dd style="margin:0;font-size:14px;display:flex;align-items:center;gap:8px"><span style="font-family:var(--font-mono)">{{ dob }}</span><button type="button" class="ui-btn ui-btn--link ui-btn--xs" onClick="{{ revealDob }}" style="padding:0;height:24px">{{ dobCta }}</button></dd></div>
+        </dl>
+        <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:14px;font-weight:600">Compliance</span>
+          <sc-for list="{{ pCompliance }}" as="c" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--border)"><span style="display:flex;flex-direction:column"><span style="font-size:14px">{{ c.name }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ c.summary }}</span></span><span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ c.dot }}"></span>{{ c.status }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ dt.roles }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:24px;max-width:880px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:16px;font-weight:600">Roles &amp; scope</h2><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ goRoles }}" style="height:36px">Manage roles</button></div>
+          <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF"><table class="ui-table"><thead><tr><th style="padding-left:16px">Role</th><th>Scope</th><th>Granted</th></tr></thead><tbody>
+            <sc-for list="{{ pRoles }}" as="rr" hint-placeholder-count="2"><tr style="height:48px"><td style="padding-left:16px;font-weight:500">{{ rr.role }}</td><td>{{ rr.scope }}</td><td style="color:var(--muted-foreground)">{{ rr.granted }}</td></tr></sc-for>
+          </tbody></table></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:16px;font-weight:600">Teaching assignments · 2026–27</h2><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ goAssign }}" style="height:36px">Edit assignments</button></div>
+          <sc-if value="{{ hasAssign }}" hint-placeholder-val="{{ true }}">
+            <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF"><table class="ui-table"><thead><tr><th style="padding-left:16px">Class</th><th>Subject</th><th>Type</th><th style="text-align:right">Periods / week</th></tr></thead><tbody>
+              <sc-for list="{{ pAssign }}" as="a" hint-placeholder-count="3"><tr style="height:48px"><td style="padding-left:16px;font-weight:500">{{ a.cls }}</td><td>{{ a.subj }}</td><td>{{ a.type }}</td><td style="text-align:right;font-variant-numeric:tabular-nums">{{ a.ppw }}</td></tr></sc-for>
+            </tbody></table></div>
+          </sc-if>
+          <sc-if value="{{ noAssign }}" hint-placeholder-val="{{ false }}"><div class="ui-empty ui-empty--outline" style="padding:24px"><div class="ui-empty-header"><div class="ui-empty-title" style="font-size:15px">Not a teaching employee</div><div class="ui-empty-description">Turn on “Teaching employee” to assign classes and subjects.</div></div></div></sc-if>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ dt.docs }}" hint-placeholder-val="{{ false }}">
+      <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF"><table class="ui-table"><thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)"><th style="padding-left:16px">Item</th><th>Status</th><th>Issued</th><th>Expiry</th><th>Reminder</th><th>Attachment</th></tr></thead><tbody>
+        <sc-for list="{{ pCompliance }}" as="c" hint-placeholder-count="4"><tr style="height:52px"><td style="padding-left:16px;font-weight:500">{{ c.name }}</td><td><span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ c.dot }}"></span>{{ c.status }}</span></td><td style="font-variant-numeric:tabular-nums">{{ c.issuedFmt }}</td><td style="font-variant-numeric:tabular-nums;color:{{ c.expColor }}">{{ c.expiryFmt }}</td><td>30 days before</td><td><button type="button" class="ui-btn ui-btn--link ui-btn--xs" style="padding:0">{{ c.file }}</button></td></tr></sc-for>
+      </tbody></table></div>
+    </sc-if>
+    <sc-if value="{{ dt.activity }}" hint-placeholder-val="{{ false }}">
+      <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-width:720px">
+        <sc-for list="{{ pActivity }}" as="e" hint-placeholder-count="5">
+          <li style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+            <span style="width:32px;height:32px;border-radius:var(--radius-md);background:var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="{{ e.icon }}" hint-size="14px,14px"></x-import></span>
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px">{{ e.text }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ e.who }} · {{ e.when }}</span></span>
+          </li>
+        </sc-for>
+      </ol>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="ui-overlay" onClick="{{ closeMore }}"></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="mf-t" class="ui-sheet ui-sheet--right" style="width:100%;max-width:400px;gap:0">
+    <div class="ui-sheet-header" style="padding:20px 24px;border-bottom:1px solid var(--border)"><h2 id="mf-t" class="ui-sheet-title" style="font-size:18px">Filters</h2><p class="ui-dialog-description">Less common filters live here to keep the directory calm.</p></div>
+    <div style="flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label">{{ f.label }}</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" value="{{ f.value }}" onChange="{{ f.set }}" style="width:100%;height:44px"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+        </sc-for>
+        <div style="height:1px;background:var(--border)"></div>
+      </sc-if>
+      <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label">Designation</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Any designation</option><sc-for list="{{ designations }}" as="o" hint-placeholder-count="8"><option>{{ o }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label">Teaching status</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" value="{{ teachF }}" onChange="{{ setTeachF }}" style="width:100%;height:40px"><option value="">Any</option><option value="Teaching">Teaching</option><option value="Non-teaching">Non-teaching</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label">Compliance</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Any</option><option>Expiring in 30 days</option><option>Expired</option><option>Missing documents</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+      <label style="display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" hint-size="16px,16px"></x-import>Substitute eligible only</label>
+      <label style="display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" hint-size="16px,16px"></x-import>Login not yet activated</label>
+      <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label">Joined between</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input type="date" class="ui-input" style="height:40px"><input type="date" class="ui-input" style="height:40px"></div></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;padding:16px 24px;border-top:1px solid var(--border)"><button type="button" class="ui-btn ui-btn--ghost" onClick="{{ reset }}" style="height:44px">Reset</button><button type="button" class="ui-btn ui-btn--default" onClick="{{ closeMore }}" style="height:44px">Show {{ shown }} results</button></div>
+  </div>
+</sc-if>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props="{&quot;route&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;staff&quot;,&quot;options&quot;:[&quot;staff&quot;,&quot;staff-new&quot;,&quot;staff-detail&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;go&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;toast&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;mobile&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;empty&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const OK = 'var(--success)', WARN = 'oklch(0.75 0.15 75)', MUTED = 'var(--muted-foreground)', BAD = 'var(--destructive)';
+const STAFF = [
+  ['EMP-1007', 'Gurpreet Dhillon', 'Principal', 'Academics', ['Principal'], 'All campuses', true, '(204) 555-0101', 'Active'],
+  ['EMP-1042', 'Sarah Mitchell', 'Class Teacher', 'Academics', ['Class Teacher'], 'Weston Campus', true, '(204) 555-0142', 'Active'],
+  ['EMP-1051', 'Harpreet Grewal', 'Class Teacher (Coordinator)', 'Academics', ['Class Teacher (Coordinator)', 'Teacher'], 'Weston Campus', true, '(204) 555-0151', 'Active'],
+  ['EMP-1063', 'Emily Chen', 'Teacher', 'Academics', ['Teacher'], 'Weston Campus', true, '(204) 555-0163', 'Active'],
+  ['EMP-1088', 'Daniel Okafor', 'Teacher', 'Academics', ['Teacher'], 'Weston Campus', true, '(204) 555-0188', 'Active'],
+  ['EMP-1094', 'Olivia Bergeron', 'Dance Teacher', 'Academics', ['Dance Teacher'], 'Second Campus', true, '(204) 555-0194', 'Active'],
+  ['EMP-1099', 'Rachel Moreau', 'Teacher Assistant', 'Academics', ['Teacher Assistant'], 'Weston Campus', true, '(204) 555-0199', 'Deactivated'],
+  ['EMP-1110', 'Jas Brar', 'Office Administrator', 'Office Administration', ['Office Administrator', 'General'], 'Second Campus', false, '(204) 555-0110', 'Active'],
+  ['EMP-1121', 'Priya Sharma', 'ECE Teacher', 'Child Care Centre', ['ECE Teacher'], 'Second Campus', true, '(204) 555-0121', 'On leave'],
+  ['EMP-1128', 'Aisha Rahman', 'Child Care Assistant', 'Child Care Centre', ['Child Care Assistant'], 'Weston Campus', false, '(204) 555-0128', 'Active'],
+  ['EMP-1135', 'Mark Leblanc', 'Driver', 'Transportation', ['Driver'], 'Weston Campus', false, '(204) 555-0135', 'Active'],
+  ['EMP-1140', 'Kevin Walsh', 'Teacher', 'Casual / Substitute', ['Teacher'], 'All campuses', true, '(204) 555-0140', 'Pending invite'],
+].map(r => ({ id: r[0], name: r[1], designation: r[2], dept: r[3], roles: r[4], branch: r[5], teachingB: r[6], phone: r[7], status: r[8], email: r[1].toLowerCase().split(' ').join('.') + '@dasmesh-demo.ca' }));
+const TONE = { Active: OK, 'On leave': WARN, 'Pending invite': 'var(--blue-600)', Deactivated: MUTED };
+const DEPTS = ['Academics', 'Office Administration', 'Casual / Substitute', 'Transportation', 'Child Care Centre'];
+const DESIG = ['Administrator', 'Principal', 'Class Teacher', 'Class Teacher (Coordinator Admin)', 'Class Teacher (Coordinator)', 'Class Teacher (LTP)', 'Teacher', 'Teacher Assistant', 'Dance Teacher', 'ECE Teacher', 'Child Care Assistant', 'Office Administrator', 'Driver', 'Transportation', 'General'];
+const ROLES = ['Administrator', 'Principal', 'Class Teacher', 'Class Teacher (Coordinator Admin)', 'Class Teacher (Coordinator)', 'Class Teacher (LTP)', 'Teacher', 'Teacher Assistant', 'Dance Teacher', 'ECE Teacher', 'Child Care Assistant', 'Office Administrator', 'Driver', 'Transportation', 'General'];
+const STEPS = ['Account & Identity', 'Employment', 'Contact & Address', 'Qualifications & Compliance', 'Documents', 'Review & Create'];
+const fmt = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-CA') : '—';
+
+function complianceFor(designation, roles, teaching) {
+  const driver = /Driver|Transportation/.test(designation) || roles.some(r => /Driver|Transportation/.test(r));
+  const child = /ECE|Child Care|Teacher/.test(designation) || teaching;
+  const list = [];
+  if (teaching) list.push({ k: 'lic', name: 'Teacher licence', numberLabel: 'Licence number', number: 'MB-TC-208841', hasProv: true, status: 'Verified', issued: '2019-07-01', expiry: '', expires: false, file: 'licence.pdf' });
+  list.push({ k: 'police', name: 'Police / Criminal Record Check', numberLabel: '', status: 'Verified', issued: '2025-11-02', expiry: '2026-10-30', expires: true, file: 'crc-2025.pdf' });
+  if (child || driver) list.push({ k: 'car', name: 'Child Abuse Registry Check', status: 'Verified', issued: '2025-11-02', expiry: '2028-11-02', expires: true, file: 'car-2025.pdf' });
+  list.push({ k: 'fa', name: 'First Aid / CPR certificate', status: driver ? 'Expiring' : 'Verified', issued: '2023-10-14', expiry: '2026-10-14', expires: true, file: 'first-aid.pdf' });
+  if (driver) { list.push({ k: 'abs', name: "Driver's abstract", numberLabel: 'Licence class', number: 'Class 2', status: 'Verified', issued: '2026-08-20', expiry: '2027-08-20', expires: true, file: 'abstract.pdf' }); list.push({ k: 'plate', name: 'Vehicle', numberLabel: 'Vehicle plate', number: 'SCH 204', status: 'Verified', issued: '2026-01-10', expiry: '', expires: false, file: 'registration.pdf' }); }
+  list.push({ k: 'orient', name: 'Orientation', status: 'Not started', issued: '', expiry: '', expires: false, file: '' });
+  list.push({ k: 'work', name: 'Work authorization', status: 'Verified', issued: '2018-05-01', expiry: '', expires: false, file: '' });
+  return list;
+}
+
+class Component extends DCLogic {
+  state = { country: 'Canada', q: '', branch: '', dept: '', role: '', status: '', teachF: '', sel: {}, more: false, step: 0, openC: 'police', invite: 'now', f: { first: 'Nicole', last: 'Fontaine', email: 'nicole.fontaine@dasmesh-demo.ca', login: true, dept: 'Academics', designation: 'Class Teacher', roles: ['Class Teacher'], teaching: true }, touched: false, draftAt: null, tab: 'overview', reveal: false };
+  componentDidUpdate(pp) { if (pp.route !== this.props.route || (pp.params || {}).id !== (this.props.params || {}).id) { if (this.state.tab !== 'overview' || this.state.reveal) this.setState({ tab: 'overview', reveal: false }); } }
+  renderVals() {
+    const p = this.props, s = this.state, route = p.route || 'staff', mobile = !!p.mobile;
+    const go = (r, x) => (e) => { if (e && e.preventDefault) e.preventDefault(); p.go && p.go(r, x); };
+    const toast = (t, d) => p.toast && p.toast(t, d);
+    const q = s.q.toLowerCase();
+    const src = p.empty ? [] : STAFF;
+    const filtered = src.filter(x => (!q || (x.name + x.id + x.email).toLowerCase().includes(q)) && (!s.branch || x.branch === s.branch) && (!s.dept || x.dept === s.dept) && (!s.role || x.roles.includes(s.role)) && (!s.status || x.status === s.status) && (!s.teachF || (s.teachF === 'Teaching') === x.teachingB));
+    const rows = filtered.map(x => ({ ...x, initials: x.name.split(' ').map(n => n[0]).join(''), role: x.roles[0], extraRoles: x.roles.length > 1, extra: x.roles.length - 1, teaching: x.teachingB ? 'Teaching' : 'Non-teaching', dot: TONE[x.status], sel: !!s.sel[x.id], rowState: s.sel[x.id] ? 'selected' : undefined, opacity: x.status === 'Deactivated' ? 0.6 : 1, toggle: (v) => this.setState(st => ({ sel: { ...st.sel, [x.id]: v } })), open: go('staff-detail', { id: x.id }) }));
+    const selCount = Object.values(s.sel).filter(Boolean).length;
+    const mk = (label, key, all, opts) => ({ label, value: s[key], border: s[key] ? 'solid' : 'dashed', set: (e) => this.setState({ [key]: e.target.value }), options: [{ v: '', l: all }, ...opts.map(o => ({ v: o, l: o }))] });
+    const filters = [mk('Branch', 'branch', 'All branches', ['Weston Campus', 'Second Campus', 'All campuses']), mk('Department', 'dept', 'All departments', DEPTS), mk('Role', 'role', 'All roles', ROLES), mk('Status', 'status', 'Any status', ['Active', 'On leave', 'Pending invite', 'Deactivated'])];
+    const activeCount = ['branch', 'dept', 'role', 'status', 'teachF'].filter(k => s[k]).length;
+
+    const f = s.f, setF = (k, v) => this.setState(st => ({ f: { ...st.f, [k]: v }, draftAt: null }));
+    const comp = complianceFor(f.designation, f.roles, f.teaching).map(c => ({ ...c, open: s.openC === c.k, rot: s.openC === c.k ? '180deg' : '0deg', toggle: () => this.setState(st => ({ openC: st.openC === c.k ? '' : c.k })), hasNumber: !!c.numberLabel, hasProv: !!c.hasProv, dot: c.status === 'Verified' ? OK : c.status === 'Expiring' ? WARN : MUTED, summary: c.expires ? 'Expires ' + fmt(c.expiry) : (c.issued ? 'Issued ' + fmt(c.issued) : 'Not recorded'), fileLabel: c.file ? c.file + ' attached' : 'No attachment' }));
+    const isDriver = comp.some(c => c.k === 'abs');
+    const lastInvalid = s.touched && !f.last.trim() ? 'true' : undefined;
+    const next = () => {
+      if (s.step === 0 && !f.last.trim()) { this.setState({ touched: true }); return; }
+      if (s.step < 5) { this.setState({ step: s.step + 1 }); window.scrollTo(0, 0); return; }
+      toast('Staff member created', 'Activation email sent to ' + f.email); p.go && p.go('staff-detail', { id: 'EMP-1042' });
+    };
+
+    const person = STAFF.find(x => x.id === ((p.params || {}).id)) || STAFF[1];
+    const pComp = complianceFor(person.designation, person.roles, person.teachingB).map(c => ({ ...c, dot: c.status === 'Verified' ? OK : c.status === 'Expiring' ? WARN : MUTED, summary: c.expires ? 'Expires ' + fmt(c.expiry) : (c.issued ? 'Issued ' + fmt(c.issued) : 'Not recorded'), issuedFmt: fmt(c.issued), expiryFmt: c.expires ? fmt(c.expiry) : 'No expiry', expColor: c.status === 'Expiring' ? BAD : 'inherit', file: c.file || 'Upload' }));
+    const assigns = person.teachingB ? (person.id === 'EMP-1042' ? [['Grade 5-A', 'Homeroom', 'Class teacher', 5], ['Grade 5-A', 'English Language Arts', 'Subject', 6], ['Grade 5-A', 'Social Studies', 'Subject', 3], ['Grade 6-A', 'English Language Arts', 'Subject', 6]] : [['Grade 7-A', 'Mathematics', 'Subject', 6], ['Grade 8-A', 'Mathematics', 'Subject', 6], ['Grade 8-B', 'Mathematics', 'Subject', 6]]) : [];
+
+    return {
+      r: { list: route === 'staff', add: route === 'staff-new', detail: route === 'staff-detail' },
+      mobile, desk: !mobile, goImport: go('import'), goNew: go('staff-new'), goList: go('staff'), goRoles: go('roles'), goAssign: go('assignments'),
+      total: src.length, q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+      filters, moreLabel: mobile ? (activeCount ? 'Filters · ' + activeCount : 'Filters') : (s.teachF ? 'More filters · 1' : 'More filters'),
+      hasActiveFilters: activeCount > 0 || !!s.q, reset: () => this.setState({ q: '', branch: '', dept: '', role: '', status: '', teachF: '' }),
+      openMore: () => this.setState({ more: true }), closeMore: () => this.setState({ more: false }), moreOpen: s.more,
+      teachF: s.teachF, setTeachF: (e) => this.setState({ teachF: e.target.value }), designations: DESIG, depts: DEPTS,
+      shown: rows.length, rows, showTable: !mobile && rows.length > 0, showCards: mobile && rows.length > 0, noRows: rows.length === 0,
+      emptyTitle: src.length ? 'No staff match these filters' : 'No staff yet', emptyDesc: src.length ? 'Try removing a filter or searching by employee ID.' : 'Add staff one at a time, or import a spreadsheet from your HR system.',
+      allSel: rows.length > 0 && rows.every(r => r.sel), toggleAll: (v) => this.setState({ sel: v ? Object.fromEntries(rows.map(r => [r.id, true])) : {} }),
+      hasSel: selCount > 0, selCount, clearSel: () => this.setState({ sel: {} }),
+      bulk: ['Assign Branch', 'Assign Role', 'Activate', 'Deactivate', 'Export'].map(l => ({ label: l, run: () => { toast(l + ' · ' + selCount + ' staff', l === 'Export' ? 'Export is logged in the Audit Log.' : 'Changes recorded in the Audit Log.'); this.setState({ sel: {} }); } })),
+
+      stepList: STEPS.map(t => ({ title: t })), step: s.step, stepNo: s.step + 1, stepTitle: STEPS[s.step], stepRemain: Math.round(100 - (s.step + 1) / 6 * 100),
+      goStep: (i) => this.setState({ step: i }), st: { s0: s.step === 0, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5 },
+      canBack: s.step > 0, back: () => this.setState({ step: s.step - 1 }), country: s.country, countries: ['Canada','United States','Australia','France','Germany','India','Ireland','Italy','Jamaica','Japan','Mexico','Netherlands','New Zealand','Nigeria','Pakistan','Philippines','South Africa','South Korea','United Kingdom','Other'].map(n => ({ n })), onCountry: (e) => this.setState({ country: e.target.value }), isCA: s.country === 'Canada', notCA: s.country !== 'Canada', provLabel: s.country === 'Canada' ? 'Province / Territory' : 'Province / state / region', next, nextLabel: s.step === 5 ? 'Create Staff' : 'Continue',
+      saveDraft: () => { this.setState({ draftAt: new Date() }); toast('Draft saved', 'Find it under Staff → Drafts.'); },
+      draftMsg: s.draftAt ? 'Draft saved just now' : 'Autosaves as you go',
+      f, lastInvalid,
+      set: { first: (e) => setF('first', e.target.value), last: (e) => setF('last', e.target.value), email: (e) => setF('email', e.target.value), login: (v) => setF('login', v), dept: (e) => setF('dept', e.target.value), designation: (e) => setF('designation', e.target.value), teaching: (v) => setF('teaching', v) },
+      inviteOpts: [['now', 'Send activation email now', 'They receive a secure link to set a password.'], ['later', 'Send later', 'Create the account; invite from their profile when ready.']].map(([v, l, d]) => ({ label: l, desc: d, on: s.invite === v, state: s.invite === v ? 'checked' : 'unchecked', border: s.invite === v ? 'var(--foreground)' : 'var(--border)', pick: () => this.setState({ invite: v }) })),
+      roleChips: ROLES.map(r => ({ label: r, on: f.roles.includes(r), state: f.roles.includes(r) ? 'on' : 'off', toggle: () => setF('roles', f.roles.includes(r) ? f.roles.filter(x => x !== r) : [...f.roles, r]) })),
+      compliance: comp,
+      complianceNote: isDriver ? "Driver's abstract and vehicle fields are shown because this role drives students." : (f.teaching ? "Teacher licence is shown for teaching employees. Driver fields are hidden for this role." : 'Teacher licence and driver fields are hidden for this role.'),
+      docs: [['licence.pdf', '420 KB', 'Linked to Teacher licence', 'Compliance'], ['crc-2025.pdf', '1.1 MB', 'Linked to Police check', 'Compliance'], ['resume-nfontaine.pdf', '220 KB', 'Not linked', 'Employment']].map(([name, size, linked, cat]) => ({ name, size, linked, cat })),
+      review: [
+        { title: 'Account & Identity', step: 0, items: [['Name', (f.first + ' ' + f.last).trim() || '—'], ['Employee ID', 'EMP-1142'], ['Work email', f.email], ['Portal login', f.login ? (s.invite === 'now' ? 'Invite on create' : 'Invite later') : 'Disabled']] },
+        { title: 'Employment', step: 1, items: [['Campus', 'Weston Campus'], ['Department', f.dept], ['Designation', f.designation], ['Roles', f.roles.join(', ') || '—'], ['Teaching', f.teaching ? 'Yes' : 'No'], ['Joining', '2026-10-05']] },
+        { title: 'Contact & Address', step: 2, items: [['Address', '42 Sample Crescent, Winnipeg, MB R3M 1B7'], ['Country', 'Canada']] },
+        { title: 'Qualifications & Compliance', step: 3, items: comp.map(c => [c.name, c.status]) },
+        { title: 'Documents', step: 4, items: [['Files', '3 attached']] },
+      ].map(x => ({ title: x.title, items: x.items.map(([k, v]) => ({ k, v })), edit: () => this.setState({ step: x.step }) })),
+
+      p: { ...person, initials: person.name.split(' ').map(n => n[0]).join(''), dot: TONE[person.status], deactivated: person.status === 'Deactivated' },
+      reactivate: () => toast('Reactivation requested', 'Principal approval required.'), resend: () => toast('Invitation sent', person.email),
+      dTabs: [['overview', 'Overview'], ['roles', 'Roles & assignments'], ['docs', 'Documents & compliance'], ['activity', 'Activity']].map(([v, l]) => ({ label: l, state: s.tab === v ? 'active' : 'inactive', pick: () => this.setState({ tab: v }) })),
+      dt: { overview: s.tab === 'overview', roles: s.tab === 'roles', docs: s.tab === 'docs', activity: s.tab === 'activity' },
+      overview: [['Work email', person.email], ['Mobile', person.phone], ['Department', person.dept], ['Designation', person.designation], ['Roles', person.roles.join(', ')], ['Teaching', person.teachingB ? 'Teaching employee' : 'Non-teaching'], ['Campus', person.branch], ['Date of joining', '2019-08-21'], ['Employment status', 'Full-time'], ['Login', person.status === 'Pending invite' ? 'Invitation pending' : 'Active · MFA on']].map(([k, v]) => ({ k, v })),
+      dob: s.reveal ? '1988-03-14' : '••• ••, 19••', dobCta: s.reveal ? 'Hide' : 'Reveal',
+      revealDob: () => { if (!s.reveal) toast('Access logged', 'Viewing date of birth is recorded in the Audit Log.'); this.setState({ reveal: !s.reveal }); },
+      pCompliance: pComp,
+      pRoles: person.roles.map((r, i) => ({ role: r, scope: person.branch === 'All campuses' ? 'All School' : (/Teacher|Assistant/.test(r) ? 'Assigned classes · ' + person.branch : 'Own campus · ' + person.branch), granted: i ? '2026-09-02 by Amrit Kaur' : '2019-08-21 by Amrit Kaur' })),
+      pAssign: assigns.map(([cls, subj, type, ppw]) => ({ cls, subj, type, ppw })), hasAssign: assigns.length > 0, noAssign: assigns.length === 0,
+      pActivity: [['clipboard-check', 'Role “Teacher” scope changed to Assigned classes', 'Amrit Kaur', '2026-09-26'], ['eye', 'Date of birth revealed', 'Jas Brar', '2026-09-18'], ['file-text', 'Police check document uploaded', 'Amrit Kaur', '2025-11-02'], ['user-plus', 'Assigned to Grade 5-A as class teacher', 'Amrit Kaur', '2025-08-28'], ['mail', 'Activation email sent', 'System', '2019-08-21']].map(([icon, text, who, when]) => ({ icon, text, who, when })),
+    };
+  }
+}
+</script>
+</body>
+</html>

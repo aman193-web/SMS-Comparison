@@ -1,0 +1,515 @@
+{
+  "client": [
+    {
+      "id": "home",
+      "active": "v-home",
+      "title": "Good morning · Office admin dashboard",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "students",
+      "active": "v-students",
+      "title": "Noor A. · Reg No 20417",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "employees",
+      "active": "v-employees",
+      "title": "Ms. H. Sandhu · Employee code 1042",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "hr",
+      "active": "v-hr",
+      "title": "HR department",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "academics",
+      "active": "v-academics",
+      "title": "Academics",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "attendance",
+      "active": "v-attendance",
+      "title": "Attendance · Grade 3-B",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "timetable",
+      "active": "v-timetable",
+      "title": "Timetable and duty schedule",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "curriculum",
+      "active": "v-curriculum",
+      "title": "Curriculum",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "planning",
+      "active": "v-planning",
+      "title": "Classroom planning · 2027-28",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "admissions",
+      "active": "v-admissions",
+      "title": "Admissions and withdrawals",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "requests",
+      "active": "v-requests",
+      "title": "Requests",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "inbox",
+      "active": "v-inbox",
+      "title": "Messages and calls",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "fees",
+      "active": "v-fees",
+      "title": "Accounts",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "buses",
+      "active": "v-buses",
+      "title": "Transportation",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "bus-routes",
+      "active": "v-buses",
+      "title": "Transportation",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "bus-attendance",
+      "active": "v-buses",
+      "title": "Transportation",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "bus-fleet",
+      "active": "v-buses",
+      "title": "Transportation",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "bus-drivers",
+      "active": "v-buses",
+      "title": "Transportation",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "bus-logs",
+      "active": "v-buses",
+      "title": "Transportation",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "bus-forms",
+      "active": "v-buses",
+      "title": "Transportation",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "bus-alerts",
+      "active": "v-buses",
+      "title": "Transportation",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "bus-training",
+      "active": "v-buses",
+      "title": "Transportation",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "front-desk",
+      "active": "v-front-desk",
+      "title": "Visitors and outsiders",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "maintenance",
+      "active": "v-maintenance",
+      "title": "Maintenance & keys",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "assistant",
+      "active": "v-assistant",
+      "title": "AI oversight",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "exams",
+      "active": "v-exams",
+      "title": "Examinations",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "broadcast",
+      "active": "v-broadcast",
+      "title": "Circulars, polls and groups",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "forms",
+      "active": "v-forms",
+      "title": "Forms and request setup",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "calendars",
+      "active": "v-calendars",
+      "title": "Calendars",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "social",
+      "active": "v-social",
+      "title": "Social media",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "training",
+      "active": "v-training",
+      "title": "Training",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "logs",
+      "active": "v-logs",
+      "title": "Daily logs",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "payroll",
+      "active": "v-payroll",
+      "title": "Timesheets and payroll",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "bulk-upload",
+      "active": "v-bulk-upload",
+      "title": "Bulk upload",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "setup",
+      "active": "v-setup",
+      "title": "Basic setup",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "health",
+      "active": "v-health",
+      "title": "Health and safety",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "daycare",
+      "active": "v-daycare",
+      "title": "Before and after day care",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "galleries",
+      "active": "v-galleries",
+      "title": "Photo galleries",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "library",
+      "active": "v-library",
+      "title": "Library and inventory",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "events",
+      "active": "v-events",
+      "title": "Events, field trips and facility booking",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "reports",
+      "active": "v-reports",
+      "title": "Reports hub",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "my-account",
+      "active": "v-my-account",
+      "title": "Notifications and my settings",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "help",
+      "active": "v-help",
+      "title": "Help and support",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "homework",
+      "active": "v-homework",
+      "title": "Homework and planner",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "tasks",
+      "active": "v-tasks",
+      "title": "Tasks",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "support",
+      "active": "v-support",
+      "title": "Student services",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "alumni",
+      "active": "v-alumni",
+      "title": "Alumni",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "emergency",
+      "active": "v-emergency",
+      "title": "Emergency alerts",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "sysadmin",
+      "active": "v-sysadmin",
+      "title": "Users, security and data",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "flows",
+      "active": "v-flows",
+      "title": "Workflows and connections",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "appointments",
+      "active": "v-appointments",
+      "title": "Appointments and meetings",
+      "about": true,
+      "overflow": false
+    },
+    {
+      "id": "sop",
+      "active": "v-sop",
+      "title": "SOPs and flowcharts",
+      "about": true,
+      "overflow": false
+    }
+  ],
+  "native": [
+    {
+      "id": "today",
+      "title": "Today",
+      "screen": "today",
+      "text": "Home\n/\nToday\nTuesday, September 29\nGood morning, Harpreet.\nNew task\nMessage parents\nAttendance · 3-A\nPending\nMark now\n12 students to mark\nMarks to enter\nUnit Test 1 · English 3-A\n6"
+    },
+    {
+      "id": "home",
+      "title": "My Timeline",
+      "screen": "home",
+      "text": "Home\n/\nMy Timeline\nTuesday, 09/29/2026\nMy Timeline.\nCirculars\n3 unread · 2 to acknowledge\nAll\n8\nUnread\n3\nRead\n5\nToday · Sep 29, Tuesday\nCircular\nEvents\nImportant\n09/29/2026\nPicture"
+    },
+    {
+      "id": "profile",
+      "title": "My Info",
+      "screen": "profile",
+      "text": "Home\n/\nMy Info\nHarpreet Kaur.\nClass Teacher · GRADE 3-A · EMP-1184\nPersonal information\nMy subjects\nIssued items\nSignature\nMy observations\nPassword\nPersonal\nTeacher name\nHarpreet K"
+    },
+    {
+      "id": "students",
+      "title": "Find Student",
+      "screen": "students",
+      "text": "Home\n/\nFind Student\nFind student.\nFilter criteria\nHide filters\nStudent name\nReg No\nRoll No\nGrade\nNone selected\nStudent type\nActive\nInactive\nAll statuses\nNew student\nAll\nNew student"
+    },
+    {
+      "id": "messages",
+      "title": "Class inbox",
+      "screen": "messages",
+      "text": "Communication\n/\nClass inbox\nMessage Inbox.\nNew Message\nInbox\n3\nShow All Message(s)\nStudent Message(s)\nParent Message(s)\nStaff Message(s)\nNot Replied\nUnread\nExclude Copied\nConversat"
+    },
+    {
+      "id": "circlist",
+      "title": "Circular library",
+      "screen": "circlist",
+      "text": "Communication\n/\nCircular library\nCirculars.\nAll statuses\nUnread\nTo acknowledge\nAcknowledged\nRead\n8 circulars\n#\nSubject\nAttachment\nUploaded On\nStatus\nAction\n1\nPicture day moved to T"
+    },
+    {
+      "id": "approvals",
+      "title": "Leave & message approvals",
+      "screen": "approvals",
+      "text": "Communication\n/\nLeave & message approvals\nApprovals.\nStudent leave\n3\nMessages\n2\nLeave from\nLeave to\nClasses\nAll my classes (3)\nGRADE 3-A\nGRADE 3-B\nGRADE 4-A\nStudent\nStatus\nPending\n"
+    },
+    {
+      "id": "leave",
+      "title": "My leave",
+      "screen": "leave",
+      "text": "Human resources\n/\nMy leave\nLeave.\nApply for leave\nLeave taken\n3 days\nPaid leave left\n9 days\nPending\n1\nType\nDates\nDays\nReason\nStatus\nApprover\nSubmitted\nSick leave\nSep 4 – Sep 5\n2\nFl"
+    },
+    {
+      "id": "timesheet",
+      "title": "My timesheet",
+      "screen": "timesheet",
+      "text": "Human resources\n/\nMy timesheet\nTimesheet.\nPay period · 09/28/2026 – 10/09/2026\n09/14/2026 – 09/25/2026\nDraft\nSubmitted\nApproved\nor Rejected\nDay\nDate\nHours\nType\nNotes\nMon\n28 Sep\nh\nR"
+    },
+    {
+      "id": "classes",
+      "title": "My classes",
+      "screen": "classes",
+      "text": "Academics\n/\nMy classes\nMy classes.\nGRADE 3-A\nClass teacher\nEnglish · Social Studies · Library\n12 students · Room 12\nNext: Today · 11:00 AM · Social Studies\nAttendance not taken yet"
+    },
+    {
+      "id": "curriculum",
+      "title": "Teaching workspace",
+      "screen": "curriculum",
+      "text": "Academics\n/\nTeaching workspace\nCurriculum.\nUnits, topics and lessons for the subjects you teach, and what to teach next.\nMy Curriculum\nLesson Planning\n3\nTeach\n3\nStudents & Groups\nL"
+    },
+    {
+      "id": "attendance",
+      "title": "Class register",
+      "screen": "attendance",
+      "text": "Academics\n/\nClass register\nAttendance.\nGrade\nGRADE 3-A (class teacher)\nGRADE 3-B · English\nGRADE 4-A · English\nFrom\nTo\nToday\nThis week\nSort by\nName\nRoll No\nMark all Present\nPresent"
+    },
+    {
+      "id": "resources",
+      "title": "Resources",
+      "screen": "resources",
+      "text": "Academics\n/\nResources\nResources.\nMy resources\nView resources\nNew resource\nAll\nHomework\nClasswork\nAssignments\nWorksheets\nNotes\nSearch\nGrade\nAll classes\nGRADE 3-A\nGRADE 3-B\nGRADE 4-A"
+    },
+    {
+      "id": "marks",
+      "title": "Marks & subject credits",
+      "screen": "marks",
+      "text": "Academics\n/\nMarks & subject credits\nGradebook.\nEnter marks\nSubject credits\n1 · Class\nGRADE 3-A\nGRADE 3-B\nGRADE 4-A\n→\n2 · Subject\nEnglish\nSocial Studies\n→\n3 · Assessment\nUnit Test 1"
+    },
+    {
+      "id": "records",
+      "title": "Houses & HPE data",
+      "screen": "records",
+      "text": "Academics\n/\nHouses & HPE data\nStudent records.\nAssign houses\nHealth & PE records\nGrade\nGRADE 3-A\nHouse\nAll houses\nAjit\nZorawar\nJujhar\nFateh\nNot assigned\nChoose a house per student,"
+    },
+    {
+      "id": "observations",
+      "title": "Student observations",
+      "screen": "observations",
+      "text": "Academics\n/\nStudent observations\nStudent observations.\nRecord observation\nBulk observation\nAll observations\n4\nStudent\nAarav Sandhu · GRADE 3-A\nAva Thompson · GRADE 3-A\nDiljot Grewa"
+    },
+    {
+      "id": "gallery",
+      "title": "My image gallery",
+      "screen": "gallery",
+      "text": "Social media and gallery\n/\nMy image gallery\nGallery.\nNeeds Product Confirmation\nUpload photos\nAll albums\nSchool activities\nClass albums\nAll events\nTerry Fox Run\nField trips\n2026–27"
+    },
+    {
+      "id": "reports",
+      "title": "Class reports",
+      "screen": "reports",
+      "text": "AI and reports\n/\nClass reports\nReports.\nAll reports\nStudent list\nAbsent report\nAttendance register\nTransport\nACADEMIC\nMarks report\nAssessment marks by class, subject or student\nRep"
+    },
+    {
+      "id": "mreport",
+      "title": "Marks report",
+      "screen": "mreport",
+      "text": "AI and reports\n/\nMarks report\nMarks report.\nGrade\nChoose class…\nGRADE 3-A\nGRADE 3-B\nGRADE 4-A\nStudents\nAll students\nSelected students…\nTerm\nTerm 1 · 2026–27\nTerm 2 · 2026–27\nSubjec"
+    },
+    {
+      "id": "rcard",
+      "title": "Print report card",
+      "screen": "rcard",
+      "text": "AI and reports\n/\nPrint report card\nReport cards.\nPrint 0 selected\nFilters\nReset\nClass\nGRADE 3-A\nGRADE 3-B\nGRADE 4-A\nReporting period\nTerm 1\nTerm 2\nFinal · Term 3\nFormat\nGrades 1 to"
+    },
+    {
+      "id": "tasks",
+      "title": "My tasks",
+      "screen": "tasks",
+      "text": "My work\n/\nMy tasks\nTasks.\nPrint\nDownload Excel\nNew task\nAssigned to me\n4\nCreated by me\n2\nCompleted\n1\nOverdue\n1\nSubmit Term 1 lesson plans\nSep 25\nBy Rupinder Sidhu (Principal)\nTo Me"
+    },
+    {
+      "id": "appointments",
+      "title": "My appointments",
+      "screen": "appointments",
+      "text": "My work\n/\nMy appointments\nAppointments.\nFix appointment\nList\nWeek\nFilter criteria\nAppointment from\nAppointment to\nApplied by role\nAll roles\nAdministrator\nCoordinator Admin\nTeacher\n"
+    },
+    {
+      "id": "timetable",
+      "title": "My timetable",
+      "screen": "timetable",
+      "text": "My work\n/\nMy timetable\nTimetable.\nMy timetable\nMy class · GRADE 3-A\nP1\n08:30\nP2\n09:15\nRecess\n10:00\nP3\n10:15\nP4\n11:00\nLunch\n11:45\nP5\n12:30\nP6\n13:15\nP7\n14:00\nMon\nEnglish\nGRADE 3-A\nEn"
+    },
+    {
+      "id": "events",
+      "title": "My events & planners",
+      "screen": "events",
+      "text": "My work\n/\nMy events & planners\nEvents.\nOCT\n2\nParent–teacher interviews\nFri · 3:30–7:00 PM · Gym\nFor All families\nSchool event\nOCT\n7\nStaff meeting\nWed · 3:45–4:45 PM · Library\nFor A"
+    }
+  ],
+  "errors": []
+}

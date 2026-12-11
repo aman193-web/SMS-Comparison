@@ -1,0 +1,19 @@
+/* Tailwind v4 type scale as used across shadcn/ui */
+:root{
+  --text-xs:0.75rem;--text-xs--line-height:1rem;
+  --text-sm:0.875rem;--text-sm--line-height:1.25rem;
+  --text-base:1rem;--text-base--line-height:1.5rem;
+  --text-lg:1.125rem;--text-lg--line-height:1.75rem;
+  --text-xl:1.25rem;--text-xl--line-height:1.75rem;
+  --text-2xl:1.5rem;--text-2xl--line-height:2rem;
+  --text-3xl:1.875rem;--text-3xl--line-height:2.25rem;
+  --text-4xl:2.25rem;--text-4xl--line-height:2.5rem;
+  --text-5xl:3rem;--text-5xl--line-height:1;
+  --font-weight-normal:400;--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;
+  --tracking-tighter:-0.05em;--tracking-tight:-0.025em;--tracking-normal:0em;--tracking-widest:0.1em;
+  --leading-none:1;--leading-tight:1.25;--leading-snug:1.375;--leading-normal:1.5;--leading-relaxed:1.625;--leading-tighter:1.1;
+  /* semantic */
+  --type-display:600 var(--text-5xl)/1.1 var(--font-heading);
+  --type-h1:600 var(--text-4xl)/1.1 var(--font-heading);
+  --type-body:400 var(--text-sm)/var(--text-sm--line-height) var(--font-sans);
+}

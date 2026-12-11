@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="ec423f36-80d4-4bf2-8a48-2a8e8538f28f"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Dasmesh · Teacher Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#fafafa;color:#0a0a0a;font-family:"Geist",ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+a{color:#0a0a0a;text-underline-offset:3px}
+a:hover{color:#404040}
+button,input,select,textarea{font-family:inherit;color:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #a3a3a3;outline-offset:1px}
+</style>
+</helmet>
+<sc-if value="{{ firstLogin }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:100vh;display:grid;place-items:center;padding:24px">
+  <div style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:10px;justify-content:center"><div style="width:32px;height:32px;border-radius:8px;background:#171717;color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px">DS</div><div style="font-weight:600;font-size:15px">Dasmesh School</div></div>
+    <div style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:24px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;gap:6px"><sc-for list="{{ firstSteps }}" as="s" hint-placeholder-count="3"><div style="flex:1;height:4px;border-radius:4px;background:{{ s.bg }}"></div></sc-for></div>
+      <sc-if value="{{ fs.s1 }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:20px;font-weight:600;letter-spacing:-.01em">Sign in</div><div style="color:#737373">Use the username and temporary password from the school office.</div></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Username<input value="harpreet.kaur" readonly="" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;font-size:14px;background:#fff"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Temporary password<input type="password" value="temp12345" readonly="" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;font-size:14px;background:#fff"></label>
+        <button onClick="{{ firstNext }}" style="height:36px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Sign in</button>
+        <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:10px;border:1px dashed oklch(0.72 0.14 70);background:oklch(0.985 0.03 85);font-size:12px;color:oklch(0.4 0.1 60)"><b style="font-weight:600">Needs Product Confirmation</b>Sheet: admin issues default credentials. Roadmap: email invite. This flow works for both — an invite link would simply start at step 2.</div></sc-if>
+      </sc-if>
+      <sc-if value="{{ fs.s2 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:20px;font-weight:600;letter-spacing:-.01em">Set a new password</div><div style="color:#737373">Required before you can use the portal.</div></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">New password<input type="password" value="{{ pw }}" onChange="{{ setPw }}" placeholder="Type a password" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;font-size:14px;background:#fff"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Confirm password<input type="password" value="{{ pw2 }}" onChange="{{ setPw2 }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;font-size:14px;background:#fff"></label>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;background:#f5f5f5"><sc-for list="{{ pwRules }}" as="r" hint-placeholder-count="4"><div style="display:flex;gap:8px;align-items:center;font-size:13px;color:{{ r.fg }}"><span style="width:16px;height:16px;border-radius:999px;display:grid;place-items:center;font-size:10px;background:{{ r.bg }};color:#fff">✓</span>{{ r.label }}</div></sc-for></div>
+        <button onClick="{{ firstNext }}" style="height:36px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer;opacity:{{ pwOpacity }}">Update password</button>
+      </sc-if>
+      <sc-if value="{{ fs.s3 }}" hint-placeholder-val="{{ false }}">
+        <div style="width:40px;height:40px;border-radius:999px;background:oklch(0.95 0.05 150);display:grid;place-items:center;color:oklch(0.45 0.12 150);font-size:18px">✓</div>
+        <div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:20px;font-weight:600">Password updated</div><div style="color:#737373">You’ve been signed out for security. Sign in again with your new password.</div></div>
+        <button onClick="{{ firstNext }}" style="height:36px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Sign in again</button>
+      </sc-if>
+    </div>
+    <button onClick="{{ exitFirst }}" style="background:none;border:0;color:#737373;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Exit preview</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ inApp }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh">
+  <aside style="background:#fafafa;border-right:1px solid #e5e5e5;display:flex;flex-direction:column;position:sticky;top:0;height:100vh">
+    <div style="padding:12px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px;padding:4px 6px"><div style="width:32px;height:32px;border-radius:8px;background:#171717;color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px">DS</div><div style="display:flex;flex-direction:column"><div style="font-weight:600;line-height:18px">Dasmesh School</div><div style="font-size:12px;color:#737373;line-height:16px">Teacher portal</div></div></div>
+      <button onClick="{{ openCmd }}" style="display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;color:#737373;font-size:13px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)"><img src="https://unpkg.com/lucide-static@0.460.0/icons/search.svg" alt="" style="width:15px;height:15px;opacity:.55"><span style="flex:1;text-align:left">Jump to…</span><span style="font-family:'Geist Mono',monospace;font-size:11px;border:1px solid #e5e5e5;border-radius:4px;padding:0 4px;background:#f5f5f5">⌘K</span></button>
+    </div>
+    <nav style="flex:1;overflow:auto;padding:0 12px 12px;display:flex;flex-direction:column;gap:14px">
+      <sc-for list="{{ nav }}" as="g" hint-placeholder-count="6">
+        <div style="display:flex;flex-direction:column;gap:1px">
+          <sc-if value="{{ g.label }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#737373;font-weight:500;padding:0 8px 4px">{{ g.label }}</div></sc-if>
+          <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+            <button onClick="{{ it.go }}" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:6px;border:0;background:{{ it.bg }};color:{{ it.fg }};box-shadow:{{ it.sh }};font-size:14px;font-weight:{{ it.fw }};cursor:pointer;text-align:left" style-hover="background:#efefef"><span style="width:16px;height:16px;flex:none;background:{{ it.fg }};-webkit-mask:url({{ it.icon }}) center/contain no-repeat;mask:url({{ it.icon }}) center/contain no-repeat"></span><span style="flex:1">{{ it.label }}</span><sc-if value="{{ it.badge }}" hint-placeholder-val="{{ false }}"><span style="min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#171717;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">{{ it.badge }}</span></sc-if></button>
+          </sc-for>
+        </div>
+      </sc-for>
+    </nav>
+    <div style="border-top:1px solid #e5e5e5;padding:12px;display:flex;flex-direction:column;gap:10px">
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373">Preview as role<select value="{{ roleView }}" onChange="{{ setRole }}" style="height:32px;border-radius:6px;border:1px solid #e5e5e5;background:#fff;padding:0 8px;font-size:13px"><sc-for list="{{ roles }}" as="r" hint-placeholder-count="8"><option value="{{ r }}">{{ r }}</option></sc-for></select></label>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:32px;height:32px;border-radius:999px;background:#e5e5e5;display:grid;place-items:center;font-weight:600;font-size:12px">HK</div>
+        <div style="flex:1;min-width:0"><div style="font-weight:500;font-size:13px;line-height:17px">Harpreet Kaur</div><div style="font-size:12px;color:#737373;line-height:16px">EMP-1184</div></div>
+        <button onClick="{{ startFirst }}" title="Sign out (previews first-login flow)" style="width:28px;height:28px;border-radius:6px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center" style-hover="background:#f5f5f5"><img src="https://unpkg.com/lucide-static@0.460.0/icons/log-out.svg" alt="" style="width:15px;height:15px;opacity:.6"></button>
+      </div>
+    </div>
+  </aside>
+  <div style="display:flex;flex-direction:column;min-width:0">
+    <header style="position:sticky;top:0;z-index:5;height:52px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid #e5e5e5;display:flex;align-items:center;gap:12px;padding:0 24px">
+      <div style="display:flex;align-items:center;gap:6px;color:#737373;font-size:13px;flex:1;min-width:0"><span>{{ crumbGroup }}</span><span style="opacity:.5">/</span><span style="color:#0a0a0a;font-weight:500">{{ crumbTitle }}</span></div>
+      <div title="Campus switching is admin-only; teachers see their assigned campus" style="display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid #e5e5e5;border-radius:8px;font-size:13px;background:#fff"><img src="https://unpkg.com/lucide-static@0.460.0/icons/building-2.svg" alt="" style="width:15px;height:15px;opacity:.6"><span>Main campus</span><span style="color:#a3a3a3">·</span><span style="color:#737373">2026–27</span></div>
+      <button onClick="{{ goInbox }}" style="position:relative;width:32px;height:32px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;cursor:pointer;display:grid;place-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/bell.svg" alt="" style="width:15px;height:15px;opacity:.7"><span style="position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:999px;background:#dc2626;border:2px solid #fff"></span></button>
+    </header>
+    <sc-if value="{{ roleBanner }}" hint-placeholder-val="{{ false }}">
+      <div style="margin:16px 24px 0;padding:10px 14px;border-radius:10px;border:1px dashed oklch(0.72 0.14 70);background:oklch(0.985 0.03 85);color:oklch(0.4 0.1 60);font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:240px"><b style="font-weight:600">{{ roleView }}</b> — dashboard access is “To be defined” in the roles sheet. Showing the Class Teacher baseline; every nav item can be hidden per role once confirmed.</span><span style="font-weight:600;font-size:11px">Needs Product Confirmation</span></div>
+    </sc-if>
+    <main style="padding:24px;display:flex;flex-direction:column;gap:20px;max-width:100%;width:100%">
+<sc-if value="{{ is.today }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><div style="color:#737373;font-size:13px">Tuesday, 2026-09-29</div><h1 style="margin:2px 0 0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Good morning, Harpreet</h1></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button onClick="{{ openNewTask }}" style="height:36px;padding:0 12px;border-radius:8px;background:#fff;border:1px solid #e5e5e5;box-shadow:0 1px 2px rgba(0,0,0,.04);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;cursor:pointer"><img src="https://unpkg.com/lucide-static@0.460.0/icons/plus.svg" alt="" style="width:16px;height:16px">New task</button>
+      <button onClick="{{ goAttendance }}" style="height:36px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;cursor:pointer"><img src="https://unpkg.com/lucide-static@0.460.0/icons/clipboard-check.svg" alt="" style="width:16px;height:16px;filter:invert(1)">Take attendance · 3-A</button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+    <sc-for list="{{ todayStats }}" as="k" hint-placeholder-count="4">
+      <button onClick="{{ k.go }}" style="text-align:left;background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:16px;display:flex;flex-direction:column;gap:6px;cursor:pointer" style-hover="border-color:#c4c4c4">
+        <div style="display:flex;justify-content:space-between;align-items:center;color:#737373;font-size:13px">{{ k.label }}<span style="width:8px;height:8px;border-radius:999px;background:{{ k.dot }}"></span></div>
+        <div style="font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em">{{ k.value }}</div>
+        <div style="font-size:12px;color:#737373">{{ k.sub }}</div>
+      </button>
+    </sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start">
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)">
+      <div style="padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f0f0f0"><div><div style="font-weight:600">Today’s schedule</div><div style="font-size:13px;color:#737373">Tuesday · from your timetable</div></div><button onClick="{{ goTimetable }}" style="height:30px;padding:0 10px;border-radius:6px;border:0;background:transparent;font-size:13px;cursor:pointer" style-hover="background:#f5f5f5">Full week</button></div>
+      <div style="padding:8px 12px 12px;display:flex;flex-direction:column">
+        <sc-for list="{{ todaySched }}" as="p" hint-placeholder-count="8">
+          <div style="display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:7px 8px;border-radius:8px;background:{{ p.bg }};opacity:{{ p.op }}">
+            <div style="font-family:'Geist Mono',monospace;font-size:12px;color:#737373">{{ p.time }}</div>
+            <div style="display:flex;flex-direction:column"><span style="font-weight:500">{{ p.title }}</span><span style="font-size:12px;color:#737373">{{ p.sub }}</span></div>
+            <sc-if value="{{ p.now }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#171717;color:#fff">Now</span></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)">
+      <div style="padding:14px 20px;border-bottom:1px solid #f0f0f0"><div style="font-weight:600">Needs your attention</div><div style="font-size:13px;color:#737373">Tasks, approvals and meetings</div></div>
+      <div style="display:flex;flex-direction:column;padding:6px">
+        <sc-for list="{{ attention }}" as="a" hint-placeholder-count="5">
+          <button onClick="{{ a.go }}" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:0;background:transparent;border-radius:8px;cursor:pointer;text-align:left" style-hover="background:#f5f5f5">
+            <span style="width:32px;height:32px;flex:none;border-radius:8px;background:#f5f5f5;display:grid;place-items:center"><img src="{{ a.icon }}" alt="" style="width:16px;height:16px;opacity:.75"></span>
+            <span style="flex:1;display:flex;flex-direction:column;min-width:0"><span style="font-weight:500">{{ a.title }}</span><span style="font-size:12px;color:#737373">{{ a.sub }}</span></span>
+            <span style="font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:{{ a.tagBg }};color:{{ a.tagFg }}">{{ a.tag }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)">
+      <div style="padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f0f0f0"><div><div style="font-weight:600">School timeline</div><div style="font-size:13px;color:#737373">Circulars, events, gallery</div></div>
+        <select value="{{ tl }}" onChange="{{ setTl }}" style="height:30px;border-radius:6px;border:1px solid #e5e5e5;background:#fff;padding:0 8px;font-size:13px"><option value="all">All</option><option value="Circular">Circulars</option><option value="Event">Events</option><option value="Gallery">Gallery</option></select>
+      </div>
+      <div style="display:flex;flex-direction:column;padding:6px 20px 14px">
+        <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid #f5f5f5">
+            <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#737373"><span style="padding:0 7px;border:1px solid #e5e5e5;border-radius:999px;color:#404040">{{ t.kind }}</span>{{ t.when }}</div>
+            <div style="font-weight:500">{{ t.title }}</div>
+            <sc-if value="{{ t.photos }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><sc-for list="{{ t.photos }}" as="ph" hint-placeholder-count="4"><img src="{{ ph.src }}" alt="" loading="lazy" style="display:block;width:100%;object-fit:cover;aspect-ratio:1;border-radius:6px;background:#f0f0f0;border:1px solid #eee"></sc-for></div>
+              <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:oklch(0.47 0.11 60)"><b style="font-weight:600">Needs Product Confirmation:</b> who uploads gallery photos (teacher role or office) and who can view them.</div></sc-if>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}">
+    <section style="border:1px dashed oklch(0.72 0.14 70);background:oklch(0.985 0.03 85);border-radius:14px;padding:14px 20px;display:flex;flex-direction:column;gap:6px;color:oklch(0.4 0.1 60);font-size:13px">
+      <div style="font-weight:600">Needs Product Confirmation · Legacy Home widgets</div>
+      <div>The previous system’s Home lists <b style="font-weight:600">Requirement Status</b> and <b style="font-weight:600">Coach Call History</b> with no definition — not designed until their purpose is confirmed. My Calendar and Fix Appointments live in <a href="#" onClick="{{ goAppts }}">Appointments</a>; Menu Option Lookup is ⌘K.</div>
+    </section>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is.attendance }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Attendance</h1><div style="color:#737373">Everyone starts as Present — change only the exceptions.</div></div>
+  </div>
+  <div style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:12px 16px;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Grade<select style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px;font-size:14px;min-width:160px"><option>GRADE 3-A (class teacher)</option><option>GRADE 3-B · English</option><option>GRADE 4-A · English</option></select></label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">From<input type="date" value="{{ aFrom }}" onChange="{{ setAFrom }}" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px;font-size:14px;background:#fff"></label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">To<input type="date" value="{{ aTo }}" onChange="{{ setATo }}" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px;font-size:14px;background:#fff"></label>
+    <div style="display:flex;gap:6px"><button onClick="{{ attToday }}" style="height:34px;padding:0 10px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Today</button><button onClick="{{ attWeek }}" style="height:34px;padding:0 10px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">This week</button></div>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Sort by<select value="{{ aSort }}" onChange="{{ setASort }}" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px;font-size:14px"><option value="name">Name</option><option value="roll">Student number</option></select></label>
+    <div style="flex:1"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ attSummary }}" as="x" hint-placeholder-count="5"><span style="display:inline-flex;gap:6px;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid #e5e5e5;background:{{ x.bg }};color:{{ x.fg }};font-size:12px;font-weight:500">{{ x.label }}<b style="font-weight:600">{{ x.n }}</b></span></sc-for></div>
+  </div>
+  <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:auto">
+    <div style="min-width:640px">
+      <div style="display:grid;grid-template-columns:{{ attGrid }};gap:0;align-items:center;padding:0 16px;height:48px;border-bottom:1px solid #e5e5e5;font-size:12px;color:#737373;font-weight:500">
+        <div>Roll</div><div>Photo</div><div>Student</div>
+        <sc-for list="{{ attHead }}" as="h" hint-placeholder-count="1">
+          <div style="display:flex;flex-direction:column;gap:2px;padding-right:8px">
+            <span style="display:flex;gap:6px;align-items:center;color:#0a0a0a">{{ h.label }}<sc-if value="{{ h.taken }}" hint-placeholder-val="{{ false }}"><span title="Attendance taken" style="font-size:11px;color:oklch(0.45 0.12 150);font-weight:600">✓ Taken</span></sc-if></span>
+            <select onChange="{{ h.setAll }}" value="" style="height:22px;border:0;background:transparent;padding:0;font-size:11px;color:#737373;cursor:pointer"><option value="">Set all…</option><sc-for list="{{ statuses }}" as="o" hint-placeholder-count="5"><option value="{{ o }}">All {{ o }}</option></sc-for></select>
+          </div>
+        </sc-for>
+        <div>Remarks</div>
+      </div>
+      <sc-for list="{{ attRows }}" as="r" hint-placeholder-count="12">
+        <div style="border-bottom:1px solid #f0f0f0">
+          <div style="display:grid;grid-template-columns:{{ attGrid }};align-items:center;padding:0 16px;min-height:52px">
+            <div style="font-family:'Geist Mono',monospace;font-size:12px;color:#737373">{{ r.roll }}</div>
+            <div><div style="width:32px;height:32px;border-radius:999px;background:#f0f0f0;display:grid;place-items:center;font-size:11px;font-weight:600;color:#525252">{{ r.init }}</div></div>
+            <div style="display:flex;flex-direction:column"><span style="font-weight:500">{{ r.name }}</span><span style="font-size:12px;color:#737373">{{ r.reg }}</span></div>
+            <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="1">
+              <div style="display:flex;gap:4px;align-items:center;padding-right:8px">
+                <select value="{{ c.v }}" onChange="{{ c.onChange }}" style="height:30px;border-radius:6px;border:1px solid #e5e5e5;background:{{ c.bg }};color:{{ c.fg }};padding:0 6px;font-size:13px;font-weight:500;min-width:96px"><sc-for list="{{ statuses }}" as="o" hint-placeholder-count="5"><option value="{{ o }}">{{ o }}</option></sc-for></select>
+                <button onClick="{{ c.quickA }}" title="Toggle absent" style="height:30px;padding:0 8px;border-radius:6px;border:0;background:transparent;font-size:12px;color:#737373;cursor:pointer" style-hover="background:#f5f5f5">{{ c.qLabel }}</button>
+              </div>
+            </sc-for>
+            <div><button onClick="{{ r.toggleRem }}" style="height:28px;padding:0 8px;border-radius:6px;border:0;background:transparent;font-size:12px;cursor:pointer;color:#404040;text-decoration:underline;text-underline-offset:3px">Remarks</button></div>
+          </div>
+          <sc-if value="{{ r.remOpen }}" hint-placeholder-val="{{ false }}"><div style="padding:0 16px 12px 132px;display:flex;gap:8px"><input value="{{ r.remark }}" onChange="{{ r.setRem }}" placeholder="Remark for {{ lastLabel }} — e.g. parent called" style="flex:1;height:32px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px;font-size:13px"><button onClick="{{ r.toggleRem }}" style="height:32px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Done</button></div></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  <div style="position:sticky;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#171717;color:#fafafa;border-radius:12px;padding:10px 12px 10px 18px;box-shadow:0 10px 30px rgba(0,0,0,.15)">
+    <span style="font-size:13px">12 students · GRADE 3-A<sc-if value="{{ multiDay }}" hint-placeholder-val="{{ false }}"> · multiple dates</sc-if></span>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span title="Only 'Present' is defined in the sheet; status list and whether saving notifies parents need confirmation." style="font-size:11px;color:oklch(0.85 0.1 80)">Status list & parent notification · Needs Product Confirmation</span></sc-if>
+      <button onClick="{{ saveAtt }}" style="height:34px;padding:0 16px;border-radius:8px;background:#fff;color:#0a0a0a;border:0;font-size:14px;font-weight:500;cursor:pointer">Save attendance</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is.timetable }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Timetable</h1><div style="color:#737373">View only · timetables are published by the school office.</div></div>
+    <div style="display:inline-flex;background:#f5f5f5;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap"><sc-for list="{{ tTT }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer">{{ t.label }}</button></sc-for></div>
+  </div>
+  <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:auto;padding:12px">
+    <div style="min-width:900px;display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr)) 44px repeat(2,minmax(0,1fr)) 44px repeat(3,minmax(0,1fr));gap:6px">
+      <div></div>
+      <sc-for list="{{ ttHead }}" as="h" hint-placeholder-count="9"><div style="display:flex;flex-direction:column;padding:4px 6px;font-size:12px"><span style="font-weight:600">{{ h.label }}</span><span style="font-family:'Geist Mono',monospace;color:#737373;font-size:11px">{{ h.t }}</span></div></sc-for>
+      <sc-for list="{{ ttRows }}" as="d" hint-placeholder-count="5">
+        <div style="display:flex;align-items:center;font-weight:600;font-size:13px;padding-left:4px">{{ d.day }}<sc-if value="{{ d.today }}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius:999px;background:#171717;margin-left:6px"></span></sc-if></div>
+        <sc-for list="{{ d.cells }}" as="c" hint-placeholder-count="9">
+          <div style="min-height:58px;border-radius:8px;border:1px solid {{ c.bd }};background:{{ c.bg }};padding:8px;display:flex;flex-direction:column;justify-content:center;gap:2px">
+            <span style="font-weight:500;font-size:13px;line-height:17px">{{ c.v }}</span><span style="font-size:11px;color:#737373;line-height:14px">{{ c.sub }}</span>
+          </div>
+        </sc-for>
+      </sc-for>
+    </div>
+  </section>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#737373"><span>HK Harpreet Kaur · RS Rajdeep Singh · AM Anita Mehta · GS Gurleen Sohi · SD Simran Dhaliwal · JT Jaswant Toor · CB Claire Bouchard · LM Lisa Morgan</span></div>
+</sc-if>
+<sc-if value="{{ is.students }}" hint-placeholder-val="{{ false }}">
+  <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Students</h1><div style="color:#737373">Search across your classes. Records are view-only — changes go through the office.</div></div>
+  <div style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:12px 16px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <div style="flex:1;min-width:240px;position:relative"><img src="https://unpkg.com/lucide-static@0.460.0/icons/search.svg" alt="" style="position:absolute;left:10px;top:9px;width:16px;height:16px;opacity:.5"><input value="{{ sq }}" onChange="{{ setSq }}" placeholder="Name, reg no, roll no, parent name…" style="width:100%;height:34px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px 0 34px;font-size:14px"></div>
+      <select value="{{ scls }}" onChange="{{ setScls }}" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px;font-size:14px"><option>All my classes</option><option>GRADE 3-A</option><option>GRADE 3-B</option><option>GRADE 4-A</option></select>
+      <select value="{{ stype }}" onChange="{{ setStype }}" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px;font-size:14px"><option>Active</option><option>Inactive</option><option>All types</option></select>
+      <button onClick="{{ togAdv }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/sliders-horizontal.svg" alt="" style="width:15px;height:15px;opacity:.7">More filters</button>
+    </div>
+    <sc-if value="{{ sAdv }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding-top:12px;border-top:1px solid #f0f0f0">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Gender<select value="{{ sGender }}" onChange="{{ setSGender }}" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 8px;font-size:14px"><option>Any</option><option>Male</option><option>Female</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">DOB from<input type="date" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;padding:0 8px;font-size:14px"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">DOB to<input type="date" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;padding:0 8px;font-size:14px"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Custom field<select style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 8px;font-size:14px"><option>Choose field…</option><option>Allergy</option><option>Bus stop</option><option>Home language</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Value<input placeholder="e.g. Peanut" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;padding:0 8px;font-size:14px"></label>
+        <div style="display:flex;flex-direction:column;gap:8px;justify-content:flex-end;font-size:13px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked="{{ sNew }}" onChange="{{ setSNew }}">New students only</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox">Ignore year in DOB</label></div>
+      </div>
+    </sc-if>
+  </div>
+  <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:auto">
+    <div style="min-width:760px">
+      <div style="display:grid;grid-template-columns:minmax(200px,1.4fr) 60px 110px 110px minmax(140px,1fr) 110px 130px;padding:0 16px;height:40px;align-items:center;border-bottom:1px solid #e5e5e5;font-size:12px;color:#737373;font-weight:500"><div>Student</div><div>Roll</div><div>Reg no</div><div>Grade</div><div>Parents</div><div>DOB</div><div>Mobile</div></div>
+      <sc-for list="{{ sList }}" as="x" hint-placeholder-count="10">
+        <button onClick="{{ x.open }}" style="width:100%;display:grid;grid-template-columns:minmax(200px,1.4fr) 60px 110px 110px minmax(140px,1fr) 110px 130px;padding:0 16px;min-height:52px;align-items:center;border:0;border-bottom:1px solid #f0f0f0;background:transparent;text-align:left;cursor:pointer;font-size:14px" style-hover="background:#fafafa">
+          <div style="display:flex;gap:10px;align-items:center"><span style="width:30px;height:30px;border-radius:999px;background:#f0f0f0;display:grid;place-items:center;font-size:11px;font-weight:600;color:#525252">{{ x.init }}</span><span style="font-weight:500">{{ x.name }}</span></div>
+          <div style="font-family:'Geist Mono',monospace;font-size:12px">{{ x.roll }}</div><div style="font-family:'Geist Mono',monospace;font-size:12px">{{ x.reg }}</div><div>{{ x.cls }}</div><div style="font-size:13px;color:#404040">{{ x.father }} · {{ x.mother }}</div><div style="font-size:13px">{{ x.dob }}</div><div style="font-size:13px">{{ x.mobile }}</div>
+        </button>
+      </sc-for>
+      <sc-if value="{{ sEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;color:#737373">No students match these filters.</div></sc-if>
+    </div>
+  </section>
+  <div style="font-size:12px;color:#737373">{{ sCount }} students</div>
+</sc-if>
+
+<sc-if value="{{ is.marks }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Marks & report cards</h1><div style="color:#737373">GRADE 3-A · English · Term 1</div></div>
+    <div style="display:inline-flex;background:#f5f5f5;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap"><sc-for list="{{ tMarks }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer">{{ t.label }}</button></sc-for></div>
+  </div>
+  <sc-if value="{{ mk.enter }}" hint-placeholder-val="{{ true }}">
+    <div style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:12px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Grade<select style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px;font-size:14px"><option>GRADE 3-A</option><option>GRADE 3-B</option><option>GRADE 4-A</option></select></label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Subject<select style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px;font-size:14px"><option>English</option><option>Social Studies</option></select></label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Test<select value="{{ mTest }}" onChange="{{ setMTest }}" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px;font-size:14px"><option value="ut1">Unit Test 1 · out of 25</option><option value="mid">Mid-term · out of 50</option></select></label>
+      <div style="flex:1"></div>
+      <span style="font-size:13px;color:#737373">{{ mEntered }} of 12 entered</span>
+      <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span title="Sheet row 30 workflow is to be verified against the real screen (Open point 13)." style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:1px dashed oklch(0.72 0.14 70);background:oklch(0.985 0.03 85);color:oklch(0.47 0.11 60);font-size:11px;font-weight:500">Needs Product Confirmation</span></sc-if>
+    </div>
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden">
+      <div style="display:grid;grid-template-columns:60px minmax(0,1fr) 140px 1fr;padding:0 16px;height:40px;align-items:center;border-bottom:1px solid #e5e5e5;font-size:12px;color:#737373;font-weight:500"><div>Roll</div><div>Student</div><div>Marks / {{ test.max }}</div><div></div></div>
+      <sc-for list="{{ markRows }}" as="r" hint-placeholder-count="12">
+        <div style="display:grid;grid-template-columns:60px minmax(0,1fr) 140px 1fr;padding:0 16px;min-height:46px;align-items:center;border-bottom:1px solid #f0f0f0">
+          <div style="font-family:'Geist Mono',monospace;font-size:12px;color:#737373">{{ r.roll }}</div><div style="font-weight:500">{{ r.name }}</div>
+          <div><input value="{{ r.v }}" onChange="{{ r.set }}" inputmode="decimal" placeholder="—" style="width:88px;height:32px;border-radius:8px;border:1px solid {{ r.bd }};padding:0 10px;font-size:14px;font-family:'Geist Mono',monospace;text-align:right"></div>
+          <div style="font-size:12px;color:#dc2626"><sc-if value="{{ r.bad }}" hint-placeholder-val="{{ false }}">Must be 0–{{ test.max }}. Use AB for absent.</sc-if></div>
+        </div>
+      </sc-for>
+    </section>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><sc-if value="{{ mSaved }}" hint-placeholder-val="{{ false }}"><span style="align-self:center;font-size:13px;color:oklch(0.45 0.12 150)">✓ Saved</span></sc-if><button onClick="{{ saveMarks }}" style="height:36px;padding:0 16px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Save marks</button></div>
+  </sc-if>
+  <sc-if value="{{ mk.report }}" hint-placeholder-val="{{ false }}">
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden">
+      <div style="padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #f0f0f0"><span style="font-weight:600;flex:1">Unit Test 1 + Mid-term</span><button style="height:32px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Export Excel</button><button style="height:32px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Print</button></div>
+      <div style="display:grid;grid-template-columns:60px minmax(0,1fr) repeat(4,90px);padding:0 16px;height:40px;align-items:center;border-bottom:1px solid #e5e5e5;font-size:12px;color:#737373;font-weight:500;text-align:right"><div style="text-align:left">Roll</div><div style="text-align:left">Student</div><div>UT1 /25</div><div>Mid /50</div><div>Total /75</div><div>%</div></div>
+      <sc-for list="{{ repRows }}" as="r" hint-placeholder-count="12"><div style="display:grid;grid-template-columns:60px minmax(0,1fr) repeat(4,90px);padding:0 16px;height:40px;align-items:center;border-bottom:1px solid #f0f0f0;text-align:right;font-variant-numeric:tabular-nums"><div style="text-align:left;font-family:'Geist Mono',monospace;font-size:12px;color:#737373">{{ r.roll }}</div><div style="text-align:left;font-weight:500">{{ r.name }}</div><div>{{ r.a }}</div><div>{{ r.b }}</div><div style="font-weight:600">{{ r.tot }}</div><div>{{ r.pct }}</div></div></sc-for>
+    </section>
+  </sc-if>
+  <sc-if value="{{ mk.card }}" hint-placeholder-val="{{ false }}">
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden">
+      <div style="padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #f0f0f0"><span style="flex:1;font-size:13px;color:#737373">Your uploaded signature is applied to each card.</span><button onClick="{{ rcAll }}" style="height:32px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Select all ready</button><button onClick="{{ printRc }}" style="height:32px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:13px;font-weight:500;cursor:pointer">Print {{ rcCount }} selected</button></div>
+      <sc-for list="{{ rcRows }}" as="r" hint-placeholder-count="12"><label style="display:grid;grid-template-columns:32px 60px minmax(0,1fr) auto;padding:0 16px;height:44px;align-items:center;border-bottom:1px solid #f0f0f0;cursor:pointer"><input type="checkbox" checked="{{ r.on }}" onChange="{{ r.tog }}"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#737373">{{ r.roll }}</span><span style="font-weight:500">{{ r.name }}</span><sc-if value="{{ r.ready }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:oklch(0.45 0.12 150)">Ready</span></sc-if></label></sc-for>
+    </section>
+  </sc-if>
+  <sc-if value="{{ mk.credits }}" hint-placeholder-val="{{ false }}">
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:16px 20px;display:flex;flex-direction:column;gap:12px;max-width:560px">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-weight:600;flex:1">Subject credits</span><sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span title="Sheet only says 'Add subject credits'. Whether credits are per subject, per class, or per student — and if teachers or admin own them — is unclear." style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:1px dashed oklch(0.72 0.14 70);background:oklch(0.985 0.03 85);color:oklch(0.47 0.11 60);font-size:11px;font-weight:500">Needs Product Confirmation</span></sc-if></div>
+      <sc-for list="{{ credits }}" as="c" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0"><span style="font-weight:500">{{ c.k }}</span><input value="{{ c.v }}" onChange="{{ c.set }}" style="width:72px;height:32px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px;text-align:right;font-family:'Geist Mono',monospace"></div></sc-for>
+      <div style="display:flex;justify-content:flex-end"><button style="height:34px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Save credits</button></div>
+    </section>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ is.messages }}" hint-placeholder-val="{{ false }}">
+  <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Messages</h1><div style="color:#737373">Parents, students and staff</div></div>
+  <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);min-height:520px;overflow:hidden">
+    <div style="border-right:1px solid #e5e5e5;display:flex;flex-direction:column">
+      <div style="padding:12px;border-bottom:1px solid #f0f0f0;display:flex;gap:8px"><input placeholder="Search messages" style="flex:1;height:32px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px;font-size:13px"><button title="New message" style="width:32px;height:32px;border-radius:8px;background:#171717;border:0;cursor:pointer;display:grid;place-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/square-pen.svg" alt="" style="width:15px;height:15px;filter:invert(1)"></button></div>
+      <sc-for list="{{ threads }}" as="t" hint-placeholder-count="4">
+        <button onClick="{{ t.open }}" style="display:flex;gap:10px;padding:12px;border:0;border-bottom:1px solid #f5f5f5;background:{{ t.bg }};text-align:left;cursor:pointer" style-hover="background:#fafafa">
+          <span style="width:34px;height:34px;flex:none;border-radius:999px;background:#f5f5f5;display:grid;place-items:center;font-size:12px;font-weight:600">{{ t.init }}</span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:600;font-size:13px">{{ t.name }}</span><span style="font-size:11px;color:#737373">{{ t.time }}</span></span><span style="font-size:12px;color:#737373">{{ t.rel }}</span></span>
+          <sc-if value="{{ t.unread }}" hint-placeholder-val="{{ false }}"><span style="width:8px;height:8px;border-radius:999px;background:#171717;margin-top:6px"></span></sc-if>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;min-width:0">
+      <div style="padding:14px 18px;border-bottom:1px solid #f0f0f0"><div style="font-weight:600">{{ th.name }}</div><div style="font-size:12px;color:#737373">{{ th.rel }}</div></div>
+      <div style="flex:1;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ thMsgs }}" as="m" hint-placeholder-count="2"><div style="display:flex;flex-direction:column;align-items:{{ m.al }};gap:3px"><div style="max-width:70%;padding:9px 12px;border-radius:12px;background:{{ m.bg }};color:{{ m.fg }};font-size:14px;text-wrap:pretty">{{ m.text }}</div><span style="font-size:11px;color:#a3a3a3">{{ m.time }}</span></div></sc-for>
+      </div>
+      <div style="padding:12px;border-top:1px solid #f0f0f0;display:flex;gap:8px"><input value="{{ draft }}" onChange="{{ setDraft }}" placeholder="Write a reply…" style="flex:1;height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 12px;font-size:14px"><button onClick="{{ sendMsg }}" style="height:36px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Send</button></div>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ is.notices }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Notices & events</h1><div style="color:#737373">Read-only · published by the school</div></div>
+    <div style="display:inline-flex;background:#f5f5f5;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap"><sc-for list="{{ tNot }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;gap:6px;align-items:center">{{ t.label }}<span style="font-size:11px;color:#737373">{{ t.count }}</span></button></sc-for></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <sc-for list="{{ notices }}" as="n" hint-placeholder-count="3"><article style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:16px 20px;display:flex;flex-direction:column;gap:4px"><div style="font-weight:600">{{ n.t }}</div><div style="font-size:12px;color:#737373">{{ n.m }}</div><div style="font-size:14px;color:#404040;text-wrap:pretty">{{ n.b }}</div></article></sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is.resources }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Resources</h1><div style="color:#737373">Homework, classwork and notes you share with students</div></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div style="display:inline-flex;background:#f5f5f5;border-radius:10px;padding:3px;gap:2px"><sc-for list="{{ tRes }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer">{{ t.label }}</button></sc-for></div>
+      <button onClick="{{ newRes }}" style="height:36px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/plus.svg" alt="" style="width:16px;height:16px;filter:invert(1)">New resource</button>
+    </div>
+  </div>
+  <sc-if value="{{ resMine }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <sc-for list="{{ rGroups }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.go }}" style="height:30px;padding:0 12px;border-radius:999px;border:1px solid {{ g.bd }};background:{{ g.bg }};color:{{ g.fg }};font-size:13px;cursor:pointer">{{ g.label }}</button></sc-for>
+      <div style="flex:1"></div>
+      <select style="height:32px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 8px;font-size:13px"><option>All classes</option><option>GRADE 3-A</option><option>GRADE 3-B</option><option>GRADE 4-A</option></select>
+      <select style="height:32px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 8px;font-size:13px"><option>Any status</option><option>Published</option><option>Scheduled</option><option>Draft</option></select>
+      <select style="height:32px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 8px;font-size:13px"><option>Published on · last 30 days</option><option>Added on · last 30 days</option><option>Custom range…</option></select>
+    </div>
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:auto">
+      <div style="min-width:720px">
+      <div style="display:grid;grid-template-columns:minmax(220px,1fr) 110px 150px 110px 120px 150px;padding:0 16px;height:40px;align-items:center;border-bottom:1px solid #e5e5e5;font-size:12px;color:#737373;font-weight:500"><div>Title</div><div>Group</div><div>Grade</div><div>Status</div><div>Date</div><div></div></div>
+      <sc-for list="{{ resList }}" as="r" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:minmax(220px,1fr) 110px 150px 110px 120px 150px;padding:0 16px;min-height:50px;align-items:center;border-bottom:1px solid #f0f0f0"><div style="display:flex;flex-direction:column"><span style="font-weight:500">{{ r.title }}</span><span style="font-size:12px;color:#737373">{{ r.files }} attachment(s)</span></div><div style="font-size:13px">{{ r.group }}</div><div style="font-size:13px">{{ r.cls }}</div><div><span style="font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;background:{{ r.sBg }};color:{{ r.sFg }}">{{ r.status }}</span></div><div style="font-size:13px;color:#404040">{{ r.date }}</div><div style="display:flex;gap:4px;justify-content:flex-end"><button onClick="{{ r.edit }}" style="height:28px;padding:0 10px;border-radius:6px;border:1px solid #e5e5e5;background:#fff;font-size:12px;cursor:pointer">Edit</button><button onClick="{{ r.dup }}" style="height:28px;padding:0 10px;border-radius:6px;border:0;background:transparent;font-size:12px;cursor:pointer" style-hover="background:#f5f5f5">Duplicate</button></div></div></sc-for>
+      </div>
+    </section>
+  </sc-if>
+  <sc-if value="{{ resShared }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px"><sc-for list="{{ shared }}" as="r" hint-placeholder-count="3"><div style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:16px;display:flex;flex-direction:column;gap:8px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/file-text.svg" alt="" style="width:20px;height:20px;opacity:.6"><div style="font-weight:600">{{ r.t }}</div><div style="font-size:12px;color:#737373">{{ r.by }} · {{ r.d }} · {{ r.sz }}</div><button style="align-self:flex-start;height:30px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Download</button></div></sc-for></div>
+  </sc-if>
+</sc-if>
+<sc-if value="{{ is.tasks }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Tasks</h1><div style="color:#737373">Assigned to you, and what you’ve assigned to others</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button style="height:36px;padding:0 12px;border-radius:8px;background:#fff;border:1px solid #e5e5e5;font-size:14px;cursor:pointer">Print</button><button style="height:36px;padding:0 12px;border-radius:8px;background:#fff;border:1px solid #e5e5e5;font-size:14px;cursor:pointer">Download Excel</button><button onClick="{{ openNewTask }}" style="height:36px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/plus.svg" alt="" style="width:16px;height:16px;filter:invert(1)">New task</button></div>
+  </div>
+  <div style="display:inline-flex;align-self:flex-start;background:#f5f5f5;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap"><sc-for list="{{ tTask }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;gap:6px;align-items:center">{{ t.label }}<span style="min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e5e5e5;font-size:11px;display:grid;place-items:center">{{ t.count }}</span></button></sc-for></div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <sc-for list="{{ tGroups }}" as="g" hint-placeholder-count="2">
+        <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden">
+          <div style="padding:10px 16px;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600">{{ g.g }}<span style="font-weight:400;color:#737373">{{ g.count }}</span></div>
+          <sc-for list="{{ g.rows }}" as="t" hint-placeholder-count="2">
+            <button onClick="{{ t.open }}" style="width:100%;display:flex;flex-direction:column;gap:2px;padding:10px 16px;border:0;border-bottom:1px solid #f5f5f5;background:transparent;text-align:left;cursor:pointer;font-size:14px" style-hover="background:#fafafa">
+              <span style="display:flex;justify-content:space-between;gap:12px;width:100%"><span style="font-weight:500;min-width:0">{{ t.title }}</span><span style="flex:none;font-size:13px;color:{{ t.dueFg }};font-weight:500">{{ t.due }}</span></span>
+              <span style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#737373"><span>By {{ t.by }}</span><span>To {{ t.to }}</span></span>
+            </button>
+          </sc-for>
+        </section>
+      </sc-for>
+    </div>
+    <sc-if value="{{ hasTSel }}" hint-placeholder-val="{{ false }}">
+      <aside style="width:min(380px,45vw);background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);display:flex;flex-direction:column;position:sticky;top:76px">
+        <div style="padding:14px 16px;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;align-items:flex-start"><div style="flex:1;font-weight:600;font-size:16px;line-height:22px">{{ tSel.title }}</div>
+          <button title="More — options to be confirmed (edit / delete?)" style="width:28px;height:28px;border-radius:6px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center" style-hover="background:#f5f5f5"><img src="https://unpkg.com/lucide-static@0.460.0/icons/ellipsis.svg" alt="" style="width:16px;height:16px"></button>
+          <button onClick="{{ closeTSel }}" style="width:28px;height:28px;border-radius:6px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center" style-hover="background:#f5f5f5"><img src="https://unpkg.com/lucide-static@0.460.0/icons/x.svg" alt="" style="width:16px;height:16px"></button></div>
+        <div style="padding:14px 16px;display:grid;grid-template-columns:100px 1fr;gap:8px 12px;font-size:13px;border-bottom:1px solid #f0f0f0"><span style="color:#737373">Assigned on</span><span>{{ tSel.on }}</span><span style="color:#737373">Due on</span><span style="font-weight:500">{{ tSel.due }}</span><span style="color:#737373">Assigned by</span><span>{{ tSel.by }}</span><span style="color:#737373">Assigned to</span><span>{{ tSel.to }}</span></div>
+        <div style="padding:14px 16px;font-size:14px;color:#404040;border-bottom:1px solid #f0f0f0;text-wrap:pretty">{{ tSel.desc }}</div>
+        <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:12px;font-weight:600;color:#737373">Comments</div>
+          <sc-for list="{{ tSel.comments }}" as="c" hint-placeholder-count="1"><div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span><b style="font-weight:600">{{ c.who }}</b> <span style="color:#a3a3a3">· {{ c.when }}</span></span><span style="color:#404040">{{ c.text }}</span></div></sc-for>
+          <textarea value="{{ comment }}" onChange="{{ setComment }}" placeholder="Add a comment…" rows="3" style="border-radius:8px;border:1px solid #e5e5e5;padding:8px 10px;font-size:13px;resize:vertical"></textarea>
+          <div style="display:flex;gap:8px;justify-content:space-between"><button style="height:32px;padding:0 10px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/paperclip.svg" alt="" style="width:14px;height:14px">Attach</button><button onClick="{{ postComment }}" style="height:32px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;font-weight:500;cursor:pointer">Post comment</button></div>
+        </div>
+        <sc-if value="{{ tSelDone }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 16px;border-top:1px solid #f0f0f0;font-size:13px;color:oklch(0.45 0.12 150)">✓ Completed</div></sc-if>
+        <div style="padding:12px 16px;border-top:1px solid #f0f0f0"><button onClick="{{ completeTask }}" style="width:100%;height:36px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Mark as complete</button></div>
+      </aside>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is.approvals }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Approvals</h1><div style="color:#737373">Student leave and messages waiting on you</div></div>
+    <div style="display:inline-flex;background:#f5f5f5;border-radius:10px;padding:3px;gap:2px"><sc-for list="{{ tAp }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;gap:6px;align-items:center">{{ t.label }}<span style="min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e5e5e5;font-size:11px;display:grid;place-items:center">{{ t.count }}</span></button></sc-for></div>
+  </div>
+  <sc-if value="{{ apLeave }}" hint-placeholder-val="{{ true }}">
+    <div style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:12px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Leave from<input type="date" value="2026-09-01" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;padding:0 8px;font-size:14px"></label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Leave to<input type="date" value="2026-10-31" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;padding:0 8px;font-size:14px"></label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Classes<select style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 8px;font-size:14px"><option>All my classes (3)</option><option>GRADE 3-A</option><option>GRADE 3-B</option><option>GRADE 4-A</option></select></label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Student<input placeholder="Any student" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;padding:0 8px;font-size:14px"></label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#737373;font-weight:500">Status<select value="{{ sStatus }}" onChange="{{ setSStatus }}" style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 8px;font-size:14px"><option>Pending</option><option>Approved</option><option>Rejected</option><option>Any</option></select></label>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ sleave }}" as="x" hint-placeholder-count="3">
+        <article style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center">
+          <div style="display:flex;flex-direction:column;gap:3px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-weight:600">{{ x.student }}</span><span style="font-size:12px;color:#737373">{{ x.cls }}</span><span style="font-size:12px;font-weight:500;padding:1px 8px;border-radius:999px;background:{{ x.sBg }};color:{{ x.sFg }}">{{ x.status }}</span></div><div style="font-size:13px">{{ x.from }} → {{ x.to }} · {{ x.days }}</div><div style="font-size:13px;color:#737373">“{{ x.reason }}” · submitted {{ x.sub }}</div></div>
+          <sc-if value="{{ x.pend }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:8px"><button onClick="{{ x.no }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Reject</button><button onClick="{{ x.ok }}" style="height:34px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:13px;font-weight:500;cursor:pointer">Approve</button></div></sc-if>
+          <sc-if value="{{ x.done }}" hint-placeholder-val="{{ false }}"></sc-if>
+        </article>
+      </sc-for>
+      <sc-if value="{{ sleaveEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;color:#737373;background:#fff;border:1px dashed #e5e5e5;border-radius:14px">No applications match these filters.</div></sc-if>
+    </div>
+    <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:oklch(0.47 0.11 60)"><b style="font-weight:600">Needs Product Confirmation:</b> approve/reject screen wasn’t visible in the previous system (empty list). Whether a reason is required on reject, and whether decided items can be changed, are open.</div></sc-if>
+  </sc-if>
+  <sc-if value="{{ apMsg }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ mapp }}" as="m" hint-placeholder-count="2">
+        <article style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:14px 18px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px"><b style="font-weight:600">{{ m.from }}</b><span style="color:#737373">{{ m.fromRole }}</span><span style="color:#a3a3a3">→</span><span>{{ m.to }}</span><span style="flex:1"></span><span style="font-size:12px;color:#737373">{{ m.time }}</span></div>
+          <div style="padding:10px 12px;border-radius:10px;background:#f5f5f5;font-size:14px">{{ m.text }}</div>
+          <sc-if value="{{ m.pend }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:8px;justify-content:flex-end"><button onClick="{{ m.no }}" style="height:32px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Reject</button><button onClick="{{ m.ok }}" style="height:32px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:13px;font-weight:500;cursor:pointer">Approve & deliver</button></div></sc-if>
+        </article>
+      </sc-for>
+      <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:oklch(0.47 0.11 60)"><b style="font-weight:600">Needs Product Confirmation:</b> which senders’ messages need teacher approval (students? teacher assistants?) is not defined.</div></sc-if>
+    </div>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ is.appointments }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Appointments</h1><div style="color:#737373">Meetings with parents and staff</div></div>
+    <button onClick="{{ fixAppt }}" style="height:36px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/plus.svg" alt="" style="width:16px;height:16px;filter:invert(1)">Fix appointment</button>
+  </div>
+  <div style="font-size:13px;font-weight:600">Upcoming</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+    <sc-for list="{{ appts }}" as="a" hint-placeholder-count="2"><article style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:16px;display:flex;flex-direction:column;gap:4px"><div style="font-size:13px;font-weight:600">{{ a.when }}</div><div style="font-weight:500;margin-top:4px">{{ a.with }}</div><div style="font-size:12px;color:#737373">{{ a.rel }}</div><div style="font-size:13px;color:#404040;margin-top:6px">{{ a.purpose }} · {{ a.mode }}</div></article></sc-for>
+  </div>
+  <div style="font-size:13px;font-weight:600;color:#737373">Past</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+    <sc-for list="{{ pastAppts }}" as="a" hint-placeholder-count="1"><article style="background:#fafafa;border:1px solid #e5e5e5;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px;color:#525252"><div style="font-size:13px;font-weight:600">{{ a.when }}</div><div style="font-weight:500">{{ a.with }}</div><div style="font-size:12px">{{ a.purpose }} · {{ a.mode }}</div></article></sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is.leave }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Leave</h1><div style="color:#737373">Your leave applications · 2026–27</div></div>
+    <button onClick="{{ applyLeave }}" style="height:36px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Apply for leave</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+    <div style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:16px"><div style="font-size:13px;color:#737373">Leave taken</div><div style="font-size:24px;font-weight:600;margin-top:4px">3 days</div></div>
+    <div style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:16px"><div style="font-size:13px;color:#737373">Paid leave left</div><div style="font-size:24px;font-weight:600;margin-top:4px">9 days</div></div>
+    <div style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:16px"><div style="font-size:13px;color:#737373">Pending</div><div style="font-size:24px;font-weight:600;margin-top:4px">1</div></div>
+  </div>
+  <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:auto">
+    <div style="min-width:640px">
+    <div style="display:grid;grid-template-columns:150px 160px 60px minmax(0,1fr) 110px 110px;padding:0 16px;height:40px;align-items:center;border-bottom:1px solid #e5e5e5;font-size:12px;color:#737373;font-weight:500"><div>Type</div><div>Dates</div><div>Days</div><div>Reason</div><div>Status</div><div>Decided by</div></div>
+    <sc-for list="{{ leaves }}" as="l" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:150px 160px 60px minmax(0,1fr) 110px 110px;padding:0 16px;min-height:46px;align-items:center;border-bottom:1px solid #f0f0f0;font-size:14px"><div style="font-weight:500">{{ l.type }}</div><div style="font-size:13px">{{ l.from }} – {{ l.to }}</div><div>{{ l.days }}</div><div style="font-size:13px;color:#404040">{{ l.reason }}</div><div><span style="font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;background:{{ l.sBg }};color:{{ l.sFg }}">{{ l.status }}</span></div><div style="font-size:13px;color:#737373">{{ l.by }}</div></div></sc-for>
+    </div>
+  </section>
+  <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:oklch(0.47 0.11 60)"><b style="font-weight:600">Needs Product Confirmation:</b> who approves teacher leave (admin, principal, coordinator) and the list of leave types. “Decided by” shows whoever acts.</div></sc-if>
+</sc-if>
+
+<sc-if value="{{ is.timesheet }}" hint-placeholder-val="{{ false }}">
+  <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Timesheet</h1><div style="color:#737373">Pay period 2026-09-28 – 2026-10-02</div></div>
+  <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden;max-width:640px">
+    <sc-for list="{{ tsDays }}" as="d" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:80px 1fr 120px;padding:0 16px;height:52px;align-items:center;border-bottom:1px solid #f0f0f0"><span style="font-weight:600">{{ d.d }}</span><span style="font-size:13px;color:#737373">{{ d.date }}</span><label style="display:flex;gap:6px;align-items:center;justify-content:flex-end;font-size:13px;color:#737373"><input value="{{ d.v }}" onChange="{{ d.set }}" style="width:64px;height:32px;border-radius:8px;border:1px solid #e5e5e5;padding:0 8px;text-align:right;font-family:'Geist Mono',monospace;font-size:14px">h</label></div></sc-for>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fafafa"><span style="font-weight:600">Total {{ tsTotal }} h</span>
+      <sc-if value="{{ tsOpen }}" hint-placeholder-val="{{ true }}"><button onClick="{{ submitTs }}" style="height:36px;padding:0 16px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Submit timesheet</button></sc-if>
+      <sc-if value="{{ tsSent }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:oklch(0.45 0.12 150);font-weight:500">✓ Submitted · awaiting approval</span></sc-if>
+    </div>
+  </section>
+  <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:oklch(0.47 0.11 60);max-width:640px"><b style="font-weight:600">Needs Product Confirmation:</b> pay-period length, whether hours or in/out times are captured, and who approves. Likely only for casual/substitute staff.</div></sc-if>
+</sc-if>
+<sc-if value="{{ is.reports }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Reports</h1><div style="color:#737373">GRADE 3-A · export any view to Excel</div></div>
+    <div style="display:inline-flex;background:#f5f5f5;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap"><sc-for list="{{ tRep }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer">{{ t.label }}</button></sc-for></div>
+  </div>
+  <sc-if value="{{ rp.list }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-size:12px;color:#737373;margin-right:4px">Columns</span><sc-for list="{{ fChips }}" as="f" hint-placeholder-count="10"><button onClick="{{ f.go }}" style="height:28px;padding:0 10px;border-radius:999px;border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};font-size:12px;cursor:pointer">{{ f.label }}</button></sc-for></div>
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;overflow:auto">
+      <div style="display:grid;grid-template-columns:{{ repGridCols }};padding:0 16px;height:40px;align-items:center;border-bottom:1px solid #e5e5e5;font-size:12px;color:#737373;font-weight:500;min-width:600px"><sc-for list="{{ fCols }}" as="c" hint-placeholder-count="4"><div>{{ c }}</div></sc-for></div>
+      <sc-for list="{{ repList }}" as="r" hint-placeholder-count="12"><div style="display:grid;grid-template-columns:{{ repGridCols }};padding:0 16px;height:40px;align-items:center;border-bottom:1px solid #f0f0f0;font-size:13px;min-width:600px"><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="4"><div>{{ c }}</div></sc-for></div></sc-for>
+    </section>
+  </sc-if>
+  <sc-if value="{{ rp.absent }}" hint-placeholder-val="{{ false }}">
+    <sc-for list="{{ absent }}" as="d" hint-placeholder-count="3"><section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden"><div style="padding:10px 16px;font-weight:600;font-size:13px;border-bottom:1px solid #f0f0f0">{{ d.d }}</div><sc-for list="{{ d.rows }}" as="r" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:minmax(0,1fr) 120px 90px minmax(0,1fr);padding:0 16px;height:42px;align-items:center;border-bottom:1px solid #f5f5f5;font-size:13px"><b style="font-weight:500">{{ r.n }}</b><span>{{ r.cls }}</span><span>{{ r.st }}</span><span style="color:#737373">{{ r.r }}</span></div></sc-for></section></sc-for>
+  </sc-if>
+  <sc-if value="{{ rp.register }}" hint-placeholder-val="{{ false }}">
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;overflow:auto;padding:12px 16px">
+      <div style="font-weight:600;margin-bottom:8px">September 2026</div>
+      <div style="display:grid;grid-template-columns:{{ regGrid }};font-size:11px;color:#737373;height:28px;align-items:center"><div>Student</div><sc-for list="{{ regDays }}" as="d" hint-placeholder-count="19"><div style="text-align:center">{{ d }}</div></sc-for><div style="text-align:right">%</div></div>
+      <sc-for list="{{ regRows }}" as="r" hint-placeholder-count="8"><div style="display:grid;grid-template-columns:{{ regGrid }};height:32px;align-items:center;border-top:1px solid #f5f5f5;font-size:13px"><div style="font-weight:500">{{ r.name }}</div><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="19"><div style="text-align:center;font-size:11px;font-weight:600;color:{{ c.fg }}">{{ c.c }}</div></sc-for><div style="text-align:right;font-variant-numeric:tabular-nums">{{ r.pct }}</div></div></sc-for>
+    </section>
+  </sc-if>
+  <sc-if value="{{ rp.transport }}" hint-placeholder-val="{{ false }}">
+    <select value="{{ route }}" onChange="{{ setRoute }}" style="align-self:flex-start;height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px;font-size:14px"><option>All routes</option><option>Route 1</option><option>Route 2</option><option>Route 3</option></select>
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 120px 100px;padding:0 16px;height:40px;align-items:center;border-bottom:1px solid #e5e5e5;font-size:12px;color:#737373;font-weight:500"><div>Student</div><div>Route · stop</div><div>AM boarded</div><div>PM boarded</div></div><sc-for list="{{ trans }}" as="t" hint-placeholder-count="7"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 120px 100px;padding:0 16px;height:42px;align-items:center;border-bottom:1px solid #f0f0f0;font-size:13px"><b style="font-weight:500">{{ t.name }}</b><span>{{ t.route }}</span><span style="color:{{ t.amFg }}">{{ t.am }}</span><span style="color:#a3a3a3">{{ t.pm }}</span></div></sc-for></section>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ is.records }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Student records</h1><div style="color:#737373">Houses, HPE data and observations</div></div>
+    <div style="display:inline-flex;background:#f5f5f5;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap"><sc-for list="{{ tRec }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer">{{ t.label }}</button></sc-for></div>
+  </div>
+  <sc-if value="{{ rc.houses }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><sc-for list="{{ houseCounts }}" as="h" hint-placeholder-count="4"><span style="display:inline-flex;gap:8px;align-items:center;height:32px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px"><span style="width:10px;height:10px;border-radius:3px;background:{{ h.c }}"></span>{{ h.k }}<b style="font-weight:600">{{ h.n }}</b></span></sc-for><span style="font-size:13px;color:#737373">{{ unassigned }} unassigned</span><span style="flex:1"></span><button onClick="{{ autoHouse }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Balance unassigned</button><button onClick="{{ saveHouses }}" style="height:34px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:13px;font-weight:500;cursor:pointer">Save</button></div>
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden"><sc-for list="{{ houseRows }}" as="r" hint-placeholder-count="12"><div style="display:grid;grid-template-columns:60px minmax(0,1fr) 180px;padding:0 16px;height:46px;align-items:center;border-bottom:1px solid #f0f0f0"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#737373">{{ r.roll }}</span><b style="font-weight:500">{{ r.name }}</b><select value="{{ r.h }}" onChange="{{ r.set }}" style="height:32px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 8px;font-size:13px"><option value="">Not assigned</option><sc-for list="{{ houseNames }}" as="n" hint-placeholder-count="4"><option value="{{ n }}">{{ n }}</option></sc-for></select></div></sc-for></section>
+  </sc-if>
+  <sc-if value="{{ rc.hpe }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><select style="height:34px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px;font-size:14px"><option>GRADE 9-A</option><option>GRADE10-A</option></select><span style="font-size:13px;color:#737373">HPE data applies to Grades 9–12</span><sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span title="Which teacher roles (PE only?) can enter HPE data, and the exact HPE fields, need verifying against the live screen (Open point 13)." style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:1px dashed oklch(0.72 0.14 70);background:oklch(0.985 0.03 85);color:oklch(0.47 0.11 60);font-size:11px;font-weight:500">Needs Product Confirmation</span></sc-if><span style="flex:1"></span><button style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Generate HPE data</button></div>
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;overflow:auto"><div style="display:grid;grid-template-columns:minmax(160px,1fr) 100px 100px 160px 110px;padding:0 16px;height:40px;align-items:center;border-bottom:1px solid #e5e5e5;font-size:12px;color:#737373;font-weight:500;min-width:620px"><div>Student</div><div>Height cm</div><div>Weight kg</div><div>Health status</div><div>600 m run</div></div><sc-for list="{{ hpe }}" as="h" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:minmax(160px,1fr) 100px 100px 160px 110px;padding:0 16px;height:46px;align-items:center;border-bottom:1px solid #f0f0f0;min-width:620px"><b style="font-weight:500">{{ h.n }}</b><input value="{{ h.h }}" style="width:70px;height:30px;border-radius:6px;border:1px solid #e5e5e5;padding:0 8px"><input value="{{ h.w }}" style="width:70px;height:30px;border-radius:6px;border:1px solid #e5e5e5;padding:0 8px"><input value="{{ h.hs }}" placeholder="—" style="width:140px;height:30px;border-radius:6px;border:1px solid #e5e5e5;padding:0 8px"><input value="{{ h.run }}" style="width:80px;height:30px;border-radius:6px;border:1px solid #e5e5e5;padding:0 8px"></div></sc-for></section>
+  </sc-if>
+  <sc-if value="{{ rc.bulk }}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{ bs.one }}" hint-placeholder-val="{{ true }}">
+      <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+        <div style="display:flex;flex-direction:column;gap:8px"><b style="font-weight:600">1 · Download template</b><span style="font-size:13px;color:#737373">Pre-filled with your GRADE 3-A roster.</span><button style="align-self:flex-start;height:32px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Download .xlsx</button></div>
+        <button onClick="{{ bulkUpload }}" style="border:1px dashed #d4d4d4;border-radius:12px;background:#fafafa;min-height:120px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;cursor:pointer;font-size:14px"><b style="font-weight:600">2 · Upload filled template</b><span style="font-size:12px;color:#737373">Drop file or click to browse</span></button>
+      </section>
+    </sc-if>
+    <sc-if value="{{ bs.two }}" hint-placeholder-val="{{ false }}">
+      <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden"><div style="padding:12px 16px;border-bottom:1px solid #f0f0f0;font-weight:600">3 · Review · 4 rows, 1 issue</div><sc-for list="{{ bulk }}" as="b" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:24px 180px minmax(0,1fr);gap:10px;padding:0 16px;min-height:44px;align-items:center;border-bottom:1px solid #f5f5f5;font-size:13px"><sc-if value="{{ b.ok }}" hint-placeholder-val="{{ true }}"><span style="color:oklch(0.45 0.12 150)">✓</span></sc-if><sc-if value="{{ b.bad }}" hint-placeholder-val="{{ false }}"><span style="color:#dc2626">!</span></sc-if><b style="font-weight:500">{{ b.n }}</b><span style="color:#404040">{{ b.o }}</span></div></sc-for>
+      <div style="padding:12px 16px;display:flex;justify-content:flex-end;gap:8px"><button onClick="{{ bulkReset }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Start over</button><button onClick="{{ bulkSave }}" style="height:34px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:13px;font-weight:500;cursor:pointer">Save valid rows</button></div></section>
+    </sc-if>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ is.profile }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="width:56px;height:56px;border-radius:999px;background:#e5e5e5;display:grid;place-items:center;font-weight:600;font-size:18px">HK</div><div style="flex:1"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Harpreet Kaur</h1><div style="color:#737373">Class Teacher · GRADE 3-A · EMP-1184</div></div></div>
+  <div style="display:inline-flex;align-self:flex-start;background:#f5f5f5;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap"><sc-for list="{{ tProf }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer">{{ t.label }}</button></sc-for></div>
+  <sc-if value="{{ pf.info }}" hint-placeholder-val="{{ true }}">
+    <section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:6px 20px 16px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px">
+        <div style="display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid #f5f5f5"><span style="font-size:12px;color:#737373">Email</span><span style="display:flex;gap:8px;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:13px">{{ email }}</span><button onClick="{{ togReveal }}" style="border:0;background:none;font-size:12px;text-decoration:underline;cursor:pointer;padding:0">{{ revealLbl }}</button><button onClick="{{ copyEmail }}" style="border:0;background:none;font-size:12px;text-decoration:underline;cursor:pointer;padding:0">Copy</button></span></div>
+        <sc-for list="{{ PI }}" as="p" hint-placeholder-count="17"><div style="display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid #f5f5f5"><span style="font-size:12px;color:#737373">{{ p.k }}</span><span>{{ p.v }}</span></div></sc-for>
+      </div>
+      <div style="font-size:12px;color:#737373;margin-top:12px">Something wrong? Contact the school office — profile changes are made by admin.</div>
+    </section>
+  </sc-if>
+  <sc-if value="{{ pf.subj }}" hint-placeholder-val="{{ false }}"><section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden"><sc-for list="{{ mySubj }}" as="m" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:minmax(0,1fr) 140px 100px 120px;padding:0 16px;height:46px;align-items:center;border-bottom:1px solid #f0f0f0"><b style="font-weight:500">{{ m.s }}</b><span>{{ m.c }}</span><span style="font-size:13px;color:#737373">{{ m.p }}</span><sc-if value="{{ m.ct }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#404040">Class teacher</span></sc-if></div></sc-for></section></sc-if>
+  <sc-if value="{{ pf.items }}" hint-placeholder-val="{{ false }}"><section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden"><sc-for list="{{ issued }}" as="x" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:minmax(0,1fr) 120px 130px 130px;padding:0 16px;height:46px;align-items:center;border-bottom:1px solid #f0f0f0;font-size:13px"><b style="font-weight:500;font-size:14px">{{ x.i }}</b><span style="font-family:'Geist Mono',monospace;font-size:12px">{{ x.tag }}</span><span>Issued {{ x.on }}</span><span style="color:#737373">Return: {{ x.r }}</span></div></sc-for></section></sc-if>
+  <sc-if value="{{ pf.sig }}" hint-placeholder-val="{{ false }}"><section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:520px"><div style="font-size:13px;color:#737373">Used on report cards and certificates. PNG with transparent background works best.</div><div style="height:120px;border:1px dashed #d4d4d4;border-radius:12px;background:#fafafa;display:grid;place-items:center;font-size:13px;color:#737373"><sc-if value="{{ sigUp }}" hint-placeholder-val="{{ false }}"><span style="font-family:cursive;font-size:30px;color:#0a0a0a">Harpreet Kaur</span></sc-if><sc-if value="{{ noSig }}" hint-placeholder-val="{{ true }}">No signature uploaded</sc-if></div><button onClick="{{ upSig }}" style="align-self:flex-start;height:34px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:13px;font-weight:500;cursor:pointer">Upload signature</button></section></sc-if>
+  <sc-if value="{{ pf.obs }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px"><sc-for list="{{ obs }}" as="o" hint-placeholder-count="2"><article style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:4px"><div style="font-weight:600">{{ o.t }}</div><div style="font-size:12px;color:#737373">{{ o.d }} · {{ o.by }}</div><div style="font-size:14px;color:#404040;text-wrap:pretty">{{ o.n }}</div></article></sc-for></div></sc-if>
+  <sc-if value="{{ pf.pw }}" hint-placeholder-val="{{ false }}"><section style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:420px"><label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Current password<input type="password" style="height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 12px"></label><label style="display:flex;flex-direction:column;gap:6px;font-weight:500">New password<input type="password" style="height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 12px"></label><label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Confirm new password<input type="password" style="height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 12px"></label><button onClick="{{ savePw }}" style="align-self:flex-start;height:36px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Update password</button></section></sc-if>
+</sc-if>
+    </main>
+  </div>
+</div>
+<sc-if value="{{ cmd }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeCmd }}" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.35);display:flex;justify-content:center;padding-top:12vh">
+    <div onClick="{{ stop }}" style="width:560px;max-width:calc(100vw - 32px);align-self:flex-start;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.2);overflow:hidden">
+      <input value="{{ cq }}" onChange="{{ setCq }}" autofocus="" placeholder="Search any screen — e.g. “absent report”, “houses”…" style="width:100%;height:48px;border:0;border-bottom:1px solid #e5e5e5;padding:0 16px;font-size:15px;outline:none">
+      <div style="padding:6px;max-height:380px;overflow:auto"><sc-for list="{{ cmdList }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.go }}" style="width:100%;display:flex;justify-content:space-between;padding:9px 12px;border:0;background:transparent;border-radius:8px;cursor:pointer;font-size:14px;text-align:left" style-hover="background:#f5f5f5"><span>{{ c.label }}</span><span style="font-size:12px;color:#a3a3a3">{{ c.group }}</span></button></sc-for><sc-if value="{{ cmdEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:24px;text-align:center;color:#737373">No matches</div></sc-if></div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeSel }}" style="position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.25)"></div>
+  <aside style="position:fixed;top:0;right:0;bottom:0;z-index:41;width:440px;max-width:100vw;background:#fff;border-left:1px solid #e5e5e5;box-shadow:-10px 0 30px rgba(0,0,0,.08);display:flex;flex-direction:column">
+    <div style="padding:18px 20px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #f0f0f0"><div style="width:44px;height:44px;border-radius:999px;background:#f0f0f0;display:grid;place-items:center;font-weight:600">{{ selS.init }}</div><div style="flex:1"><div style="font-weight:600;font-size:16px">{{ selS.name }}</div><div style="font-size:12px;color:#737373">{{ selS.cls }} · Roll {{ selS.roll }}</div></div><button onClick="{{ closeSel }}" style="width:30px;height:30px;border-radius:6px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/x.svg" alt="" style="width:16px;height:16px"></button></div>
+    <div style="padding:12px 20px 0"><div style="display:inline-flex;background:#f5f5f5;border-radius:10px;padding:3px;gap:2px"><sc-for list="{{ tSt }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.go }}" style="height:28px;padding:0 10px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer">{{ t.label }}</button></sc-for></div></div>
+    <div style="flex:1;overflow:auto;padding:12px 20px">
+      <sc-if value="{{ st.info }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ selInfo }}" as="f" hint-placeholder-count="10"><div style="display:grid;grid-template-columns:120px 1fr;padding:9px 0;border-bottom:1px solid #f5f5f5;font-size:14px"><span style="color:#737373;font-size:13px">{{ f.k }}</span><span>{{ f.v }}</span></div></sc-for></sc-if>
+      <sc-if value="{{ st.goal }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px;font-size:14px"><div style="padding:12px;border:1px solid #e5e5e5;border-radius:10px"><b style="font-weight:600">Read 20 books this term</b><div style="font-size:12px;color:#737373">12 of 20 · on track</div></div><div style="padding:12px;border:1px solid #e5e5e5;border-radius:10px"><b style="font-weight:600">Times tables to 10</b><div style="font-size:12px;color:#737373">In progress</div></div></div></sc-if>
+      <sc-if value="{{ st.perf }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;font-size:14px"><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f5f5f5"><span>English · Unit Test 1</span><b style="font-weight:600">22 / 25</b></div><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f5f5f5"><span>English · Mid-term</span><b style="font-weight:600">44 / 50</b></div><div style="display:flex;justify-content:space-between;padding:10px 0"><span>Attendance · September</span><b style="font-weight:600">95%</b></div></div></sc-if>
+      <sc-if value="{{ st.tag }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;flex-wrap:wrap"><span style="padding:3px 10px;border:1px solid #e5e5e5;border-radius:999px;font-size:13px">Reading buddy</span><span style="padding:3px 10px;border:1px solid #e5e5e5;border-radius:999px;font-size:13px">Peanut allergy</span></div></sc-if>
+    </div>
+    <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><div style="margin:0 20px 16px;padding:10px 12px;border-radius:10px;border:1px dashed oklch(0.72 0.14 70);background:oklch(0.985 0.03 85);font-size:12px;color:oklch(0.4 0.1 60)"><b style="font-weight:600">Needs Product Confirmation:</b> The previous system shows an Edit link to teachers, but the sheet assumes view-only. Edit is hidden here; one toggle re-enables it.</div></sc-if>
+  </aside>
+</sc-if>
+
+<sc-if value="{{ dialog }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeDlg }}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:16px">
+    <div onClick="{{ stop }}" style="width:520px;max-width:100%;max-height:90vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.2);padding:22px;display:flex;flex-direction:column;gap:14px">
+      <sc-if value="{{ dlg.task }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:18px;font-weight:600">New task</div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Title *<input value="{{ ntTitle }}" onChange="{{ setNtTitle }}" placeholder="What needs doing?" style="height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 12px;font-size:14px"></label>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-weight:500">Assign to</span><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ ntPeople }}" as="p" hint-placeholder-count="4"><button onClick="{{ p.go }}" style="height:30px;padding:0 10px;border-radius:999px;border:1px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};font-size:13px;cursor:pointer">{{ p.label }}</button></sc-for></div>
+          <span style="font-size:12px;color:#737373"><sc-if value="{{ ntSelf }}" hint-placeholder-val="{{ true }}">Nobody selected — this task is for you.</sc-if><sc-if value="{{ ntMany }}" hint-placeholder-val="{{ false }}">{{ ntN }} separate tasks will be created, one per person.</sc-if></span>
+          <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:oklch(0.47 0.11 60)"><b style="font-weight:600">Needs Product Confirmation:</b> self-task when empty, and who each role may assign to.</span></sc-if></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:inline-flex;align-self:flex-start;background:#f5f5f5;border-radius:8px;padding:3px;gap:2px"><sc-for list="{{ tDueOn }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.go }}" style="height:26px;padding:0 10px;border-radius:6px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:12px;font-weight:500;cursor:pointer">{{ t.label }}</button></sc-for></div><div style="display:flex;gap:8px"><input type="date" value="2026-10-06" style="flex:1;height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px"><sc-if value="{{ ntRange }}" hint-placeholder-val="{{ false }}"><input type="date" value="2026-10-09" style="flex:1;height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px"></sc-if></div></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Description<div style="border:1px solid #e5e5e5;border-radius:8px;overflow:hidden"><div style="display:flex;gap:2px;padding:4px;border-bottom:1px solid #f0f0f0;background:#fafafa"><span style="width:28px;height:26px;display:grid;place-items:center;font-weight:700;font-size:13px">B</span><span style="width:28px;height:26px;display:grid;place-items:center;font-style:italic;font-size:13px">I</span><span style="width:28px;height:26px;display:grid;place-items:center;text-decoration:underline;font-size:13px">U</span><span style="width:28px;height:26px;display:grid;place-items:center;font-size:13px">•≡</span><span style="width:28px;height:26px;display:grid;place-items:center;font-size:13px">1≡</span></div><textarea rows="4" style="width:100%;border:0;padding:8px 10px;font-size:14px;resize:vertical;outline:none"></textarea></div></label>
+        <div style="display:flex;justify-content:space-between;gap:8px"><button style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Attach file</button><div style="display:flex;gap:8px"><button onClick="{{ closeDlg }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:14px;cursor:pointer">Cancel</button><button onClick="{{ addTask }}" style="height:36px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer;opacity:{{ ntOp }}">Add task</button></div></div>
+      </sc-if>
+      <sc-if value="{{ dlg.leave }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:18px;font-weight:600">Apply for leave</div>
+        <div style="display:flex;gap:8px;font-size:13px"><span style="flex:1;padding:10px;border-radius:8px;background:#f5f5f5">Taken <b style="font-weight:600">3</b></span><span style="flex:1;padding:10px;border-radius:8px;background:#f5f5f5">Paid left <b style="font-weight:600">9</b></span></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Type *<select style="height:36px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px;font-size:14px"><option>Personal leave</option><option>Sick leave</option><option>Other…</option></select></label>
+        <div style="display:flex;gap:8px"><label style="flex:1;display:flex;flex-direction:column;gap:6px;font-weight:500">From<input type="date" value="2026-10-16" style="height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px"></label><label style="flex:1;display:flex;flex-direction:column;gap:6px;font-weight:500">To<input type="date" value="2026-10-16" style="height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px"></label></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Reason *<textarea rows="3" style="border-radius:8px;border:1px solid #e5e5e5;padding:8px 10px;font-size:14px"></textarea></label>
+        <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:oklch(0.47 0.11 60)"><b style="font-weight:600">Needs Product Confirmation:</b> leave type list; the previous system’s form has no date fields — added here as they appear essential.</span></sc-if>
+        <div style="display:flex;justify-content:space-between;gap:8px"><button style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:13px;cursor:pointer">Attach document</button><div style="display:flex;gap:8px"><button onClick="{{ closeDlg }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:14px;cursor:pointer">Cancel</button><button onClick="{{ submitLeave }}" style="height:36px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Submit</button></div></div>
+      </sc-if>
+      <sc-if value="{{ dlg.appt }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:18px;font-weight:600">Fix appointment</div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">With<select style="height:36px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px;font-size:14px"><option>Laura Thompson — parent of Ava Thompson</option><option>Navneet Grewal — parent of Diljot Grewal</option><option>Amrit Mann — Coordinator</option></select></label>
+        <div style="display:flex;gap:8px"><label style="flex:1;display:flex;flex-direction:column;gap:6px;font-weight:500">Date<input type="date" value="2026-10-05" style="height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px"></label><label style="flex:1;display:flex;flex-direction:column;gap:6px;font-weight:500">Time<input type="time" value="15:30" style="height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 10px"></label></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Purpose<input placeholder="e.g. Term check-in" style="height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 12px;font-size:14px"></label>
+        <div style="display:flex;justify-content:flex-end;gap:8px"><button onClick="{{ closeDlg }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:14px;cursor:pointer">Cancel</button><button onClick="{{ saveAppt }}" style="height:36px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Schedule</button></div>
+      </sc-if>
+      <sc-if value="{{ dlg.resource }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:18px;font-weight:600">Resource</div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Title *<input placeholder="e.g. Week 6 spelling words" style="height:36px;border-radius:8px;border:1px solid #e5e5e5;padding:0 12px;font-size:14px"></label>
+        <div style="display:flex;gap:8px"><label style="flex:1;display:flex;flex-direction:column;gap:6px;font-weight:500">Group<select style="height:36px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px"><option>Homework</option><option>Classwork</option><option>Assignments</option><option>Worksheets</option><option>Notes</option></select></label><label style="flex:1;display:flex;flex-direction:column;gap:6px;font-weight:500">Grade<select style="height:36px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px"><option>GRADE 3-A</option><option>GRADE 3-B</option><option>GRADE 4-A</option></select></label></div>
+        <div style="height:90px;border:1px dashed #d4d4d4;border-radius:10px;background:#fafafa;display:grid;place-items:center;font-size:13px;color:#737373">Drop files or click to upload</div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Publish<select style="height:36px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;padding:0 10px"><option>Now</option><option>Schedule for later…</option><option>Save as draft</option></select></label>
+        <div style="display:flex;justify-content:flex-end;gap:8px"><button onClick="{{ closeDlg }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;font-size:14px;cursor:pointer">Cancel</button><button onClick="{{ closeDlg }}" style="height:36px;padding:0 14px;border-radius:8px;background:#171717;color:#fafafa;border:0;font-size:14px;font-weight:500;cursor:pointer">Save</button></div>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;bottom:20px;right:20px;z-index:70;background:#171717;color:#fafafa;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.2)">{{ toast }}</div></sc-if>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showFlags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Review&quot;}}">
+const I=n=>'https://unpkg.com/lucide-static@0.460.0/icons/'+n+'.svg';
+const RAW=[
+['Aarav Sandhu','M','2018-03-12','Gurpreet Sandhu','Simran Sandhu','(647) 555-0113','Ajit','Route 3 · Castlemore'],
+['Ava Thompson','F','2018-01-02','Mark Thompson','Laura Thompson','(647) 555-0172','Zorawar','—'],
+['Diljot Grewal','F','2018-07-19','Amandeep Grewal','Navneet Grewal','(416) 555-0148','Jujhar','Route 1 · Airport Rd'],
+['Ethan Wong','M','2017-11-30','Kevin Wong','Grace Wong','(905) 555-0190','Fateh','Route 3 · Castlemore'],
+['Harleen Gill','F','2018-05-08','Rajinder Gill','Kulwinder Gill','(905) 555-0127','Ajit','Route 2 · Bovaird'],
+['Isabella Rossi','F','2018-02-14','Marco Rossi','Elena Rossi','(647) 555-0164','Zorawar','—'],
+['Jasmeet Dhillon','M','2018-09-23','Harjit Dhillon','Manpreet Dhillon','(416) 555-0103','','Route 1 · Airport Rd'],
+['Liam O’Connor','M','2018-04-11','Sean O’Connor','Mary O’Connor','(905) 555-0156','Fateh','—'],
+['Mehar Bains','F','2018-08-06','Sukhdev Bains','Jaspreet Bains','(647) 555-0139','','Route 2 · Bovaird'],
+['Noah Patel','M','2018-06-27','Nikhil Patel','Priya Patel','(416) 555-0181','Jujhar','Route 3 · Castlemore'],
+['Olivia Chen','F','2017-10-15','David Chen','Mei Chen','(905) 555-0115','Ajit','—'],
+['Sahib Brar','M','2017-12-03','Balwinder Brar','Ravneet Brar','(647) 555-0198','','Route 1 · Airport Rd']];
+const S=RAW.map((r,i)=>({id:i+1,roll:i+1,reg:'DS-19-'+String(41+i*7).padStart(3,'0'),name:r[0],gender:r[1],dob:r[2],father:r[3],mother:r[4],mobile:r[5],house:r[6],route:r[7],cls:'GRADE 3-A',init:r[0].split(' ').map(w=>w[0]).join(''),isNew:i===8}));
+const OTHER=[['Arjun Mann','GRADE 3-B'],['Chloe Martin','GRADE 3-B'],['Gurnoor Sidhu','GRADE 4-A'],['Mason Lee','GRADE 4-A'],['Tanveer Kaur','GRADE 4-A']].map((r,i)=>({id:100+i,roll:i+3,reg:'DS-20-'+(210+i*5),name:r[0],cls:r[1],gender:i%2?'F':'M',dob:'2017',father:'—',mother:'—',mobile:'—',house:'',route:'—',init:r[0].split(' ').map(w=>w[0]).join(''),isNew:false}));
+const ALLS=[...S,...OTHER];
+const ST=[{k:'Present',c:'P',bg:'#fff',fg:'#0a0a0a'},{k:'Absent',c:'A',bg:'oklch(0.96 0.03 25)',fg:'oklch(0.5 0.18 25)'},{k:'Late',c:'L',bg:'oklch(0.97 0.04 85)',fg:'oklch(0.5 0.12 65)'},{k:'Half day',c:'H',bg:'oklch(0.96 0.03 250)',fg:'oklch(0.45 0.12 255)'},{k:'On leave',c:'LV',bg:'#f5f5f5',fg:'#525252'}];
+const stOf=k=>ST.find(s=>s.k===k)||ST[0];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const iso=d=>d.toISOString().slice(0,10);
+const PER=[{n:1,t:'08:30'},{n:2,t:'09:15'},{b:'Recess',t:'10:00'},{n:3,t:'10:15'},{n:4,t:'11:00'},{b:'Lunch',t:'11:45'},{n:5,t:'12:30'},{n:6,t:'13:15'},{n:7,t:'14:00'}];
+const MYTT={Mon:['ENG 3-A','ENG 3-B','','SST 3-A','ENG 4-A','','','LIB 3-A',''],Tue:['ENG 3-A','','','ENG 3-B','SST 3-A','','ENG 4-A','','Assembly duty'],Wed:['ENG 3-A','SST 3-A','','','ENG 3-B','','ENG 4-A','',''],Thu:['','ENG 3-A','','ENG 4-A','','','SST 3-A','ENG 3-B',''],Fri:['ENG 3-A','ENG 3-B','','ENG 4-A','','','SST 3-A','','Club']};
+const CLTT={Mon:['English · HK','Math · RS','','Social St. · HK','Science · AM','','Punjabi · GS','Library · HK','PE · JT'],Tue:['English · HK','Math · RS','','Music · SD','Social St. · HK','','Science · AM','Art · LM','Math · RS'],Wed:['English · HK','Social St. · HK','','Math · RS','Punjabi · GS','','French · CB','Science · AM','PE · JT'],Thu:['Math · RS','English · HK','','Science · AM','Dance · SD','','Social St. · HK','Punjabi · GS','Art · LM'],Fri:['English · HK','Math · RS','','French · CB','Science · AM','','Social St. · HK','PE · JT','Circle time']};
+const SUBJ={ENG:'English',SST:'Social Studies',LIB:'Library'};
+const TASKS0=[
+{id:1,title:'Submit Term 1 lesson plans',due:'2026-09-25',group:'Overdue',by:'Rupinder Sidhu (Principal)',to:'Me',on:'2026-09-15',desc:'Upload lesson plans for all English sections to the shared drive and confirm here.',state:'pending',comments:[{who:'Rupinder Sidhu',when:'2026-09-26',text:'Reminder — needed for the coordinator review.'}]},
+{id:2,title:'Update 3-A reading levels',due:'2026-09-30',group:'Due this week',by:'Me',to:'Me',on:'2026-09-22',desc:'Record running-record levels for all 12 students.',state:'pending',comments:[]},
+{id:3,title:'Prepare field trip consent list',due:'2026-10-02',group:'Due this week',by:'Office Admin',to:'Me',on:'2026-09-24',desc:'Collect signed consent forms for the Science Centre trip.',state:'pending',comments:[]},
+{id:4,title:'Review Grade 4 spelling list',due:'2026-10-09',group:'Later',by:'Amrit Mann (Coordinator)',to:'Me',on:'2026-09-27',desc:'',state:'pending',comments:[]},
+{id:5,title:'Laminate 3-A name cards',due:'2026-10-01',group:'Due this week',by:'Me',to:'Mandeep Kaur (TA)',on:'2026-09-26',desc:'',state:'added',comments:[]},
+{id:6,title:'Set up reading corner',due:'2026-10-05',group:'Later',by:'Me',to:'Mandeep Kaur (TA)',on:'2026-09-27',desc:'',state:'added',comments:[]},
+{id:7,title:'Parent–teacher night slots',due:'2026-09-19',group:'Completed',by:'Office Admin',to:'Me',on:'2026-09-10',desc:'',state:'done',comments:[]}];
+const THREADS0=[
+{id:1,name:'Navneet Grewal',rel:'Parent · Diljot Grewal, 3-A',time:'08:12',unread:true,msgs:[{me:false,text:'Good morning ma’am, Diljot has a dentist appointment at 1pm today. I’ll pick her up at 12:30.',time:'08:12'}]},
+{id:2,name:'Amrit Mann',rel:'Staff · Coordinator',time:'Yesterday',unread:true,msgs:[{me:false,text:'Can you share the Grade 4 spelling list before Thursday?',time:'Mon 16:40'}]},
+{id:3,name:'Laura Thompson',rel:'Parent · Ava Thompson, 3-A',time:'Fri',unread:false,msgs:[{me:false,text:'Thanks for the update on Ava’s reading!',time:'Fri 15:02'},{me:true,text:'You’re welcome — she’s doing really well.',time:'Fri 15:30'}]},
+{id:4,name:'Ethan Wong',rel:'Student · 3-A',time:'Thu',unread:false,msgs:[{me:false,text:'Miss, I forgot my library book at home.',time:'Thu 09:01'}]}];
+const RES0=[
+{id:1,title:'Week 5 spelling words',group:'Homework',cls:'GRADE 3-A',status:'Published',date:'2026-09-29',files:1},
+{id:2,title:'Reading comprehension — The Lost Kite',group:'Worksheets',cls:'GRADE 3-A, 3-B',status:'Scheduled',date:'2026-10-01 07:00',files:2},
+{id:3,title:'Communities around us — notes',group:'Notes',cls:'GRADE 3-A',status:'Published',date:'2026-09-24',files:1},
+{id:4,title:'Persuasive letter assignment',group:'Assignments',cls:'GRADE 4-A',status:'Draft',date:'—',files:0},
+{id:5,title:'Grammar warm-ups',group:'Classwork',cls:'GRADE 3-B',status:'Published',date:'2026-09-22',files:3}];
+const SLEAVE0=[
+{id:1,student:'Diljot Grewal',cls:'GRADE 3-A',from:'2026-09-29',to:'2026-09-29',days:'½ day',reason:'Dentist appointment',sub:'Today 08:10',status:'Pending'},
+{id:2,student:'Noah Patel',cls:'GRADE 3-A',from:'2026-10-02',to:'2026-10-03',days:'2 days',reason:'Family wedding in Montreal',sub:'Mon',status:'Pending'},
+{id:3,student:'Mehar Bains',cls:'GRADE 3-A',from:'2026-10-06',to:'2026-10-06',days:'1 day',reason:'Medical',sub:'Mon',status:'Pending'},
+{id:4,student:'Ethan Wong',cls:'GRADE 3-A',from:'2026-09-22',to:'2026-09-22',days:'1 day',reason:'Fever',sub:'2026-09-22',status:'Approved'}];
+const MAPP0=[
+{id:1,from:'Mandeep Kaur',fromRole:'Teacher Assistant',to:'All parents · GRADE 3-A',text:'Reminder: bring a water bottle and hat for tomorrow’s outdoor play.',time:'09:40',status:'Pending'},
+{id:2,from:'Ethan Wong',fromRole:'Student · 3-A',to:'Mr. Jaswant Toor (PE)',text:'Can I join the basketball club on Friday?',time:'Yesterday',status:'Pending'}];
+const LEAVES0=[{type:'Sick leave',from:'2026-09-04',to:'2026-09-05',days:2,reason:'Flu',status:'Approved',by:'Principal'},{type:'Personal leave',from:'2026-09-18',to:'2026-09-18',days:1,reason:'Citizenship ceremony',status:'Approved',by:'Principal'},{type:'Personal leave',from:'2026-10-10',to:'2026-10-10',days:1,reason:'Family event',status:'Pending',by:'—'}];
+const APPTS0=[{id:1,with:'Navneet Grewal',rel:'Parent · Diljot Grewal',when:'Thu 2026-10-01 · 15:30',mode:'In person · Room 12',purpose:'Reading progress',past:false},{id:2,with:'Amrit Mann',rel:'Coordinator',when:'Fri 2026-10-02 · 12:00',mode:'Staff room',purpose:'Grade 4 curriculum',past:false},{id:3,with:'Marco Rossi',rel:'Parent · Isabella Rossi',when:'Tue 2026-09-22 · 15:45',mode:'Phone',purpose:'Settling in',past:true}];
+const TESTS=[{id:'ut1',label:'Unit Test 1',max:25},{id:'mid',label:'Mid-term',max:50}];
+const HOUSES=[{k:'Ajit',c:'oklch(0.55 0.16 25)'},{k:'Zorawar',c:'oklch(0.5 0.14 255)'},{k:'Jujhar',c:'oklch(0.55 0.13 150)'},{k:'Fateh',c:'oklch(0.62 0.14 75)'}];
+const ROLES=['Class Teacher','Class Teacher (Coordinator Admin)','Class Teacher (Coordinator)','Class Teacher (LTP)','Dance Teacher','ECE Teacher','Teacher','Teacher Assistant'];
+const FIELDS=['Name','Student number','Reg No','DOB','Gender','Father','Mother','Mobile','House','Transport'];
+const FMAP={Name:'name','Student number':'roll','Reg No':'reg',DOB:'dob',Gender:'gender',Father:'father',Mother:'mother',Mobile:'mobile',House:'house',Transport:'route'};
+const DEST=[['today','Today','Home'],['attendance','Take attendance','Classroom'],['timetable','My timetable','Classroom'],['timetable','My class timetable','Classroom'],['students','Find student','Classroom'],['marks','Enter marks','Classroom'],['marks','Marks report','Classroom'],['marks','Print report card','Classroom'],['marks','Subject credits','Classroom'],['messages','Message inbox','Communicate'],['notices','Circulars','Communicate'],['notices','Events','Communicate'],['notices','Custom pages','Communicate'],['notices','Planners','Communicate'],['resources','Manage resources','Communicate'],['resources','View resources','Communicate'],['tasks','My tasks','My work'],['tasks','Add new task','My work'],['approvals','Student leave approval','My work'],['approvals','Approve messages','My work'],['appointments','Fix appointment','My work'],['leave','Apply leave','My work'],['timesheet','Timesheet submission','My work'],['reports','Student list report','Records'],['reports','Student absent report','Records'],['reports','Student attendance register','Records'],['reports','Transport attendance report','Records'],['records','Assign houses','Records'],['records','HPE data','Records'],['records','Bulk student observation','Records'],['profile','Personal info','Account'],['profile','My subjects','Account'],['profile','Change password','Account'],['profile','My issued items','Account'],['profile','Upload signature','Account'],['profile','Observations','Account']];
+
+class Component extends DCLogic {
+  state={screen:'today',first:false,fstep:1,pw:'',pw2:'',role:'Class Teacher',cmd:false,cq:'',tl:'all',toast:'',dialog:null,
+    aFrom:'2026-09-29',aTo:'2026-09-29',aSort:'name',att:{'2026-09-28|4':'Absent','2026-09-28|9':'Late'},rem:{'2026-09-28|4':'Parent called — sick'},remOpen:null,saved:{'2026-09-28':true},
+    ttTab:'mine',sq:'',scls:'All my classes',stype:'Active',sAdv:false,sGender:'Any',sNew:false,sel:null,stTab:'info',
+    thread:1,threads:THREADS0,draft:'',nTab:'circ',rTab:'mine',rGroup:'All',res:RES0,
+    tTab:'pending',tasks:TASKS0,taskSel:null,comment:'',ntTitle:'',ntTo:[],ntDue:'on',
+    apTab:'sleave',sleave:SLEAVE0,sStatus:'Pending',mapp:MAPP0,
+    leaves:LEAVES0,appts:APPTS0,mTab:'enter',mTest:'ut1',marks:{1:22,2:19,3:24,4:17,5:21,6:23},mSaved:false,rcSel:{},credits:{English:4,'Social Studies':3,Library:1},
+    repTab:'list',fields:{Name:true,'Student number':true,Father:true,Mobile:true},route:'All routes',
+    recTab:'houses',houseOf:{},bulkStep:1,pTab:'info',reveal:false,sigUp:false,
+    ts:{Mon:'7.5',Tue:'7.5',Wed:'7.5',Thu:'7',Fri:'7.5'},tsSent:false};
+  go=s=>()=>this.setState({screen:s,cmd:false,sel:null,taskSel:null,dialog:null});
+  val=k=>e=>this.setState({[k]:e.target.type==='checkbox'?e.target.checked:e.target.value});
+  flash=t=>{this.setState({toast:t});clearTimeout(this._t);this._t=setTimeout(()=>this.setState({toast:''}),2600);};
+  tabs(key,items){return items.map(([id,label,count])=>{const on=this.state[key]===id;return{label,count,has:count!=null,bg:on?'#fff':'transparent',fg:on?'#0a0a0a':'#737373',sh:on?'0 1px 2px rgba(0,0,0,.12)':'none',go:()=>this.setState({[key]:id})};});}
+  componentDidMount(){this._k=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();this.setState(s=>({cmd:!s.cmd,cq:''}));}if(e.key==='Escape')this.setState({cmd:false,dialog:null,sel:null});};window.addEventListener('keydown',this._k);}
+  componentWillUnmount(){window.removeEventListener('keydown',this._k);}
+  dates(){const out=[];let d=new Date(this.state.aFrom+'T12:00:00Z');const e=new Date(this.state.aTo+'T12:00:00Z');let g=0;while(d<=e&&g<31){const w=d.getUTCDay();if(w!==0&&w!==6)out.push({iso:iso(d),label:DOW[w]+' '+d.getUTCDate()});d=new Date(d.getTime()+864e5);g++;}return out.slice(-6);}
+  renderVals(){
+    const s=this.state,flags=this.props.showFlags??true,dense=(this.props.density??'comfortable')==='compact';
+    const is={};['today','attendance','timetable','students','marks','messages','notices','resources','tasks','approvals','appointments','leave','timesheet','reports','records','profile'].forEach(k=>is[k]=s.screen===k);
+    const pendingT=s.tasks.filter(t=>t.state==='pending').length,pendAp=s.sleave.filter(x=>x.status==='Pending').length+s.mapp.filter(x=>x.status==='Pending').length,unread=s.threads.filter(t=>t.unread).length;
+    const NAV=[[null,[['today','Today','sun']]],['Classroom',[['attendance','Attendance','clipboard-check'],['timetable','Timetable','calendar-days'],['students','Students','users'],['marks','Marks & report cards','graduation-cap']]],['Communicate',[['messages','Messages','message-square',unread],['notices','Notices & events','megaphone'],['resources','Resources','folder-open']]],['My work',[['tasks','Tasks','list-checks',pendingT],['approvals','Approvals','badge-check',pendAp],['appointments','Appointments','calendar-clock'],['leave','Leave','plane'],['timesheet','Timesheet','timer']]],['Records',[['reports','Reports','file-text'],['records','Student records','notebook-pen']]],['Account',[['profile','My profile','circle-user']]]];
+    let crumbGroup='Home',crumbTitle='Today';
+    const nav=NAV.map(([label,items])=>({label,items:items.map(([id,l,ic,b])=>{const on=s.screen===id;if(on){crumbGroup=label||'Home';crumbTitle=l;}return{label:l,icon:I(ic),badge:b||'',go:this.go(id),bg:on?'#ececec':'transparent',fg:'#0a0a0a',sh:'none',fw:on?500:400};})}));
+    // first login
+    const pwRules=[['At least 10 characters',s.pw.length>=10],['One number',/\d/.test(s.pw)],['One uppercase letter',/[A-Z]/.test(s.pw)],['Passwords match',s.pw&&s.pw===s.pw2]].map(([label,ok])=>({label,fg:ok?'#0a0a0a':'#737373',bg:ok?'oklch(0.6 0.14 150)':'#d4d4d4'}));
+    const pwBad=!(s.pw.length>=10&&/\d/.test(s.pw)&&/[A-Z]/.test(s.pw)&&s.pw===s.pw2);
+    // today
+    const todaySched=PER.map((p,i)=>{const v=MYTT.Tue[i];const now=i===3;return p.b?{time:p.t,title:p.b,sub:'',bg:'transparent',op:.55,now:false}:{time:p.t,title:v?(v.includes(' ')&&SUBJ[v.split(' ')[0]]?SUBJ[v.split(' ')[0]]+' · '+v.split(' ')[1]:v):'Free period',sub:'Period '+p.n+(v&&v.includes('3-A')?' · Room 12':''),bg:now?'#f5f5f5':'transparent',op:v?1:.6,now};});
+    const todayStats=[{label:'Attendance · 3-A',value:s.saved['2026-09-29']?'Taken':'Not taken',sub:s.saved['2026-09-29']?'Saved for today':'Period 1 starts 08:30',dot:s.saved['2026-09-29']?'oklch(0.6 0.14 150)':'oklch(0.65 0.18 45)',go:this.go('attendance')},{label:'Pending tasks',value:String(pendingT),sub:'1 overdue',dot:'#dc2626',go:this.go('tasks')},{label:'Approvals waiting',value:String(pendAp),sub:'Student leave & messages',dot:'oklch(0.65 0.18 45)',go:this.go('approvals')},{label:'Unread messages',value:String(unread),sub:'From parents and staff',dot:'#171717',go:this.go('messages')}];
+    const attention=[{icon:I('clipboard-check'),title:'Take attendance for GRADE 3-A',sub:'Tue 2026-09-29 · 12 students',tag:s.saved['2026-09-29']?'Done':'Today',tagBg:s.saved['2026-09-29']?'oklch(0.95 0.05 150)':'#171717',tagFg:s.saved['2026-09-29']?'oklch(0.45 0.12 150)':'#fff',go:this.go('attendance')},{icon:I('list-checks'),title:'Submit Term 1 lesson plans',sub:'Assigned by Rupinder Sidhu',tag:'Overdue',tagBg:'oklch(0.96 0.03 25)',tagFg:'oklch(0.5 0.18 25)',go:()=>this.setState({screen:'tasks',taskSel:1})},{icon:I('plane'),title:'Diljot Grewal — ½ day leave',sub:'Today · Dentist appointment',tag:'Approve',tagBg:'#f5f5f5',tagFg:'#404040',go:this.go('approvals')},{icon:I('message-square'),title:'TA message to 3-A parents',sub:'Waiting for your approval',tag:'Approve',tagBg:'#f5f5f5',tagFg:'#404040',go:()=>this.setState({screen:'approvals',apTab:'msg'})},{icon:I('calendar-clock'),title:'Meeting with Navneet Grewal',sub:'Thu 2026-10-01 · 15:30',tag:'Thu',tagBg:'#f5f5f5',tagFg:'#404040',go:this.go('appointments')}];
+    const TL=[{kind:'Circular',when:'Today',title:'Picture day moved to Thursday 2026-10-01'},{kind:'Gallery',when:'Yesterday',title:'Terry Fox Run — Grades 1–5',photos:['1452626038306-9aae5e071dd3','1594608661623-aa0bd3a69d98','1606092195730-5d7b9af1efc5','1503454537195-1dcabb73ffb9'].map(id=>({src:'https://images.unsplash.com/photo-'+id+'?w=480&h=480&fit=crop&auto=format&q=70'}))},{kind:'Event',when:'Fri 2026-10-02',title:'Parent–teacher interviews, 15:30–19:00'},{kind:'Circular',when:'Mon 2026-09-28',title:'Updated allergy list for Grade 3'}];
+    const timeline=TL.filter(t=>s.tl==='all'||t.kind===s.tl);
+    const cmdList=DEST.filter(d=>!s.cq||d[1].toLowerCase().includes(s.cq.toLowerCase())||d[2].toLowerCase().includes(s.cq.toLowerCase())).slice(0,9).map(d=>({label:d[1],group:d[2],go:this.go(d[0])}));
+    // attendance
+    const dates=this.dates();const lastD=dates[dates.length-1];
+    const rosterSorted=[...S].sort((a,b)=>s.aSort==='roll'?a.roll-b.roll:a.name.localeCompare(b.name));
+    const attHead=dates.map(d=>({label:d.label,taken:!!s.saved[d.iso],setAll:e=>{const v=e.target.value;if(!v)return;const att={...s.att};S.forEach(st=>att[d.iso+'|'+st.id]=v);this.setState({att});}}));
+    const attRows=rosterSorted.map(st=>({...st,remark:s.rem[(lastD?lastD.iso:'')+'|'+st.id]||'',remOpen:s.remOpen===st.id,toggleRem:()=>this.setState({remOpen:s.remOpen===st.id?null:st.id}),setRem:e=>this.setState({rem:{...s.rem,[lastD.iso+'|'+st.id]:e.target.value}}),
+      cells:dates.map(d=>{const k=d.iso+'|'+st.id;const v=s.att[k]||'Present';const o=stOf(v);return{v,bg:o.bg,fg:o.fg,taken:!!s.saved[d.iso],onChange:e=>this.setState({att:{...s.att,[k]:e.target.value}}),quickA:()=>this.setState({att:{...s.att,[k]:v==='Absent'?'Present':'Absent'}}),qLabel:v==='Absent'?'Undo':'Absent'};})}));
+    const cnt={};ST.forEach(x=>cnt[x.k]=0);if(lastD)S.forEach(st=>cnt[s.att[lastD.iso+'|'+st.id]||'Present']++);
+    const attSummary=ST.map(x=>({label:x.k,n:cnt[x.k],bg:x.bg,fg:x.fg}));
+    const attGrid='44px 72px minmax(180px,1.4fr) '+dates.map(()=>'minmax(130px,1fr)').join(' ')+' 88px';
+    // timetable
+    const ttSrc=s.ttTab==='mine'?MYTT:CLTT;
+    const ttRows=Object.keys(ttSrc).map(day=>({day,today:day==='Tue',cells:PER.map((p,i)=>{const v=ttSrc[day][i];if(p.b)return{brk:true,v:'',sub:'',bg:'#f5f5f5',bd:'transparent'};let a=v,b='';if(s.ttTab==='mine'&&v&&SUBJ[v.split(' ')[0]]){a=SUBJ[v.split(' ')[0]];b='GRADE '+v.split(' ')[1];}else if(v&&v.includes(' · ')){[a,b]=v.split(' · ');}return{brk:false,v:a||'',sub:b,bg:v?(day==='Tue'?'#fff':'#fff'):'transparent',bd:v?'#e5e5e5':'transparent'};})}));
+    const ttHead=PER.map(p=>({label:p.b||('P'+p.n),t:p.t}));
+    // students
+    const q=s.sq.toLowerCase();
+    const sList=ALLS.filter(x=>(s.scls==='All my classes'||x.cls===s.scls)&&(!q||[x.name,x.reg,x.father,x.mother,String(x.roll)].join(' ').toLowerCase().includes(q))&&(s.sGender==='Any'||x.gender===s.sGender[0])&&(!s.sNew||x.isNew)).map(x=>({...x,open:()=>this.setState({sel:x.id,stTab:'info'})}));
+    const selS=ALLS.find(x=>x.id===s.sel);
+    const selInfo=selS?[['Reg No',selS.reg],['Student number',String(selS.roll)],['Class',selS.cls],['Date of birth',selS.dob],['Gender',selS.gender==='M'?'Male':'Female'],['Father',selS.father],['Mother',selS.mother],['Mobile',selS.mobile],['House',selS.house||'Not assigned'],['Transport',selS.route]].map(([k,v])=>({k,v})):[];
+    // messages
+    const threads=s.threads.map(t=>({...t,init:t.name.split(' ').map(w=>w[0]).join(''),bg:t.id===s.thread?'#f5f5f5':'transparent',open:()=>this.setState({thread:t.id,threads:s.threads.map(x=>x.id===t.id?{...x,unread:false}:x)})}));
+    const th=s.threads.find(t=>t.id===s.thread)||s.threads[0];
+    const thMsgs=th.msgs.map(m=>({...m,al:m.me?'flex-end':'flex-start',bg:m.me?'#171717':'#f5f5f5',fg:m.me?'#fafafa':'#0a0a0a'}));
+    const sendMsg=()=>{if(!s.draft.trim())return;this.setState({draft:'',threads:s.threads.map(x=>x.id===th.id?{...x,msgs:[...x.msgs,{me:true,text:s.draft,time:'Now'}],time:'Now'}:x)});};
+    // notices
+    const NOT={circ:[{t:'Picture day moved to Thursday 2026-10-01',m:'Office · Today',b:'Due to the gym floor refinishing, picture day is now Thursday.'},{t:'Updated allergy list for Grade 3',m:'Health office · Mon 2026-09-28',b:'Two new nut allergies in 3-A and 3-B. Please review before snack time.'},{t:'Terry Fox Run guidelines',m:'PE dept · 2026-09-21',b:'Route map and supervision rota attached.'}],ev:[{t:'Parent–teacher interviews',m:'Fri 2026-10-02 · 15:30–19:00',b:'Book slots through Appointments.'},{t:'Thanksgiving — school closed',m:'Mon 2026-10-12',b:''},{t:'Science Centre field trip · Grade 3',m:'Wed 2026-10-21 · 09:00–14:30',b:''}],pg:[{t:'Reading Challenge 2026',m:'Ongoing · ends 2026-11-30',b:'Students log books read; class leaderboard updated weekly.'},{t:'Kindness Week',m:'05–2026-10-09',b:''}],pl:[{t:'GRADE 3-A · October planner',m:'Uploaded by Coordinator · 2026-09-27',b:'PDF · 2 pages'},{t:'GRADE 3 · Term 1 curriculum map',m:'Uploaded by Coordinator · 2026-09-01',b:'PDF · 6 pages'}]};
+    // resources
+    const resList=s.res.filter(r=>s.rGroup==='All'||r.group===s.rGroup).map(r=>({...r,sBg:r.status==='Published'?'oklch(0.95 0.05 150)':r.status==='Scheduled'?'oklch(0.96 0.03 250)':'#f5f5f5',sFg:r.status==='Published'?'oklch(0.45 0.12 150)':r.status==='Scheduled'?'oklch(0.45 0.12 255)':'#525252',dup:()=>{this.setState({res:[{...r,id:Date.now(),title:r.title+' (copy)',status:'Draft',date:'—'},...s.res]});this.flash('Duplicated as draft');},edit:()=>this.setState({dialog:'resource'})}));
+    const rGroups=['All','Homework','Classwork','Assignments','Worksheets','Notes'].map(g=>({label:g,bg:s.rGroup===g?'#171717':'#fff',fg:s.rGroup===g?'#fafafa':'#404040',bd:s.rGroup===g?'#171717':'#e5e5e5',go:()=>this.setState({rGroup:g})}));
+    const shared=[{t:'Term 1 curriculum guide — Grade 3',by:'Coordinator',d:'2026-09-01',sz:'PDF · 1.2 MB'},{t:'Classroom behaviour policy 2026',by:'Principal',d:'2026-08-28',sz:'PDF · 380 KB'},{t:'Phonics flashcards set',by:'Resource library',d:'2026-09-15',sz:'ZIP · 14 MB'}];
+    // tasks
+    const tSel=s.tasks.find(t=>t.id===s.taskSel);
+    const tFilter=s.tTab==='pending'?'pending':s.tTab==='added'?'added':'done';
+    const tGroups=['Overdue','Due this week','Later','Completed'].map(g=>({g,rows:s.tasks.filter(t=>t.state===tFilter&&(t.group===g||(tFilter==='done'&&g==='Completed'&&t.state==='done'))).map((t,i)=>({...t,n:i+1,open:()=>this.setState({taskSel:t.id}),dueFg:g==='Overdue'?'oklch(0.5 0.18 25)':'#404040'}))})).filter(x=>x.rows.length).map(x=>({...x,count:x.rows.length,red:x.g==='Overdue'}));
+    const people=['Mandeep Kaur (TA)','Amrit Mann (Coordinator)','Rajdeep Singh (Math)','Office Admin'];
+    const ntPeople=people.map(p=>{const on=s.ntTo.includes(p);return{label:p,bg:on?'#171717':'#fff',fg:on?'#fafafa':'#404040',bd:on?'#171717':'#e5e5e5',go:()=>this.setState({ntTo:on?s.ntTo.filter(x=>x!==p):[...s.ntTo,p]})};});
+    const addTask=()=>{if(!s.ntTitle.trim())return;const to=s.ntTo.length?s.ntTo:['Me'];const nt=to.map((p,i)=>({id:Date.now()+i,title:s.ntTitle,due:'2026-10-06',group:'Later',by:'Me',to:p,on:'Today',desc:'',state:p==='Me'?'pending':'added',comments:[]}));this.setState({tasks:[...nt,...s.tasks],dialog:null,ntTitle:'',ntTo:[],tTab:to[0]==='Me'?'pending':'added'});this.flash(nt.length>1?nt.length+' tasks created — one per assignee':'Task created');};
+    // approvals
+    const sleave=s.sleave.filter(x=>s.sStatus==='Any'||x.status===s.sStatus).map(x=>({...x,pend:x.status==='Pending',sBg:x.status==='Approved'?'oklch(0.95 0.05 150)':x.status==='Rejected'?'oklch(0.96 0.03 25)':'oklch(0.97 0.04 85)',sFg:x.status==='Approved'?'oklch(0.45 0.12 150)':x.status==='Rejected'?'oklch(0.5 0.18 25)':'oklch(0.48 0.12 65)',ok:()=>{this.setState({sleave:s.sleave.map(y=>y.id===x.id?{...y,status:'Approved'}:y)});this.flash('Leave approved · parent notified');},no:()=>this.setState({sleave:s.sleave.map(y=>y.id===x.id?{...y,status:'Rejected'}:y)}),reopen:()=>this.setState({sleave:s.sleave.map(y=>y.id===x.id?{...y,status:'Pending'}:y)})}));
+    const mapp=s.mapp.map(x=>({...x,pend:x.status==='Pending',ok:()=>{this.setState({mapp:s.mapp.map(y=>y.id===x.id?{...y,status:'Delivered'}:y)});this.flash('Message delivered');},no:()=>this.setState({mapp:s.mapp.map(y=>y.id===x.id?{...y,status:'Rejected'}:y)})}));
+    // marks
+    const test=TESTS.find(t=>t.id===s.mTest);
+    const markRows=S.map(st=>{const v=s.marks[st.id];const bad=v!==undefined&&v!==''&&(isNaN(+v)||+v>test.max||+v<0);return{...st,v:v??'',bd:bad?'#dc2626':'#e5e5e5',bad,set:e=>this.setState({mSaved:false,marks:{...s.marks,[st.id]:e.target.value}})};});
+    const mEntered=markRows.filter(r=>r.v!==''&&!r.bad).length,mBad=markRows.filter(r=>r.bad).length;
+    const repRows=S.map((st,i)=>{const a=[22,19,24,17,21,23,18,20,15,24,22,19][i],b=[44,38,47,31,40,46,35,42,29,48,43,37][i];return{name:st.name,roll:st.roll,a,b,tot:a+b,pct:Math.round((a+b)/75*100)+'%'};});
+    const rcRows=S.map((st,i)=>({...st,ready:i!==8,on:!!s.rcSel[st.id],tog:()=>this.setState({rcSel:{...s.rcSel,[st.id]:!s.rcSel[st.id]}})}));
+    const rcCount=Object.values(s.rcSel).filter(Boolean).length;
+    const credits=Object.keys(s.credits).map(k=>({k,v:s.credits[k],set:e=>this.setState({credits:{...s.credits,[k]:e.target.value}})}));
+    // reports
+    const fChips=FIELDS.map(f=>({label:f,bg:s.fields[f]?'#171717':'#fff',fg:s.fields[f]?'#fafafa':'#404040',bd:s.fields[f]?'#171717':'#e5e5e5',go:()=>this.setState({fields:{...s.fields,[f]:!s.fields[f]}})}));
+    const fCols=FIELDS.filter(f=>s.fields[f]);
+    const repList=S.map(st=>({cells:fCols.map(f=>String(st[FMAP[f]]||'—'))}));
+    const absent=[{d:'Mon 2026-09-28',rows:[{n:'Ethan Wong',cls:'GRADE 3-A',st:'Absent',r:'Parent called — sick'},{n:'Mehar Bains',cls:'GRADE 3-A',st:'Late',r:'—'}]},{d:'Fri 2026-09-25',rows:[{n:'Noah Patel',cls:'GRADE 3-A',st:'Absent',r:'—'}]},{d:'Thu 2026-09-24',rows:[{n:'Ethan Wong',cls:'GRADE 3-A',st:'Absent',r:'Fever'},{n:'Sahib Brar',cls:'GRADE 3-A',st:'Absent',r:'—'}]}];
+    const regDays=[];for(let d=1;d<=29;d++){const w=new Date(Date.UTC(2026,8,d)).getUTCDay();if(w&&w<6&&d>=3)regDays.push(d);}
+    const regRows=S.slice(0,8).map((st,i)=>({name:st.name,pct:'',cells:regDays.map(d=>{const a=(d*7+i*3)%23===0,l=(d+i)%19===0;return{c:a?'A':l?'L':'•',fg:a?'oklch(0.5 0.18 25)':l?'oklch(0.5 0.12 65)':'#a3a3a3'};})})).map(r=>({...r,pct:Math.round(r.cells.filter(c=>c.c!=='A').length/r.cells.length*100)+'%'}));
+    const regGrid='160px repeat('+regDays.length+',22px) 52px';
+    const trans=S.filter(st=>st.route!=='—'&&(s.route==='All routes'||st.route.startsWith(s.route))).map((st,i)=>({name:st.name,route:st.route,am:i===2?'Not boarded':'08:02',pm:'—',amFg:i===2?'oklch(0.5 0.18 25)':'#0a0a0a'}));
+    // records
+    const houseRows=S.map(st=>{const h=s.houseOf[st.id]??st.house;return{...st,h,set:e=>this.setState({houseOf:{...s.houseOf,[st.id]:e.target.value}})};});
+    const houseCounts=HOUSES.map(h=>({...h,n:houseRows.filter(r=>r.h===h.k).length}));
+    const unassigned=houseRows.filter(r=>!r.h).length;
+    const hpe=[['Arshdeep Kaur','152','44','Good','38 s'],['Brandon Silva','168','58','Good','35 s'],['Hargun Virk','160','51','','—'],['Natalie Fox','158','49','Needs attention','41 s'],['Yuvraj Sekhon','171','62','Good','33 s']].map(r=>({n:r[0],h:r[1],w:r[2],hs:r[3],run:r[4]}));
+    const bulk=[{n:'Aarav Sandhu',o:'Shows strong leadership in group work.',ok:true},{n:'Ava Thompson',o:'Reads fluently; working on inference.',ok:true},{n:'Diljot Grewl',o:'Needs support with number bonds.',ok:false},{n:'Ethan Wong',o:'Great curiosity in science.',ok:true}].map(b=>({...b,bad:!b.ok}));
+    // profile
+    const PI=[['Employee code','EMP-1184'],['Abbreviation','HK'],['Designation','Class Teacher'],['Role','Class Teacher'],['Department','Academics'],['Teaching employee','Yes'],['Qualification','B.Ed, M.A. English'],['Date of birth','1988-06-14'],['Date of joining','2019-08-21'],['Gender','Female'],['Marital status','Married'],['Mobile','(905) 555-0144'],['Location','Brampton, Ontario, Canada'],['Current address','22 Maple Ridge Dr, Brampton ON'],['Permanent address','Same as current'],['Salary A/C','•••• 4417'],['Date of leaving','—']].map(([k,v])=>({k,v}));
+    const mySubj=[{s:'English',c:'GRADE 3-A',p:'5 / week',ct:true},{s:'English',c:'GRADE 3-B',p:'4 / week',ct:false},{s:'English',c:'GRADE 4-A',p:'5 / week',ct:false},{s:'Social Studies',c:'GRADE 3-A',p:'5 / week',ct:true},{s:'Library',c:'GRADE 3-A',p:'1 / week',ct:true}];
+    const issued=[{i:'Chromebook',tag:'IT-CB-0231',on:'2025-08-21',r:'End of year'},{i:'Room 12 keys (2)',tag:'KEY-R12',on:'2019-08-21',r:'On leaving'},{i:'Grade 3 teacher guide set',tag:'LIB-TG3',on:'2026-09-01',r:'2027-06-30'}];
+    const obs=[{d:'2026-09-17',by:'Amrit Mann · Coordinator',t:'Guided reading lesson',n:'Clear learning intentions; strong questioning. Next step: tighter transitions between groups.'},{d:'2026-03-03',by:'Rupinder Sidhu · Principal',t:'Social Studies — mapping',n:'Engaging hands-on activity. Consider differentiated exit tickets.'}];
+    const tsDays=['Mon','Tue','Wed','Thu','Fri'].map((d,i)=>({d,date:(28+i>30?(28+i-30)+' Oct':(28+i)+' Sep'),v:s.ts[d],set:e=>this.setState({tsSent:false,ts:{...s.ts,[d]:e.target.value}})}));
+    const tsTotal=Object.values(s.ts).reduce((a,b)=>a+(+b||0),0);
+    const roleBanner=s.role!=='Class Teacher';
+    return {flags,dense,is,nav,crumbGroup,crumbTitle,roles:ROLES,roleView:s.role,setRole:this.val('role'),roleBanner,
+      firstLogin:s.first,inApp:!s.first,fs:{s1:s.fstep===1,s2:s.fstep===2,s3:s.fstep===3},firstSteps:[1,2,3].map(n=>({bg:n<=s.fstep?'#171717':'#e5e5e5'})),pw:s.pw,pw2:s.pw2,setPw:this.val('pw'),setPw2:this.val('pw2'),pwRules,pwBad,pwOpacity:pwBad?.5:1,
+      firstNext:()=>{if(s.fstep===2&&pwBad)return;s.fstep===3?this.setState({first:false,fstep:1,pw:'',pw2:''}):this.setState({fstep:s.fstep+1});},startFirst:()=>this.setState({first:true,fstep:1}),exitFirst:()=>this.setState({first:false}),
+      openCmd:()=>this.setState({cmd:true,cq:''}),closeCmd:()=>this.setState({cmd:false}),cmd:s.cmd,cq:s.cq,setCq:this.val('cq'),cmdList,cmdEmpty:!cmdList.length,stop:e=>e.stopPropagation(),
+      toast:s.toast,hasToast:!!s.toast,dialog:s.dialog,dlg:{task:s.dialog==='task',leave:s.dialog==='leave',appt:s.dialog==='appt',resource:s.dialog==='resource'},closeDlg:()=>this.setState({dialog:null}),
+      goAttendance:this.go('attendance'),goTimetable:this.go('timetable'),goInbox:this.go('messages'),goAppts:this.go('appointments'),goTasks:this.go('tasks'),openNewTask:()=>this.setState({dialog:'task'}),
+      todayStats,todaySched,attention,timeline,tl:s.tl,setTl:this.val('tl'),
+      aFrom:s.aFrom,aTo:s.aTo,setAFrom:this.val('aFrom'),setATo:this.val('aTo'),aSort:s.aSort,setASort:this.val('aSort'),attHead,attRows,attSummary,attGrid,statuses:ST.map(x=>x.k),multiDay:dates.length>1,lastLabel:lastD?lastD.label:'',
+      attToday:()=>this.setState({aFrom:'2026-09-29',aTo:'2026-09-29'}),attWeek:()=>this.setState({aFrom:'2026-09-28',aTo:'2026-10-02'}),
+      saveAtt:()=>{const sv={...s.saved};dates.forEach(d=>sv[d.iso]=true);this.setState({saved:sv});this.flash('Attendance saved for '+dates.map(d=>d.label).join(', ')+' · absentee parents notified');},
+      tTT:this.tabs('ttTab',[['mine','My timetable'],['class','My class · GRADE 3-A']]),ttRows,ttHead,ttMine:s.ttTab==='mine',
+      sq:s.sq,setSq:this.val('sq'),scls:s.scls,setScls:this.val('scls'),stype:s.stype,setStype:this.val('stype'),sAdv:s.sAdv,togAdv:()=>this.setState({sAdv:!s.sAdv}),sGender:s.sGender,setSGender:this.val('sGender'),sNew:s.sNew,setSNew:this.val('sNew'),sList,sCount:sList.length,sEmpty:!sList.length,
+      selS,hasSel:!!selS,closeSel:()=>this.setState({sel:null}),selInfo,tSt:this.tabs('stTab',[['info','Details'],['goal','Goals'],['perf','Performance'],['tag','Tags']]),st:{info:s.stTab==='info',goal:s.stTab==='goal',perf:s.stTab==='perf',tag:s.stTab==='tag'},
+      threads,th,thMsgs,draft:s.draft,setDraft:this.val('draft'),sendMsg,
+      tNot:this.tabs('nTab',[['circ','Circulars',3],['ev','Events',3],['pg','Custom pages',2],['pl','Planners',2]]),notices:NOT[s.nTab],
+      tRes:this.tabs('rTab',[['mine','Shared by me',s.res.length],['shared','Shared with me',3]]),resMine:s.rTab==='mine',resShared:s.rTab==='shared',resList,rGroups,shared,newRes:()=>this.setState({dialog:'resource'}),
+      tTask:this.tabs('tTab',[['pending','My pending',pendingT],['added','Added by me',s.tasks.filter(t=>t.state==='added').length],['done','Completed',s.tasks.filter(t=>t.state==='done').length]]),tGroups,tSel,hasTSel:!!tSel,closeTSel:()=>this.setState({taskSel:null}),tSelDone:tSel&&tSel.state==='done',
+      completeTask:()=>{this.setState({tasks:s.tasks.map(t=>t.id===s.taskSel?{...t,state:'done',group:'Completed'}:t),taskSel:null});this.flash('Moved to Completed');},
+      comment:s.comment,setComment:this.val('comment'),postComment:()=>{if(!s.comment.trim())return;this.setState({comment:'',tasks:s.tasks.map(t=>t.id===s.taskSel?{...t,comments:[...t.comments,{who:'You',when:'Now',text:s.comment}]}:t)});},
+      ntTitle:s.ntTitle,setNtTitle:this.val('ntTitle'),ntPeople,ntSelf:!s.ntTo.length,ntMany:s.ntTo.length>1,ntN:s.ntTo.length,tDueOn:this.tabs('ntDue',[['on','Due on'],['range','Date range']]),ntRange:s.ntDue==='range',addTask,ntBad:!s.ntTitle.trim(),ntOp:s.ntTitle.trim()?1:.5,
+      tAp:this.tabs('apTab',[['sleave','Student leave',s.sleave.filter(x=>x.status==='Pending').length],['msg','Messages',s.mapp.filter(x=>x.status==='Pending').length]]),apLeave:s.apTab==='sleave',apMsg:s.apTab==='msg',sleave,sleaveEmpty:!sleave.length,sStatus:s.sStatus,setSStatus:this.val('sStatus'),mapp,
+      leaves:s.leaves.map(l=>({...l,sBg:l.status==='Approved'?'oklch(0.95 0.05 150)':'oklch(0.97 0.04 85)',sFg:l.status==='Approved'?'oklch(0.45 0.12 150)':'oklch(0.48 0.12 65)'})),applyLeave:()=>this.setState({dialog:'leave'}),submitLeave:()=>{this.setState({dialog:null,leaves:[{type:'Personal leave',from:'2026-10-16',to:'2026-10-16',days:1,reason:'Appointment',status:'Pending',by:'—'},...s.leaves]});this.flash('Leave application submitted');},
+      appts:s.appts.filter(a=>!a.past),pastAppts:s.appts.filter(a=>a.past),fixAppt:()=>this.setState({dialog:'appt'}),saveAppt:()=>{this.setState({dialog:null,appts:[...s.appts,{id:Date.now(),with:'Laura Thompson',rel:'Parent · Ava Thompson',when:'Mon 2026-10-05 · 15:30',mode:'In person · Room 12',purpose:'Term check-in',past:false}]});this.flash('Appointment scheduled · invite sent');},
+      tMarks:this.tabs('mTab',[['enter','Enter marks'],['report','Marks report'],['card','Report cards'],['credits','Subject credits']]),mk:{enter:s.mTab==='enter',report:s.mTab==='report',card:s.mTab==='card',credits:s.mTab==='credits'},
+      mTest:s.mTest,setMTest:this.val('mTest'),test,markRows,mEntered,mBad,mHasBad:mBad>0,saveMarks:()=>{if(mBad)return;this.setState({mSaved:true});this.flash('Marks saved as draft');},mSaved:s.mSaved,repRows,rcRows,rcCount,rcAll:()=>{const o={};S.forEach((st,i)=>{if(i!==8)o[st.id]=true;});this.setState({rcSel:o});},printRc:()=>this.flash('Preparing '+rcCount+' report cards…'),credits,
+      tRep:this.tabs('repTab',[['list','Student list'],['absent','Absentees'],['register','Attendance register'],['transport','Transport']]),rp:{list:s.repTab==='list',absent:s.repTab==='absent',register:s.repTab==='register',transport:s.repTab==='transport'},fChips,fCols,repList,repGridCols:'repeat('+Math.max(fCols.length,1)+',minmax(110px,1fr))',absent,regDays,regRows,regGrid,route:s.route,setRoute:this.val('route'),trans,
+      tRec:this.tabs('recTab',[['houses','Assign houses'],['hpe','HPE data'],['bulk','Bulk observation']]),rc:{houses:s.recTab==='houses',hpe:s.recTab==='hpe',bulk:s.recTab==='bulk'},houseRows,houseCounts,houseNames:HOUSES.map(h=>h.k),unassigned,autoHouse:()=>{const o={...s.houseOf};let k=0;houseRows.forEach(r=>{if(!r.h){const low=[...houseCounts].sort((a,b)=>a.n-b.n)[k++%4];o[r.id]=low.k;}});this.setState({houseOf:o});this.flash('Unassigned students balanced across houses');},saveHouses:()=>this.flash('Houses saved'),
+      hpe,bulk,bulkStep:s.bulkStep,bs:{one:s.bulkStep===1,two:s.bulkStep===2},bulkUpload:()=>this.setState({bulkStep:2}),bulkReset:()=>this.setState({bulkStep:1}),bulkSave:()=>{this.setState({bulkStep:1});this.flash('3 observations saved · 1 row skipped');},
+      tProf:this.tabs('pTab',[['info','Personal info'],['subj','My subjects'],['items','Issued items'],['sig','Signature'],['obs','Observations'],['pw','Password']]),pf:{info:s.pTab==='info',subj:s.pTab==='subj',items:s.pTab==='items',sig:s.pTab==='sig',obs:s.pTab==='obs',pw:s.pTab==='pw'},PI,mySubj,issued,obs,email:s.reveal?'harpreet.kaur@dasmesh.ca':'h••••••••r@dasmesh.ca',revealLbl:s.reveal?'Hide':'Reveal',togReveal:()=>this.setState({reveal:!s.reveal}),copyEmail:()=>this.flash('Email copied'),sigUp:s.sigUp,noSig:!s.sigUp,upSig:()=>{this.setState({sigUp:true});this.flash('Signature saved to profile');},savePw:()=>this.flash('Password updated'),
+      tsDays,tsTotal:tsTotal.toFixed(1),tsSent:s.tsSent,tsOpen:!s.tsSent,submitTs:()=>{this.setState({tsSent:true});this.flash('Timesheet submitted for approval');}};
+  }
+}
+</script>
+</body>
+</html>

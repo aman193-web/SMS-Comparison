@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dasmesh — UI and UX comparison</title><style>body{margin:0;background:#F2F4F5;color:#111827;font:14px/1.65 system-ui,sans-serif}main{max-width:1320px;margin:40px auto;padding:36px;background:white;border:1px solid #E3E6EA;border-radius:14px}h1{font-size:32px;color:#054431;letter-spacing:-.03em}h2{margin-top:44px;font-size:24px;letter-spacing:-.02em}h3{font-size:18px;margin-top:28px}th{text-align:left;background:#f4f5f7;font-weight:600}td,th{padding:12px;border-bottom:1px solid #e3e6ea;vertical-align:top}table{width:100%;border-collapse:collapse;font-size:13px}.table-wrap{overflow:auto;border:1px solid #e3e6ea;border-radius:10px;margin:16px 0}td:first-child{min-width:140px;font-weight:500}code{background:#f4f5f7;border-radius:4px;padding:2px 4px;font-size:12px}a{color:#054431}.launch{display:inline-block;padding:8px 14px;background:#054431;color:#fff;border-radius:8px;text-decoration:none}@media(max-width:640px){main{padding:16px;margin:12px}h1{font-size:26px}table{min-width:720px}}@media print{main{border:0;margin:0;padding:0}h2{break-after:avoid}.table-wrap{overflow:visible}tr{break-inside:avoid}}</style></head><body><main><a class="launch" href="../merged/index.html">Open merged prototype</a><h1>Dasmesh School — UI and UX merge comparison</h1>
+<p>Prepared from the two supplied files on 11 December 2026. This is a source-based comparison and an interactive design prototype, not a deployed school-management backend.</p>
+<h2>Result</h2>
+<p>The merged portal keeps the existing Dasmesh Green shadcn visual system and the existing Today/home-screen markup, and uses the client’s department-based information architecture. Detailed tools from the current version remain accessible in their relevant departments through <strong>More tools in this section</strong>, the sidebar, or <strong>Search features</strong>. The parent portal is retained as a separate role portal.</p>
+<h2>Inputs and authority</h2>
+<ul>
+<li><strong>Current visual/functional source:</strong> <code>school_management_software-main.zip</code>; 23 top-level HTML files plus the parent application, shadcn tokens, icons, assets and scripts. The deployed default in its <code>vercel.json</code> is <code>Teacher Portal v2.dc.html</code>.</li>
+<li><strong>Client UX source:</strong> <code>Dasmesh School App with SOPs (single file) (1).html</code>; 45 rendered views, 196 existing top-level tab labels, eight additional transport aliases, and an embedded SOP workbook.</li>
+<li>The user’s instruction controls the merge: retain the current UI and home design; use the HTML for UX and requirements. Instructions inside the SOPs are staff-facing reference content, not authorization for the agent to send messages, change school records, or access outside accounts.</li>
+<li>Prior exports and alternate versions in the ZIP are preserved. They are not counted as separate new feature requests merely because the same screen appears in more than one snapshot.</li>
+</ul>
+<h2>Visual design retained</h2>
+<div class="table-wrap"><table>
+<tr><th>Element</th><th>Merged treatment</th></tr>
+<tr><td>Theme</td><td>Existing shadcn/ui new-york-v4, neutral base, Dasmesh Green</td></tr>
+<tr><td>Primary</td><td><code>#054431</code>; white text on primary actions</td></tr>
+<tr><td>Canvas / cards / text</td><td><code>#F2F4F5</code> / white / <code>#111827</code></td></tr>
+<tr><td>Borders / secondary text</td><td><code>#E3E6EA</code> / <code>#6B7280</code></td></tr>
+<tr><td>Typography</td><td>Original Geist and Geist Mono, using fonts bundled in the ZIP</td></tr>
+<tr><td>Shell</td><td>Original white sidebar, DS mark, header/search, year switcher, account menu and floating assistant</td></tr>
+<tr><td>Home</td><td>Original greeting, attendance/marks/messages cards, class schedule, tasks, updates and both dashboard variants retained</td></tr>
+<tr><td>New workflows</td><td>Restyled into the existing inputs, buttons, card radii, borders and tab treatment</td></tr>
+<tr><td>SOP screenshots</td><td>Preserved as reference material; they are not used as the new UI design</td></tr>
+</table></div>
+<p>The client’s navy rail, orange accent, Sora/Figtree typography and alternate app chrome are not adopted.</p>
+<h2>Navigation and structural changes</h2>
+<div class="table-wrap"><table>
+<tr><th>Current location / pattern</th><th>Merged destination</th></tr>
+<tr><td>Today and My Timeline</td><td>Home; existing design preserved</td></tr>
+<tr><td>Flat teacher shortcuts and More</td><td>Collapsible department groups; original tasks are redistributed</td></tr>
+<tr><td>Communication hub + scattered messages/circulars/custom pages</td><td>Communication: Messages and calls, Emergency alerts, Circulars/polls/groups, Requests, Forms/setup, Visitors, Appointments, Daily logs, SOPs</td></tr>
+<tr><td>My appointments / Fix Appointment</td><td>Communication scheduling workspace, plus My appointments under My work</td></tr>
+<tr><td>Resources and planners under Communication</td><td>Academics: Homework and planner / Resources</td></tr>
+<tr><td>Image Gallery and new social posting</td><td>Social media and gallery</td></tr>
+<tr><td>Student admission and withdrawal tools</td><td>Admissions and withdrawals, with student records retained</td></tr>
+<tr><td>Staff / leave / timesheets</td><td>Human resources; personal leave/timesheet entry points retained</td></tr>
+<tr><td>Setup scattered across admin pages</td><td>Basic setup, with detailed original tools retained</td></tr>
+<tr><td>Fees and fee reports</td><td>Accounts</td></tr>
+<tr><td>Timetable, marks, observations, houses and HPE</td><td>Academics, with original teacher tools retained</td></tr>
+<tr><td>Transport setup/reporting</td><td>Transportation with eight shortcuts into the same workspace</td></tr>
+<tr><td>Inventory, visitors, tasks in More</td><td>Inventory/tasks under Operations; visitors under Communication</td></tr>
+<tr><td>Reports and AI helper</td><td>AI and reports; original floating helper retained</td></tr>
+</table></div>
+<h2>Screen-by-screen additions, changes and retention</h2>
+<p>Each row lists all top-level tabs found in the client file. Sub-forms, field definitions, nested record sections and original event handlers are retained in the implementation rather than re-created from a short summary. The detailed source inventory is supplied separately.</p>
+<div class="table-wrap"><table>
+<tr><th>Screen</th><th>Decision</th><th>Proposed tabs / structure</th><th>Merge details</th></tr>
+<tr><td>home — Good morning · Office admin dashboard</td><td>Retain + supplement</td><td>Single workspace / filters / cards</td><td>The existing Today design and both dashboard variants remain. The proposed configurable, role-specific dashboard is available as Role overview; it does not replace the existing home screen.</td></tr>
+<tr><td>students — Noor A. · Reg No 20417</td><td>Consolidate</td><td>1. Personal Info; 2. Transportation; 3. Fee Details; 4. Academics; 5. Policies; 6. Education Dept.; 7. My Requests; 8. Pre-Admission</td><td>Preserve the current searchable student directory, detailed record, custody, health, guardian, transport, fees, academic, policy, education-department and pre-admission information. Add the proposed cross-department record entry point. Sample students in the two files are separate illustrative records.</td></tr>
+<tr><td>employees — Ms. H. Sandhu · Employee code 1042</td><td>Consolidate + extend</td><td>1. Personal Info; 2. Job Description; 3. Duties &amp; Assignments; 4. Timesheet; 5. My Observations; 6. My Calendar; 7. Training Module; 8. HR Portal; 9. My Requests; 10. My Appointments; 11. Issued Items; 12. My Tasks</td><td>Expose the twelve-part employee record alongside the existing staff editor and personal profile. Connect documents and expiry alerts, duties, payroll, training, HR, requests, appointments, issued items and tasks.</td></tr>
+<tr><td>attendance — Attendance · Grade 3-B</td><td>Extend</td><td>Single workspace / filters / cards</td><td>Keep the original interactive class register, bulk marking, overwrite confirmation and attendance reports. Add the office reconciliation view, bus/late/early/leave connections and monthly reporting workflow.</td></tr>
+<tr><td>curriculum — Curriculum</td><td>Consolidate</td><td>Curriculum home; Courses; Assign &amp; Review 3; Monitoring; Students &amp; groups; Assess; Results; Reports; Resource Hub; Library; Settings; Audit log</td><td>Retain the existing My Curriculum, Lesson Planning, Teach, Students &amp; Groups and Library tools. Also retain the coordinator course builder, outcome/stage/evidence workflow and administration views. Add the proposed department overview and connections.</td></tr>
+<tr><td>academics — Academics</td><td>Reorganise</td><td>Classes; Report cards; Observations &amp; PTM; Promotion; Houses and roll numbers; Certificates; Observation setup</td><td>Bring class administration, report cards, observations/PTM, promotion, houses/roll numbers, certificates and observation setup together. Keep current class tools, bulk observations, subject credits and HPE.</td></tr>
+<tr><td>timetable — Timetable and duty schedule</td><td>Extend</td><td>Class timetable; Employee schedule; Coordinator duty schedule; Substitutes; Period labels; Whole school and print</td><td>Retain teacher/class timetables and setup. Add employee schedules, coordinator duties, substitutes, period labels and whole-school printing within one department.</td></tr>
+<tr><td>planning — Classroom planning · 2027-28</td><td>Extend</td><td>Single workspace / filters / cards</td><td>Add the proposed session-planning view for section capacities, student placement and teacher allocation; retain current class, section and teacher-subject mapping editors.</td></tr>
+<tr><td>admissions — Admissions and withdrawals</td><td>Extend</td><td>Enquiries; Stage setup; Withdrawals; Procedures; Policies; Reports; Follow-ups and assignment</td><td>Retain admission entry and student creation. Add enquiries, configurable stages, follow-up ownership, assessments/documents, offers, withdrawal tracking, procedures, policies and reports.</td></tr>
+<tr><td>hr — HR department</td><td>Extend</td><td>Hiring tracker; Hiring forms; Staff directory; Leave and timesheets; Documents and training; Volunteers and substitute pool</td><td>Retain staff management, leave, attendance, timesheet and document tools. Add a hiring pipeline, hiring forms, interviews/offers, volunteers and substitute pool.</td></tr>
+<tr><td>setup — Basic setup</td><td>Reorganise</td><td>Basic setup; Setup checklist; Classes and sections; Roles and permissions; Misc setup; Lists and approvals</td><td>Group sessions, departments, designations, roles, staff, classes, subjects, configurations, taxes, lists, approvals and setup checklist. Preserve the original organisation/campus, custom-field, localization and detailed setup tools.</td></tr>
+<tr><td>requests — Requests</td><td>Extend + separate lifecycle</td><td>Single workspace / filters / cards</td><td>Create a consolidated category queue for address/contact, pickup/leave, transport, fees/uniform and concerns. Preserve original apply, approve, complete and reporting tools. Approval and completion are separate preview states; SOP 4E is available.</td></tr>
+<tr><td>inbox — Messages and calls</td><td>Extend</td><td>Messages; Calls; New message; Contact history</td><td>Combine Messages, Calls, New message and Contact history. Keep the original class inbox and detailed outreach/Excel SMS/email tools. Add student-linked communications, callback/follow-up guidance and relevant SOP 1A–1C.</td></tr>
+<tr><td>fees — Accounts</td><td>Extend</td><td>Setup; Collection; Concessions and fines; Family account; All fees; Adjustments and refunds; Staff accounts; Reports; Receipts and other payments; Expenses and budget</td><td>Retain the nineteen detailed fee tools: cycles, heads, values, reminders, ledgers, collection, bulk collection, receipts, concessions, fines, waivers and reports. Add family accounts, adjustments/refunds, staff accounts, expenses and budget.</td></tr>
+<tr><td>buses — Transportation</td><td>Expand</td><td>Overview; Routes; Attendance; Fleet, GPS and radios; Drivers; Logs and repairs; Forms; Safety and date alerts; Driver training; Stops and fees</td><td>Retain current route, stop, fee and attendance/report tools. Add operational overview/map, stop ordering, rider attendance, GPS/radios, fleet, drivers, repairs/logs, transportation forms, expiry/safety alerts and driver training. Eight sidebar shortcuts open the correct tab in this workspace.</td></tr>
+<tr><td>front-desk — Visitors and outsiders</td><td>Extend</td><td>Visitor log; Add visitor; Scheduled appointments (2); Parcels; Gate passes; Lost and found</td><td>Retain Track Visitor, visitor book and reports. Add visitor log/sign-in/pass, scheduled appointments, parcels, gate passes and lost/found. Attach supplied SOP 5A–5B; missing sub-tab SOPs remain explicitly identified.</td></tr>
+<tr><td>maintenance — Maintenance &amp; keys</td><td>Add operational workflow</td><td>Single workspace / filters / cards</td><td>Introduce repair/work-order, keys, vendor assignment and completion/cost workflow, linked to visitor, library, health and accounts records.</td></tr>
+<tr><td>exams — Examinations</td><td>Reorganise + extend</td><td>Exam schedule; Marks entry; Results and publishing; Accommodations; Test setup; Report card setup; Marks change history</td><td>Keep marks entry, assessment/test setup, credits, report-card setup/printing, HPE, optional subjects and publishing. Add the proposed schedule, accommodations, coordinator review and change-history organisation.</td></tr>
+<tr><td>broadcast — Circulars, polls and groups</td><td>Consolidate + extend</td><td>Compose; Sent and tracking; Groups and tags; Templates; Polls; Schedule and approval; Greetings</td><td>Bring composing, scheduling/approval, sent tracking, groups/tags, templates, polls and greetings together. Retain the current circular library, acknowledgment/read behaviour and original management tools. SOP labels use the client’s actual tab context.</td></tr>
+<tr><td>forms — Forms and request setup</td><td>Extend</td><td>Requests by sender; Form builder; Form library; Request rules; <strong>Approve and complete (added to expose supplied SOP 4E)</strong></td><td>Keep existing custom pages, results, form creation/submissions and request setup. Add sender-based selection, form builder/library and routing rules. Add the missing Approve and complete tab so supplied SOP 4E is directly reachable.</td></tr>
+<tr><td>calendars — Calendars</td><td>Extend</td><td>Single workspace / filters / cards</td><td>Offer role calendars and reminders connected to events and timetable, while retaining the existing personal calendar/event tools.</td></tr>
+<tr><td>social — Social media</td><td>Add workflow</td><td>Post calendar; Photo consent check; Accounts and results; Rules</td><td>Introduce post calendar, photo-consent check, connected-account/results and posting rules, alongside the preserved image galleries.</td></tr>
+<tr><td>training — Training</td><td>Add workflow</td><td>Modules by department; Progress report; Documents; Policies and duties; Ask how to do something</td><td>Introduce department modules, progress reports, documents, policies/duties and task-based how-to guidance, linked to employee records and driver training.</td></tr>
+<tr><td>logs — Daily logs</td><td>Extend</td><td>Today&#x27;s logs; Fill a log; Create a log; Review</td><td>Introduce Today’s logs, Fill a log, Create a log and Review with supplied SOP 6A–6D. Retain original resource planner/task/form tools. New log templates appear immediately in Today’s logs in the preview.</td></tr>
+<tr><td>payroll — Timesheets and payroll</td><td>Extend</td><td>Pay run; Timesheets; Pay periods; Reports</td><td>Retain personal timesheet submission and original approval setup, approval and reporting. Add the proposed pay run, pay-period and payroll review organisation.</td></tr>
+<tr><td>bulk-upload — Bulk upload</td><td>Extend</td><td>Single workspace / filters / cards</td><td>Retain bulk import capability and the original Excel messaging tools. Add the proposed column-matching, validation/error review and confirmation workflow. AI matching is illustrative, not an integrated service.</td></tr>
+<tr><td>assistant — AI oversight</td><td>Add oversight; retain helper</td><td>Single workspace / filters / cards</td><td>Keep the original floating AI helper. Add the proposed cross-department workflow tracker, discrepancies by record type, owner assignment and resolution. No live AI service or automatic record synchronization is connected.</td></tr>
+<tr><td>health — Health and safety</td><td>Add workflow</td><td>Incidents and injuries; Medication given; Drills; Emergency plans; Safety checks</td><td>Add incident/injury reporting, medication logs, drills, emergency plans and safety checks. Keep current student health alerts, health records and HPE tools.</td></tr>
+<tr><td>daycare — Before and after day care</td><td>Add workflow</td><td>Today; Daily notes to parents; Enrolment and billing; Late pickup log</td><td>Add before/after-school sign-in/out, authorized pickup, staffing ratios, daily parent notes, enrolment/billing and late-pickup logs.</td></tr>
+<tr><td>galleries — Photo galleries</td><td>Consolidate + extend</td><td>Galleries; New gallery; Rules</td><td>Retain the current teacher gallery and original create/display album tools. Add proposed gallery publishing and consent rules; social posting belongs in Social media and gallery.</td></tr>
+<tr><td>library — Library and inventory</td><td>Extend</td><td>Books; Devices; Uniform stock; Supplies; Purchase orders; Catalogue and fines; Stores and receiving</td><td>Retain inventory stores, categories, vendors, items, POs, goods receiving, issue and reports, plus library borrowing/fines. Combine books, devices, uniform stock and supplies with purchase orders and stock alerts.</td></tr>
+<tr><td>events — Events, field trips and facility booking</td><td>Extend</td><td>Events and trips; Trip checklist; Facility booking; Event passes</td><td>Retain events, custom engagement pages, planners, calendars and event-pass attendance. Add field-trip checklists, permissions, transport connections and facility booking.</td></tr>
+<tr><td>reports — Reports hub</td><td>Consolidate</td><td>Single workspace / filters / cards</td><td>Retain all thirty-two original administration reports and the teacher report tools. Add a department report hub and proposed scheduling/export workflow. No new reporting backend is implied.</td></tr>
+<tr><td>my-account — Notifications and my settings</td><td>Extend</td><td>Notifications; Alert preferences; My settings</td><td>Keep existing profile, password, preferences, signature, subjects, issued items and observations. Add notifications, delivery preferences and settings entry points.</td></tr>
+<tr><td>help — Help and support</td><td>Add</td><td>Ask for help; Support requests; Guides; System status</td><td>Provide help requests, support-request tracking, guides and system-status views, linked to training and notifications.</td></tr>
+<tr><td>homework — Homework and planner</td><td>Reorganise</td><td>Daily planner; Homework; Lesson plans; Resource approval; Reports</td><td>Move planner/homework/lesson planning/resource approval into Academics. Retain current resource creation/sharing and the original planner, approval and report tools.</td></tr>
+<tr><td>tasks — Tasks</td><td>Consolidate</td><td>All tasks; Assign a task; Task report</td><td>Retain the current personal task list, creation, assignment, comments and completion. Add the proposed department-level tasks, assignment and task report.</td></tr>
+<tr><td>support — Student services</td><td>Add</td><td>Support plans; Referrals; EAL and adaptations; Access rules</td><td>Add student support plans, referrals, EAL/adaptations and access rules. Keep existing health/observation data and its detailed tools.</td></tr>
+<tr><td>alumni — Alumni</td><td>Extend</td><td>Alumni list; Message alumni; Report</td><td>Bring alumni records, messaging and reporting under Admissions and withdrawals; retain original alumni communication and reports.</td></tr>
+<tr><td>emergency — Emergency alerts</td><td>Add</td><td>Send an alert; Roll call; Alert log; Rules</td><td>Add closure/cancellation/emergency alert composition, role authorization, roll call and alert log. Sending remains a sample interaction; no real message is sent.</td></tr>
+<tr><td>sysadmin — Users, security and data</td><td>Extend</td><td>Users and sign-ins; Sign-in report; Audit log; Privacy and retention; Move from SchoolPad; Connected services</td><td>Group users/sign-ins, login reports, audit, privacy/retention, migration and connected services. Preserve existing role, security, session, custom-field and audit tools.</td></tr>
+<tr><td>coverage — SchoolPad coverage check</td><td>Archive from navigation</td><td>Single workspace / filters / cards</td><td>The client’s SchoolPad coverage checklist is reference material, not a daily employee task. Keep it in the original reference and inventory; remove its shortcut from the operational sidebar. Its claimed live audit is not independently verified.</td></tr>
+<tr><td>flows — Workflows and connections</td><td>Add reference view</td><td>Across departments; By screen; Connection table</td><td>Preserve cross-department flowcharts, per-screen flows and connection table for staff orientation.</td></tr>
+<tr><td>appointments — Appointments and meetings</td><td>Expand</td><td>Parent-teacher meetings; Coordinator meetings; Teacher appointments; All bookings; Rules; Booking link and code; Change a booking; Print timetables; Other events</td><td>Keep current personal appointments and appointment setup/report tools. Add grade-specific PTMs, coordinator and teacher meetings, all bookings, booking links/codes, reschedule/cancel, printed timetables, other events and waiting lists.</td></tr>
+<tr><td>sop — SOPs and flowcharts</td><td>Add staff reference</td><td>Single workspace / filters / cards</td><td>Keep the embedded workbook intact: 24 SOPs, six modules and all 20 reference-image occurrences. About this screen selects the active tab’s procedure; the full workbook remains available.</td></tr>
+</table></div>
+<h2>Source completeness repairs</h2>
+<p>The older admin foundation references <code>Configuration.dc.html</code> and <code>Import Centre.dc.html</code>, which are absent from the ZIP; its <code>Circulars.dc.html</code> is empty. The merge adds a shadcn configuration preview for custom fields, school settings, localization, audit history and sign-in preferences, and connects the empty import/circular entry points to the proposed workflows. These are repairs of source gaps, not recovered backend functionality. Configuration edits are stored only in this browser for demonstration.</p>
+<p>The original organisation, campus and academic-year screens are also reachable inside the unified shell. Their eight configuration/organisation entry points were checked separately.</p>
+<h2>Removals and replacements</h2>
+<ul>
+<li>Remove the client’s alternate theme and duplicate navigation/header from the embedded workspaces.</li>
+<li>Replace the old catch-all More navigation with department placement; retain its actual tools.</li>
+<li>Remove SchoolPad coverage check from everyday navigation; preserve it as reference material.</li>
+<li>Keep prototype-only sitemap/state and mobile-demo screens in the source, outside normal employee navigation.</li>
+<li>Replace the client’s fragile About-tab mapping with a consistent About this screen button that retains the active sub-tab context.</li>
+<li>Do not treat an item’s absence from the client file as authorization to delete an existing feature, field or historical record. No real school data is present or deleted.</li>
+</ul>
+<h2>Communication SOP mapping</h2>
+<div class="table-wrap"><table>
+<tr><th>Screen / active sub-tab</th><th>SOP</th><th>Status / handling</th></tr>
+<tr><td>Messages</td><td>1A</td><td>Supplied procedure retained; 0 reference image(s)</td></tr>
+<tr><td>Calls</td><td>1B</td><td>Supplied procedure retained; 0 reference image(s)</td></tr>
+<tr><td>New message</td><td>1C</td><td>Supplied procedure retained; 0 reference image(s)</td></tr>
+<tr><td>Compose</td><td>2A</td><td>Supplied procedure retained; 1 reference image(s)</td></tr>
+<tr><td>Waiting for approval</td><td>2B</td><td>Draft to confirm — preserved from client; 0 reference image(s)</td></tr>
+<tr><td>Sent and tracking</td><td>2C</td><td>Draft to confirm — preserved from client; 0 reference image(s)</td></tr>
+<tr><td>Groups and tags</td><td>2D</td><td>Draft to confirm — preserved from client; 0 reference image(s)</td></tr>
+<tr><td>Templates</td><td>2E</td><td>Draft to confirm — preserved from client; 0 reference image(s)</td></tr>
+<tr><td>Polls</td><td>2F</td><td>Supplied procedure retained; 1 reference image(s)</td></tr>
+<tr><td>Address and contact + transportation</td><td>3A</td><td>Supplied procedure retained; 1 reference image(s)</td></tr>
+<tr><td>Pickup and leave</td><td>3B</td><td>Supplied procedure retained; 1 reference image(s)</td></tr>
+<tr><td>Fee and uniform</td><td>3C</td><td>Supplied procedure retained; 1 reference image(s)</td></tr>
+<tr><td>Any other concern</td><td>3D</td><td>Supplied procedure retained; 0 reference image(s)</td></tr>
+<tr><td>Requests by sender</td><td>4A</td><td>Supplied procedure retained; 2 reference image(s)</td></tr>
+<tr><td>Form builder</td><td>4B</td><td>Supplied procedure retained; 1 reference image(s)</td></tr>
+<tr><td>Form library</td><td>4C</td><td>Supplied procedure retained; 1 reference image(s)</td></tr>
+<tr><td>Request rules</td><td>4D</td><td>Supplied procedure retained; 0 reference image(s)</td></tr>
+<tr><td>Approve and complete</td><td>4E</td><td>Supplied procedure retained; dedicated tab added; request completion separated from approval; 4 reference image(s)</td></tr>
+<tr><td>Visitor log</td><td>5A</td><td>Supplied procedure retained; 0 reference image(s)</td></tr>
+<tr><td>Add visitor</td><td>5B</td><td>Supplied procedure retained; 1 reference image(s)</td></tr>
+<tr><td>Today’s logs</td><td>6A</td><td>Supplied procedure retained; 0 reference image(s)</td></tr>
+<tr><td>Fill a log</td><td>6B</td><td>Supplied procedure retained; 4 reference image(s)</td></tr>
+<tr><td>Create a log</td><td>6C</td><td>Supplied procedure retained; 1 reference image(s)</td></tr>
+<tr><td>Review</td><td>6D</td><td>Supplied procedure retained; 1 reference image(s)</td></tr>
+</table></div>
+<p>Address/contact and transportation filters both open 3A. Pickup/leave opens 3B; fees/uniform opens 3C; concerns opens 3D. The All requests filter offers a procedure chooser. “Schedule and approval” correctly opens 2B despite the workbook naming it “Waiting for approval.”</p>
+<p><strong>Missing supplied SOPs:</strong> Contact history; Greetings; Scheduled appointments; Gate passes; Parcels; Lost and found. These tabs show an explicit missing-procedure notice and the supplied screen-level guidance. Emergency alerts, appointments/meetings, and other departments have screen-level instructions/flows, but no dedicated procedure in the six-module Communication workbook. No approved SOP is invented for them.</p>
+<p><strong>Draft SOPs:</strong> 2B, 2C, 2D and 2E remain marked Draft to confirm. The workbook still contains references to older SchoolPad/“Menu Lookup” labels and screenshots; these are preserved as the client’s reference material. A final editorial review can reconcile those written navigation labels with the new department names.</p>
+<h2>Detailed current-tool coverage</h2>
+<p>The following original administration tools are retained under their corresponding departments. This list prevents renamed or simplified client cards from silently replacing detailed current functionality.</p>
+<h3>Former More tools</h3>
+<div class="table-wrap"><table>
+<tr><th>Original tool</th><th>Merged department</th></tr>
+<tr><td>Request Setup</td><td>Communication → Requests / Forms → More tools</td></tr>
+<tr><td>Apply For A New Request</td><td>Communication → Requests / Forms → More tools</td></tr>
+<tr><td>Approve Request(s)</td><td>Communication → Requests / Forms → More tools</td></tr>
+<tr><td>Mark Request As Completed</td><td>Communication → Requests / Forms → More tools</td></tr>
+<tr><td>Request Report</td><td>Communication → Requests / Forms → More tools</td></tr>
+<tr><td>Manage Stores</td><td>Operations → Library and inventory → More tools</td></tr>
+<tr><td>Manage Categories</td><td>Operations → Library and inventory → More tools</td></tr>
+<tr><td>Manage Vendors</td><td>Operations → Library and inventory → More tools</td></tr>
+<tr><td>Add Item(s)</td><td>Operations → Library and inventory → More tools</td></tr>
+<tr><td>Add PO</td><td>Operations → Library and inventory → More tools</td></tr>
+<tr><td>Receive Items/GRN</td><td>Operations → Library and inventory → More tools</td></tr>
+<tr><td>Issue Item</td><td>Operations → Library and inventory → More tools</td></tr>
+<tr><td>Item Report</td><td>Operations → Library and inventory → More tools</td></tr>
+<tr><td>Issue Report</td><td>Operations → Library and inventory → More tools</td></tr>
+<tr><td>Track Visitor(s)</td><td>Communication → Visitors and outsiders → More tools</td></tr>
+<tr><td>Visitor Book</td><td>Communication → Visitors and outsiders → More tools</td></tr>
+<tr><td>Visitor(s) Report</td><td>Communication → Visitors and outsiders → More tools</td></tr>
+<tr><td>Apply Leave</td><td>Human resources / Operations → Tasks → More tools</td></tr>
+<tr><td>Shift Master</td><td>Human resources / Operations → Tasks → More tools</td></tr>
+<tr><td>Take Attendance Employee</td><td>Human resources / Operations → Tasks → More tools</td></tr>
+<tr><td>Manage Task</td><td>Human resources / Operations → Tasks → More tools</td></tr>
+<tr><td>Task Report</td><td>Human resources / Operations → Tasks → More tools</td></tr>
+<tr><td>Timesheet Approval Setup</td><td>Human resources → Timesheets &amp; payroll → More tools</td></tr>
+<tr><td>Timesheet Submission</td><td>Human resources → Timesheets &amp; payroll → More tools</td></tr>
+<tr><td>Approve Timesheet Submission</td><td>Human resources → Timesheets &amp; payroll → More tools</td></tr>
+<tr><td>Timesheet Report</td><td>Human resources → Timesheets &amp; payroll → More tools</td></tr>
+</table></div>
+<h3>Fee tools</h3>
+<div class="table-wrap"><table>
+<tr><th>Original tool</th><th>Merged department</th></tr>
+<tr><td>Create Fee Cycles</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Create Fee Heads</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Assign Fee Head Values</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Fee Reminder Setup</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Manage Ledgers</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Collect Fees</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Collect Fee (Bulk)</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Print Student Receipt</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Cancelled Receipts</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Adhoc Payments</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Apply Concession</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Apply Concession New</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Remove Concessions</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Apply Fine</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Fee Waiver</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Daily Adhoc Report</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Adhoc Payments Report</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Security Refund Register</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+<tr><td>Security Refund Report</td><td>Accounts → Fees &amp; accounts → More tools</td></tr>
+</table></div>
+<h3>Communication tools</h3>
+<div class="table-wrap"><table>
+<tr><th>Original tool</th><th>Merged department</th></tr>
+<tr><td>Parent Communication</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Teacher Communication</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Message Inbox</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Send SMS(xls)</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Send Email(xls)</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Alumni Communication</td><td>Admissions and withdrawals → Alumni → More tools</td></tr>
+<tr><td>Manage Email Templates</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Manage Resources</td><td>Academics → Homework and planner → More tools</td></tr>
+<tr><td>Manage Circulars</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Manage Planner</td><td>Academics → Homework and planner → More tools</td></tr>
+<tr><td>View Circulars</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>View Planners</td><td>Academics → Homework and planner → More tools</td></tr>
+<tr><td>View Resources</td><td>Academics → Homework and planner → More tools</td></tr>
+<tr><td>Resource Planner</td><td>Academics → Homework and planner → More tools</td></tr>
+<tr><td>Resource Planner Report</td><td>Academics → Homework and planner → More tools</td></tr>
+<tr><td>Resource Approval Setup</td><td>Academics → Homework and planner → More tools</td></tr>
+<tr><td>Approve Resources</td><td>Academics → Homework and planner → More tools</td></tr>
+<tr><td>Fix Appointment</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Event Pass Attendance</td><td>Operations → Events / Academics → Calendars → More tools</td></tr>
+<tr><td>My Calendar</td><td>Operations → Events / Academics → Calendars → More tools</td></tr>
+<tr><td>My Appointment</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Manage Custom Pages</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Manage Polls</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>View Custom Pages</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Custom Pages Results</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Manage Greetings</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Create Image Gallery</td><td>Social media and gallery → More tools</td></tr>
+<tr><td>Image Gallery Display</td><td>Social media and gallery → More tools</td></tr>
+<tr><td>Form Submission</td><td>Communication → relevant screen → More tools</td></tr>
+<tr><td>Create Form</td><td>Communication → relevant screen → More tools</td></tr>
+</table></div>
+<h3>Administration reports</h3>
+<div class="table-wrap"><table>
+<tr><th>Original tool</th><th>Merged department</th></tr>
+<tr><td>Student List Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Employee List Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Student Absent Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Poll Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Message Inbox Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Employee Leave Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Fee Due Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Daily Fee Collection</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Transport Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Appointment Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Employee Attendance Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Student Attendance Register</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Communication Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Marks Analysis Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Pre-Admission Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Marks Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Fee Concession Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Fee Defaulter Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Lesson Plan Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Observation Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Marks Status Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Additional Details Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Resource Submission Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Login Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Transport Attendance Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Student Leave Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Student Withdrawal Register</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Student Attendance Analysis</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Student Gate Pass Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Alumni Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Profile Change Request Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+<tr><td>Teacher Substitution Report</td><td>AI and reports → Reports hub → More tools</td></tr>
+</table></div>
+<h2>Behavioural verification</h2>
+<ul>
+<li>52 active client routes checked: 44 operational/reference screens plus eight transport aliases. Every route rendered a heading and About this screen entry point. The archived coverage screen remains in the source.</li>
+<li>24 sidebar-accessible original teaching/personal screens opened successfully; no JavaScript exceptions in that route sweep. The old navigation hubs, redirect and prototype demonstration routes remain in source.</li>
+<li>178 original administration routes smoke-checked for route selection and non-empty content. The curriculum route was rechecked after its imported component finished loading.</li>
+<li>All 24 supplied SOP mappings checked, including every request category, draft procedures and missing-SOP fallbacks.</li>
+<li>A new log appeared under Today’s logs. A request was approved and then separately marked complete.</li>
+<li>Desktop and 390px mobile checks found no horizontal page overflow on Communication, records, transport, appointments and fees. SOP dialog size and scrolling were visually inspected on mobile.</li>
+<li>Original parent portal loaded after correcting its absolute asset paths for a portable package.</li>
+<li>Local core libraries/fonts/icons are served from the package. Existing sample photos/integrations may still have their original external dependencies.</li>
+</ul>
+<h2>Final side-by-side check</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px"><figure style="margin:0"><figcaption>Original ZIP — Today</figcaption><a href="final-original-home.png"><img src="final-original-home.png" alt="Original home screen" style="width:100%;border:1px solid #E3E6EA;border-radius:8px"></a></figure><figure style="margin:0"><figcaption>Merged — same UI, revised navigation</figcaption><a href="final-merged-home.png"><img src="final-merged-home.png" alt="Merged home screen with revised sidebar" style="width:100%;border:1px solid #E3E6EA;border-radius:8px"></a></figure></div>
+<p>The untouched original and merged Today screens were inspected side by side at 1440 × 1000. Home content, spacing, typography, colours and card layouts match; the intentional differences are the department sidebar, portal label and review role. Original inline styles in the teacher, administration and organisation shells are unchanged. All 427 files compared against the supplied ZIP and the supplied client HTML remain unchanged.</p>
+<p>The final pass repaired three gaps: the parent-request button now opens a validated form and creates a queue item; all 178 retained administration routes are searchable; and section URLs, reload and browser Back now stay synchronized across teaching, client, administration and organisation screens. Approval remains separate from completion. Cancelling the new-request form clears its fields.</p>
+<p>The final route sweep opened 52 client routes and 24 original teaching screens with no missing headings, horizontal overflow or JavaScript exceptions. Focused checks passed for request creation → approval → completion, mobile request layout, refresh in all four screen types, browser Back and internal administration navigation. Source scripts and screen content are retained, apart from the routing adaptations required by the shared shell. These checks verify the prototype; they do not imply live-service integration or exhaustive testing of every sample control.</p>
+<h2>Prototype limits and implementation handoff</h2>
+<p>This deliverable merges the designs and preserves the supplied prototype behaviours. It does not implement a server, production authentication, durable school records, message delivery, live GPS, payments, payroll, external calendars, AI inference, or a shared database. The original teaching/admin samples and the client’s samples remain independent data sets; the proposed cross-department connections are visible workflows, not live record synchronization. Role switching is for design review, not a security boundary.</p>
+<p>A production implementation should use one student/family/employee identity model, server-enforced role and field permissions, audit events, draft/approval/completion states, notification delivery with retries, consent checks, and the school’s confirmed SOPs. These are implementation dependencies, not reasons to discard or hide the proposed features.</p>
+<h2>Files and review instructions</h2>
+<ul>
+<li>Open the local preview: <code>http://127.0.0.1:4173/merged/index.html</code>.</li>
+<li>In the downloadable package, run <code>START.command</code> on macOS or <code>python3 start_preview.py</code>; use the browser URL it prints. Serve the folder rather than double-clicking a <code>.dc.html</code> file.</li>
+<li>Start on Today. Open Communication, choose a tab, then use About this screen. Use Preview as role to inspect access variants; Administrator exposes the complete review scope.</li>
+<li>Use More tools in this section or Search features (⌘K / Ctrl+K) for retained detailed tools.</li>
+<li>Rebuild from the untouched source inputs with <code>python3 scripts/build_merge.py</code>.</li>
+<li>The source inventories, browser verification outputs and review screenshots are included alongside this report.</li>
+</ul></main></body></html>

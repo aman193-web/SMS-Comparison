@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="vendor/fonts.css"><script src="vendor/react.js"></script><script src="vendor/react-dom.js"></script><script src="./support.js"></script>
+</head>
+<body>
+<template data-ds-template><x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/colors.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/typography.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/effects.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/base.css">
+<style>a{color:var(--foreground)}a:hover{color:var(--muted-foreground)}
+.ds-tabs{display:flex;align-items:flex-end;gap:6px;align-self:stretch;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:1px solid var(--border);padding:0 2px}
+.ds-tabs::-webkit-scrollbar{display:none}
+.ds-tab{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;margin:4px 0 -1px;padding:0 18px;border:1px solid var(--border);border-bottom:0;border-radius:10px 10px 0 0;background:var(--muted);color:var(--muted-foreground);font:inherit;font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background-color .15s,color .15s}
+.ds-tab:hover{color:var(--foreground);background:color-mix(in oklab,var(--muted) 60%,var(--card))}
+.ds-tab[aria-selected="true"]{height:44px;margin-top:0;background:var(--card);color:var(--foreground);font-weight:600;box-shadow:inset 0 -2px 0 var(--primary);position:relative;z-index:1}
+.ds-tab:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+.sr-card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.sr-sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--border)}
+.sr-sec-t{font-size:15px;line-height:22px;font-weight:600}
+.sr-vb{width:18px;height:18px;border-radius:4px;font-size:10px;font-weight:600;display:inline-grid;place-items:center;border:1px solid;padding:0;font-family:inherit;box-sizing:border-box;line-height:1;text-align:center;vertical-align:middle;text-box:trim-both cap alphabetic}
+.sr-body{padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sr-grid{display:grid;gap:12px 16px;min-width:0}
+.sr-lbl{font-size:13px;font-weight:500;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sr-ro{min-height:36px;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:var(--muted);font-size:14px;font-weight:400;overflow-wrap:anywhere;box-sizing:border-box}
+.sr-btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--foreground);white-space:nowrap;font-family:inherit}
+.sr-btn img{width:14px;height:14px;opacity:.7}
+.sr-btn:hover{background:var(--muted)}
+.sr-btn:focus-visible,.sr-subtab:focus-visible,.sr-link:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.sr-pri{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.sr-pri:hover{background:var(--primary);filter:brightness(1.08)}
+.sr-link{border:0;background:none;padding:0;color:var(--primary);font-weight:500;cursor:pointer;font-size:14px;text-decoration:underline;text-underline-offset:2px;font-family:inherit;text-align:left}
+.sr-pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.sr-note{font-size:12px;color:var(--muted-foreground);line-height:18px}
+.sr-subtabs{display:flex;gap:4px;flex-wrap:wrap;padding:4px;background:var(--muted);border-radius:10px;width:fit-content;max-width:100%;box-sizing:border-box}
+.sr-subtab{height:32px;padding:0 12px;border:0;border-radius:7px;background:transparent;font-size:13px;font-weight:500;color:var(--muted-foreground);cursor:pointer;font-family:inherit}
+.sr-subtab[aria-selected="true"]{background:var(--card);color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+@media (max-width:760px){.sr-grid{grid-template-columns:minmax(0,1fr)!important}}</style>
+</helmet>
+<div ref="{{ rootRef }}" id="stf-top" style="display:flex;flex-direction:column;gap:20px;min-width:0;color:var(--foreground);font-size:14px;line-height:20px">
+  <sc-if value="{{ notView }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div style="display:flex;gap:14px;align-items:center;min-width:0"><sc-if value="{{ isRec }}" hint-placeholder-val="{{ false }}"><span style="width:56px;height:56px;border-radius:999px;background:var(--muted);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;flex:none;overflow:hidden"><sc-if value="{{ hasRecPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ recPhoto }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ noRecPhoto }}" hint-placeholder-val="{{ true }}">{{ recIni }}</sc-if></span></sc-if><div style="min-width:0"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em;text-wrap:balance">{{ title }}</h1><div style="color:var(--muted-foreground);text-wrap:pretty">{{ desc }}</div><sc-if value="{{ isRec }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><sc-for list="{{ recBadges }}" as="b" hint-placeholder-count="2"><span style="font-size:12px;line-height:16px;font-weight:500;padding:2px 8px;border-radius:999px;background:{{ b.bg }};color:{{ b.fg }}">{{ b.l }}</span></sc-for></div></sc-if></div></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span style="font-size:12px;color:var(--muted-foreground);white-space:nowrap">{{ savedL }}</span>
+      <button type="button" onClick="{{ togReq }}" style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:13px;cursor:pointer;color:var(--foreground)"><span style="width:28px;height:16px;border-radius:999px;background:{{ reqTrack }};position:relative;flex:none"><span style="position:absolute;top:2px;left:{{ reqKnob }};width:12px;height:12px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)"></span></span>Required fields only</button>
+      <sc-if value="{{ notRec }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ saveDraft }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--foreground)">Save draft</button></sc-if><sc-if value="{{ isRec }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toView }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--foreground)">View record</button></sc-if><sc-if value="{{ recTop }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ saveRec }}" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:8px;border:0;background:var(--primary);color:var(--primary-foreground);font:inherit;font-size:14px;font-weight:500;cursor:pointer">Save changes</button></sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:40px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+      <span style="width:48px;height:48px;border-radius:999px;background:oklch(0.95 0.05 150);display:grid;place-items:center"><img src="icons/check.svg" alt="" style="width:24px;height:24px"></span>
+      <div style="font-size:20px;font-weight:600;letter-spacing:-.01em">Staff member added</div>
+      <div style="max-width:520px;color:var(--muted-foreground);text-wrap:pretty">{{ doneMsg }}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ openRec }}" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--foreground)">Open employee record</button></sc-if><button type="button" onClick="{{ backOut }}" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--foreground)">Back to Manage staff</button><button type="button" onClick="{{ doReset }}" style="height:36px;padding:0 14px;border-radius:8px;border:0;background:var(--primary);color:var(--primary-foreground);font:inherit;font-size:14px;font-weight:500;cursor:pointer">Add another staff member</button></div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ formOn }}" hint-placeholder-val="{{ true }}">
+   <div style="display:grid;grid-template-columns:{{ shellCols }};gap:20px;align-items:start">
+    <sc-if value="{{ vert }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Staff steps" style="position:sticky;top:76px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px;min-width:0">
+        <sc-if value="{{ railSum }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 8px 12px;margin-bottom:6px;border-bottom:1px solid var(--muted);display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-foreground)"><span>Required fields</span><span style="font-variant-numeric:tabular-nums">{{ sum.reqL }}</span></div><div style="height:6px;border-radius:999px;background:var(--muted);overflow:hidden"><div style="height:100%;width:{{ sum.pct }};background:var(--primary);border-radius:999px;transition:width .2s"></div></div></div></sc-if>
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="8">
+          <button type="button" onClick="{{ st.go }}" aria-current="{{ st.cur }}" style="display:flex;gap:12px;width:100%;padding:8px;border:0;border-radius:10px;background:{{ st.rowBg }};text-align:left;cursor:pointer;font:inherit;color:var(--foreground)" style-hover="background:var(--muted)">
+            <span style="flex:none;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <span style="flex:none;width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:600;background:{{ st.cBg }};color:{{ st.cFg }};border:1px solid {{ st.cBd }}"><sc-if value="{{ st.ok }}" hint-placeholder-val="{{ false }}"><img src="icons/check.svg" alt="" style="width:14px;height:14px"></sc-if><sc-if value="{{ st.notOk }}" hint-placeholder-val="{{ true }}">{{ st.n }}</sc-if></span>
+              <span style="flex:1;width:2px;min-height:10px;border-radius:2px;background:{{ st.lineBg }};opacity:{{ st.lineOp }}"></span>
+            </span>
+            <span style="display:flex;flex-direction:column;gap:1px;min-width:0;padding:3px 0 6px"><span style="font-size:14px;line-height:20px;font-weight:{{ st.fw }};text-wrap:pretty">{{ st.short }}</span><span style="font-size:12px;line-height:16px;color:{{ st.subFg }}">{{ st.sub }}</span></span>
+          </button>
+        </sc-for>
+      </nav>
+    </sc-if>
+    <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+    <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Staff steps" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px"><span style="color:var(--muted-foreground)">{{ footL }}</span><span style="color:{{ curSubFg }};text-align:right">{{ curSub }}</span></div>
+        <div id="stf-pills" style="display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -12px;padding:2px 12px">
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="8">
+            <button type="button" id="{{ st.pid }}" onClick="{{ st.go }}" aria-current="{{ st.cur }}" style="flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:999px;border:1px solid {{ st.pillBd }};background:{{ st.pillBg }};font:inherit;font-size:13px;font-weight:{{ st.fw }};cursor:pointer;color:var(--foreground);white-space:nowrap">
+              <span style="flex:none;width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:600;background:{{ st.cBg }};color:{{ st.cFg }};border:1px solid {{ st.cBd }}"><sc-if value="{{ st.ok }}" hint-placeholder-val="{{ false }}"><img src="icons/check.svg" alt="" style="width:14px;height:14px"></sc-if><sc-if value="{{ st.notOk }}" hint-placeholder-val="{{ true }}">{{ st.n }}</sc-if></span>{{ st.short }}
+            </button>
+          </sc-for>
+        </div>
+      </nav>
+    </sc-if>
+
+    <div style="display:grid;grid-template-columns:{{ mainCols }};gap:20px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+        <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ revCards }}" as="rc" hint-placeholder-count="4">
+            <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden">
+              <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--muted)">
+                <span style="flex:1;font-size:15px;font-weight:600">{{ rc.label }}</span>
+                <span style="font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;background:{{ rc.bBg }};color:{{ rc.bFg }}">{{ rc.status }}</span>
+                <button type="button" onClick="{{ rc.edit }}" style="height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:12px;cursor:pointer;color:var(--foreground)">Edit</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px 16px;padding:16px">
+                <sc-for list="{{ rc.kv }}" as="kv" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:12px;color:var(--muted-foreground)">{{ kv.k }}</span><span style="font-weight:500;overflow-wrap:anywhere">{{ kv.v }}</span></div></sc-for>
+              </div>
+              <sc-if value="{{ rc.hasIssues }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:2px;padding:0 8px 10px">
+                  <sc-for list="{{ rc.issues }}" as="is" hint-placeholder-count="2"><button type="button" onClick="{{ is.go }}" style="display:flex;align-items:center;gap:10px;padding:8px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;font:inherit;font-size:13px;color:var(--foreground)" style-hover="background:var(--muted)"><span style="width:6px;height:6px;border-radius:999px;background:var(--destructive);flex:none"></span><span style="flex:1;min-width:0"><b style="font-weight:500">{{ is.l }}</b><span style="color:var(--muted-foreground)"> · {{ is.sec }} · {{ is.e }}</span></span><span style="font-size:12px;text-decoration:underline;text-underline-offset:3px">Fix</span></button></sc-for>
+                </div>
+              </sc-if>
+            </section>
+          </sc-for>
+        </sc-if>
+
+        <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="4">
+          <section id="{{ sec.domId }}" style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;scroll-margin-top:80px">
+            <button type="button" onClick="{{ sec.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;background:transparent;cursor:pointer;text-align:left;font:inherit;color:var(--foreground)">
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">{{ sec.title }}</span><sc-if value="{{ sec.hasDesc }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;line-height:18px;color:var(--muted-foreground);text-wrap:pretty">{{ sec.desc }}</span></sc-if></span>
+              <span style="flex:none;font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;background:{{ sec.bBg }};color:{{ sec.bFg }};white-space:nowrap">{{ sec.badge }}</span>
+              <img src="icons/chevron-down.svg" alt="" style="flex:none;width:16px;height:16px;opacity:.6;transition:transform .15s;transform:{{ sec.rot }}">
+            </button>
+            <sc-if value="{{ sec.open }}" hint-placeholder-val="{{ true }}">
+              <div style="border-top:1px solid var(--muted);padding:16px 16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px">
+                <sc-for list="{{ sec.fields }}" as="f" hint-placeholder-count="6">
+                  <div style="grid-column:{{ f.span }};display:flex;flex-direction:column;gap:6px;min-width:0">
+                    <sc-if value="{{ f.isH }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-foreground);padding-top:4px">{{ f.label }}</div></sc-if>
+                    <sc-if value="{{ f.isP }}" hint-placeholder-val="{{ false }}"><p style="margin:0;max-width:760px;font-size:13px;line-height:19px;color:var(--muted-foreground);text-wrap:pretty">{{ f.label }}</p></sc-if>
+                    <sc-if value="{{ f.hasLabel }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:flex;align-items:baseline;gap:8px"><label for="{{ f.domId }}" style="flex:1;min-width:0;font-size:13px;line-height:18px;font-weight:500;text-wrap:pretty">{{ f.label }}<sc-if value="{{ f.req }}" hint-placeholder-val="{{ false }}"><span style="color:var(--destructive)"> *</span></sc-if></label><sc-if value="{{ f.hasAll }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ f.togAll }}" style="border:0;background:none;padding:0;font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--foreground)">{{ f.allL }}</button></sc-if></div>
+                    </sc-if>
+                    <sc-if value="{{ f.isT }}" hint-placeholder-val="{{ true }}"><input id="{{ f.domId }}" value="{{ f.val }}" onChange="{{ f.set }}" placeholder="{{ f.ph }}" readOnly="{{ f.ro }}" style="height:36px;border-radius:8px;border:1px solid {{ f.bd }};background:{{ f.inBg }};padding:0 10px;font:inherit;font-size:14px;color:var(--foreground);min-width:0" style-focus="outline:3px solid color-mix(in oklch, var(--ring) 40%, transparent);border-color:var(--ring)"></sc-if>
+                    <sc-if value="{{ f.isD }}" hint-placeholder-val="{{ false }}"><div style="position:relative;display:flex"><input id="{{ f.domId }}" value="{{ f.val }}" onChange="{{ f.set }}" placeholder="DD-MM-YYYY" inputMode="numeric" style="flex:1;height:36px;border-radius:8px;border:1px solid {{ f.bd }};background:var(--card);padding:0 34px 0 10px;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;color:var(--foreground);min-width:0" style-focus="outline:3px solid color-mix(in oklch, var(--ring) 40%, transparent);border-color:var(--ring)"><img src="icons/calendar.svg" alt="" style="position:absolute;right:10px;top:10px;width:16px;height:16px;opacity:.5;pointer-events:none"></div></sc-if>
+                    <sc-if value="{{ f.isPw }}" hint-placeholder-val="{{ false }}"><div style="position:relative;display:flex"><input id="{{ f.domId }}" type="{{ f.inType }}" value="{{ f.val }}" onChange="{{ f.set }}" style="flex:1;height:36px;border-radius:8px;border:1px solid {{ f.bd }};background:var(--card);padding:0 38px 0 10px;font:inherit;font-size:14px;color:var(--foreground);min-width:0"><button type="button" onClick="{{ f.togPw }}" title="Show or hide" style="position:absolute;right:4px;top:4px;width:28px;height:28px;border:0;background:transparent;border-radius:6px;display:grid;place-items:center;cursor:pointer"><img src="{{ f.eye }}" alt="" style="width:16px;height:16px;opacity:.6"></button></div></sc-if>
+                    <sc-if value="{{ f.isS }}" hint-placeholder-val="{{ false }}"><select id="{{ f.domId }}" value="{{ f.val }}" onChange="{{ f.set }}" style="height:36px;border-radius:8px;border:1px solid {{ f.bd }};background:var(--card);padding:0 8px;font:inherit;font-size:14px;color:var(--foreground);min-width:0"><option value="">Select…</option><sc-for list="{{ f.sopts }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></sc-if>
+                    <sc-if value="{{ f.isA }}" hint-placeholder-val="{{ false }}"><textarea id="{{ f.domId }}" value="{{ f.val }}" onChange="{{ f.set }}" placeholder="{{ f.ph }}" rows="3" style="border-radius:8px;border:1px solid {{ f.bd }};background:var(--card);padding:8px 10px;font:inherit;font-size:14px;color:var(--foreground);resize:vertical;min-width:0"></textarea></sc-if>
+                    <sc-if value="{{ f.isR }}" hint-placeholder-val="{{ false }}"><div style="display:inline-flex;align-self:flex-start;background:var(--muted);border-radius:9px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid {{ f.rBd }}"><sc-for list="{{ f.ropts }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="height:28px;padding:0 12px;border-radius:7px;border:0;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font:inherit;font-size:13px;font-weight:500;cursor:pointer">{{ o.l }}</button></sc-for></div></sc-if>
+                    <sc-if value="{{ f.isC }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ f.copts }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.tog }}" style="display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:6px 10px;border:1px solid {{ o.bd }};border-radius:8px;background:{{ o.bg }};font:inherit;font-size:13px;line-height:18px;cursor:pointer;color:var(--foreground);text-align:left"><span style="flex:none;width:16px;height:16px;border-radius:4px;border:1px solid {{ o.boxBd }};background:{{ o.box }};display:grid;place-items:center"><img src="icons/check.svg" alt="" style="width:12px;height:12px;filter:invert(1);opacity:{{ o.ck }}"></span>{{ o.l }}</button></sc-for></div></sc-if>
+                    <sc-if value="{{ f.isCb }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ f.tog }}" style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid {{ f.cbBd }};border-radius:10px;background:{{ f.cbBg }};font:inherit;font-size:13px;line-height:19px;text-align:left;cursor:pointer;color:var(--foreground);max-width:760px"><span style="flex:none;margin-top:2px;width:16px;height:16px;border-radius:4px;border:1px solid {{ f.boxBd }};background:{{ f.box }};display:grid;place-items:center"><img src="icons/check.svg" alt="" style="width:12px;height:12px;filter:invert(1);opacity:{{ f.ck }}"></span><span style="text-wrap:pretty">{{ f.label }}<sc-if value="{{ f.req }}" hint-placeholder-val="{{ false }}"><span style="color:var(--destructive)"> *</span></sc-if></span></button></sc-if>
+                    <sc-if value="{{ f.isPhoto }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                        <span style="flex:none;width:80px;height:80px;border-radius:12px;border:1px dashed var(--border);background:var(--muted);display:grid;place-items:center;overflow:hidden"><sc-if value="{{ f.hasPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ f.src }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ f.noPhoto }}" hint-placeholder-val="{{ true }}"><img src="icons/user-round.svg" alt="" style="width:28px;height:28px;opacity:.35"></sc-if></span>
+                        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:8px;flex-wrap:wrap"><label style="display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:500;cursor:pointer"><input type="file" accept="image/*" onChange="{{ f.upload }}" style="display:none"><img src="icons/upload.svg" alt="" style="width:14px;height:14px;opacity:.7">{{ f.upL }}</label><sc-if value="{{ f.hasPhoto }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ f.clear }}" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:13px;cursor:pointer;color:var(--destructive)">Remove</button></sc-if></div><span style="font-size:12px;color:var(--muted-foreground)">JPG or PNG, square works best. Used on the ID card and staff directory.</span></div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ f.isDocs }}" hint-placeholder-val="{{ false }}">
+                      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
+                        <sc-for list="{{ f.docs }}" as="d" hint-placeholder-count="5">
+                          <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--muted);flex-wrap:wrap">
+                            <span style="flex:none;width:32px;height:32px;border-radius:8px;background:{{ d.iBg }};display:grid;place-items:center"><img src="{{ d.icon }}" alt="" style="width:16px;height:16px;opacity:.75"></span>
+                            <span style="flex:1;min-width:180px;display:flex;flex-direction:column"><span style="font-weight:500;text-wrap:pretty">{{ d.name }}</span><span style="font-size:12px;color:var(--muted-foreground);overflow-wrap:anywhere">{{ d.statusL }}</span></span>
+                            <div style="display:flex;gap:6px"><label style="display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--border);background:var(--card);font-size:12px;font-weight:500;cursor:pointer"><input type="file" onChange="{{ d.upload }}" style="display:none">{{ d.btnL }}</label><sc-if value="{{ d.has }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ d.remove }}" title="Remove" style="width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;cursor:pointer"><img src="icons/x.svg" alt="" style="width:14px;height:14px;opacity:.7"></button></sc-if></div>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ f.isChips }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;max-width:520px"><input value="{{ f.draft }}" onChange="{{ f.setDraft }}" onKeyDown="{{ f.key }}" placeholder="{{ f.chipPh }}" style="flex:1;min-width:160px;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 10px;font:inherit;font-size:14px;color:var(--foreground)"><button type="button" onClick="{{ f.add }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:13px;font-weight:500;cursor:pointer;color:var(--foreground)">{{ f.addL }}</button></div>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ f.chips }}" as="c" hint-placeholder-count="0"><span style="display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px 0 10px;border-radius:999px;background:var(--muted);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums">{{ c.pre }}{{ c.x }}<button type="button" onClick="{{ c.rm }}" style="width:20px;height:20px;border:0;background:transparent;border-radius:999px;display:grid;place-items:center;cursor:pointer"><img src="icons/x.svg" alt="" style="width:12px;height:12px;opacity:.6"></button></span></sc-for></div>
+                    </sc-if>
+                    <sc-if value="{{ f.isInfo }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;border:1px solid var(--border);border-radius:10px;overflow:hidden"><sc-for list="{{ f.rows }}" as="r" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--muted);font-size:13px"><span style="color:var(--muted-foreground)">{{ r.l }}</span><sc-if value="{{ r.plain }}" hint-placeholder-val="{{ true }}"><span style="font-weight:500;text-align:right">{{ r.v }}</span></sc-if><sc-if value="{{ r.pill }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;background:{{ r.bg }};color:{{ r.fg }};white-space:nowrap">{{ r.v }}</span></sc-if></div></sc-for></div></sc-if>
+                    <sc-if value="{{ f.hasHelp }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:16px;color:var(--muted-foreground);text-wrap:pretty">{{ f.help }}</span></sc-if>
+                    <sc-if value="{{ f.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:16px;color:var(--destructive)">{{ f.err }}</span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </section>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <aside style="position:sticky;top:76px;display:flex;flex-direction:column;gap:12px">
+          <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0">
+              <span style="flex:none;width:44px;height:44px;border-radius:999px;background:var(--muted);display:grid;place-items:center;overflow:hidden;font-size:14px;font-weight:600;color:var(--muted-foreground)"><sc-if value="{{ sum.hasPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ sum.photo }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ sum.noPhoto }}" hint-placeholder-val="{{ true }}">{{ sum.ini }}</sc-if></span>
+              <div style="display:flex;flex-direction:column;min-width:0"><b style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ sum.name }}</b><span style="font-size:12px;color:var(--muted-foreground)">{{ sum.meta }}</span></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-foreground)"><span>Required fields</span><span style="font-variant-numeric:tabular-nums">{{ sum.reqL }}</span></div><div style="height:6px;border-radius:999px;background:var(--muted);overflow:hidden"><div style="height:100%;width:{{ sum.pct }};background:var(--primary);border-radius:999px;transition:width .2s"></div></div></div>
+          </section>
+          <sc-if value="{{ hasRail }}" hint-placeholder-val="{{ true }}">
+            <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:6px">
+              <div style="padding:8px 10px 4px;font-size:12px;font-weight:500;color:var(--muted-foreground)">On this step</div>
+              <sc-for list="{{ rail }}" as="r" hint-placeholder-count="5"><button type="button" onClick="{{ r.go }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:7px 10px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;font:inherit;font-size:13px;color:var(--foreground)" style-hover="background:var(--muted)"><span style="flex:none;width:8px;height:8px;border-radius:999px;background:{{ r.dot }}"></span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</span><sc-if value="{{ r.hasN }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;color:oklch(0.48 0.12 65);font-variant-numeric:tabular-nums">{{ r.n }}</span></sc-if></button></sc-for>
+            </section>
+          </sc-if>
+        </aside>
+      </sc-if>
+    </div>
+
+    <div style="position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:color-mix(in oklch, var(--card) 94%, transparent);backdrop-filter:blur(6px);box-shadow:0 -4px 16px rgba(0,0,0,.04)">
+      <sc-if value="{{ resetAsk }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px">{{ resetQ }}</span><button type="button" onClick="{{ cancelReset }}" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:13px;cursor:pointer;color:var(--foreground)">Keep</button><button type="button" onClick="{{ doReset }}" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--destructive);background:var(--card);font:inherit;font-size:13px;cursor:pointer;color:var(--destructive)">{{ resetBtnL }}</button></sc-if>
+      <sc-if value="{{ noResetAsk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ askReset }}" style="height:36px;padding:0 10px;border-radius:8px;border:0;background:transparent;font:inherit;font-size:14px;cursor:pointer;color:var(--muted-foreground)" style-hover="background:var(--muted)">{{ resetL }}</button></sc-if>
+      <span style="flex:1;min-width:8px;text-align:center;font-size:12px;color:var(--muted-foreground)">{{ footL }}</span>
+      <button type="button" onClick="{{ back }}" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--foreground)">{{ backL }}</button>
+      <sc-if value="{{ showNext }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ next }}" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:8px;border:{{ nextBd }};background:{{ nextBg }};color:{{ nextFg }};font:inherit;font-size:14px;font-weight:500;cursor:pointer;opacity:{{ nextOp }}">{{ nextL }}</button></sc-if><sc-if value="{{ isRec }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ saveRec }}" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:8px;border:0;background:var(--primary);color:var(--primary-foreground);font:inherit;font-size:14px;font-weight:500;cursor:pointer">Save changes</button></sc-if>
+    </div>
+    </div>
+   </div>
+  </sc-if>
+
+  <sc-if value="{{ isView }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+    <div><button type="button" class="sr-link" style="font-size:13px;display:inline-flex;align-items:center;gap:4px;text-decoration:none" onClick="{{ backOut }}"><img src="icons/arrow-left.svg" alt="" style="width:14px;height:14px">Back to Manage staff</button></div>
+    <section class="sr-card" style="padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <sc-if value="{{ hasRecPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ recPhoto }}" alt="" style="flex:none;width:48px;height:48px;border-radius:999px;object-fit:cover;background:var(--muted)"></sc-if><sc-if value="{{ noRecPhoto }}" hint-placeholder-val="{{ true }}"><span style="flex:none;width:48px;height:48px;border-radius:999px;background:var(--muted);display:grid;place-items:center;font-weight:600;font-size:16px">{{ recIni }}</span></sc-if>
+        <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:2px">
+          <h1 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em;text-wrap:balance">{{ title }} · Employee code {{ vw.code }}</h1>
+          <div style="font-size:14px;color:var(--muted-foreground)">{{ vw.sub }}</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="sr-pill" style="background:{{ vw.today0.bg }};color:{{ vw.today0.fg }}">{{ vw.today0.v }}</span>
+          <span class="sr-pill" style="background:{{ compBg }};color:{{ compFg }}">{{ compL }}</span>
+          <button type="button" class="sr-btn sr-pri" onClick="{{ toEdit }}"><img src="icons/user-pen.svg" alt="" style="filter:invert(1);opacity:1">Edit Staff</button>
+        </div>
+    </section>
+    <div style="display:flex;flex-direction:column;min-width:0">
+      <div class="ds-tabs" role="tablist" aria-label="Employee record tabs" style="overflow-x:auto"><sc-for list="{{ vw.tabs }}" as="t" hint-placeholder-count="11"><button type="button" role="tab" class="ds-tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for></div>
+      <div role="tabpanel" style="background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 14px 14px;padding:16px;display:flex;flex-direction:column;gap:16px;min-width:0">
+        <sc-if value="{{ vw.hasSubs }}" hint-placeholder-val="{{ true }}"><div class="sr-subtabs" role="tablist" aria-label="Sub-tabs"><sc-for list="{{ vw.subs }}" as="t" hint-placeholder-count="5"><button type="button" role="tab" class="sr-subtab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for></div></sc-if>
+        <section class="sr-card" style="min-width:0">
+          <div class="sr-sec-h">
+            <span class="sr-sec-t">{{ vw.title }}</span>
+            <span style="display:inline-flex;gap:3px;align-items:center" aria-label="Who can view"><img src="icons/eye.svg" alt="" style="width:13px;height:13px;opacity:.5;margin-right:2px"><sc-for list="{{ vw.roles }}" as="v" hint-placeholder-count="4"><span class="sr-vb" title="{{ v.name }}" style="background:{{ v.bg }};color:{{ v.fg }};border-color:{{ v.bd }}">{{ v.r }}</span></sc-for></span>
+            <sc-if value="{{ vw.canEdit }}" hint-placeholder-val="{{ true }}"><span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="sr-btn" onClick="{{ vw.editSec }}"><img src="icons/pencil.svg" alt="">Edit</button></span></sc-if>
+          </div>
+          <div class="sr-body">
+            <div class="sr-note" style="font-size:13px;line-height:20px">{{ vw.desc }}</div>
+            <div class="sr-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+              <sc-for list="{{ vw.rows }}" as="r" hint-placeholder-count="6"><div class="sr-lbl"><span>{{ r.l }}</span><div class="sr-ro">
+                <sc-if value="{{ r.plain }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0">{{ r.v }}</span></sc-if>
+                <sc-if value="{{ r.pill }}" hint-placeholder-val="{{ false }}"><span style="flex:1;min-width:0"><span class="sr-pill" style="background:{{ r.bg }};color:{{ r.fg }}">{{ r.v }}</span></span></sc-if>
+                <sc-if value="{{ r.hasMask }}" hint-placeholder-val="{{ false }}"><button type="button" class="sr-link" style="font-size:12px" onClick="{{ r.tog }}">{{ r.maskL }}</button></sc-if>
+              </div></div></sc-for>
+            </div>
+            <div class="sr-note"><b style="color:var(--foreground);font-weight:600">Connects to:</b> {{ vw.conn }}</div>
+          </div>
+        </section>
+        <section class="sr-card">
+          <button type="button" onClick="{{ togAbout }}" aria-expanded="{{ about }}" style="width:100%;display:flex;gap:8px;align-items:center;padding:12px 16px;border:0;background:transparent;font:inherit;font-size:14px;cursor:pointer;color:var(--foreground);text-align:left"><img src="icons/chevron-right.svg" alt="" style="width:16px;height:16px;transform:{{ aboutRot }};transition:transform .15s"><b style="font-weight:600">About this screen</b><span style="color:var(--muted-foreground)">· meaning, connections, permissions and access</span></button>
+          <sc-if value="{{ about }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 16px 16px 40px;display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:8px 16px;font-size:13px">
+              <span style="color:var(--muted-foreground)">What it shows</span><span>{{ vw.desc }}</span>
+              <span style="color:var(--muted-foreground)">Who can view</span><span>{{ vw.aboutWho }}</span>
+              <span style="color:var(--muted-foreground)">Connects to</span><span>{{ vw.conn }}</span>
+              <span style="color:var(--muted-foreground)">How it is filled</span><span>Entered on Add new staff or with Edit Staff. Attendance, timesheets, requests and appointments fill in from the school app as the employee works.</span>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;right:24px;bottom:24px;z-index:50;padding:12px 16px;border-radius:10px;background:var(--foreground);color:var(--background);font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-width:360px">{{ toast }}</div></sc-if>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props="{&quot;onBack&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;mode&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;}}">
+const I=n=>'icons/'+n+'.svg';
+const PROV=['Manitoba','Ontario','Saskatchewan','Alberta','British Columbia','Quebec'];
+const CITY=['Winnipeg','Brandon','Steinbach','Selkirk','Winkler'];
+const F=(k,l,t,o)=>Object.assign({k,l,t:t||'t'},o||{});
+const INFO=(k,rows)=>F('_i_'+k,'','info',{rows});
+const GR=['JK','SK',...Array.from({length:12},(_,i)=>'GRADE '+(i+1))];
+const CLS=GR.flatMap(g=>['A','B','C','D'].map(x=>g+'-'+x));
+const DEPTS=['Academics','Administration','Accounts','Transportation','Sports','Maintenance'];
+const DESIGS=['Teacher','Principal','Vice Principal','Coordinator','Office admin','Accountant','Driver','Teacher assistant','Custodian'];
+const ROLES=['Teacher','Administrator','Coordinator','Front Desk','Accountant','Driver','HR'];
+const LIST=(p,k,d)=>{const x=p[k];return Array.isArray(x)&&x.length?x:d;};
+const withCur=(arr,cur)=>cur&&!arr.includes(cur)?[cur,...arr]:arr;
+const EDU=['Bachelor degree','Transcripts','Teaching certificate','Other qualification'];
+const REQ=[['treaty','Treaty Education'],['ris','Respect in School'],['c2k','Commit to Kids'],['care','Child Abuse Registry Check'],['crc','Criminal Record Check'],['fa','First Aid'],['whmis','WHMIS']];
+const MODS=['Orientation and school tour','Child protection (Commit to Kids)','Privacy and confidentiality','Health and safety and WHMIS','Emergency procedures','Using the school app'];
+const DAYS=['Mon','Tue','Wed','Thu','Fri'];
+const isT=v=>v.dtype==='Teacher';
+const T={per:'1. Personal Info',jd:'2. Job Description',duty:'3. Duties & Assignments',ts:'4. Timesheet',obs:'5. My Observations',cal:'6. My Calendar',trn:'7. Training Module',hr:'8. HR Portal',req:'9. My Requests',apt:'10. My Appointments',items:'11. Issued Items',tasks:'12. My Tasks'};
+const TSUB={per:'Employee, contact, documents',jd:'Duties, schedule, groups',duty:'Changes with the role',ts:'Shift and punch rules',obs:'Appraisals and observations',cal:'Duties, leave, meetings',trn:'Orientation by role',hr:'Hiring steps · HR only',req:'Leave, items, corrections',apt:'Principal, HR, parents',items:'Keys and equipment',tasks:'Tasks given to them'};
+const ADD=['per','jd','duty','ts','trn','hr','items'];
+const REC=['per','jd','duty','ts','obs','cal','trn','hr','req','apt','items','tasks'];
+const LETTERS=['Interview invitation','Offer letter','Contract for signature','Welcome and first-day letter','Document expiry reminder','Training reminder','Observation follow-up','Experience letter','Exit letter'];
+const LTR0=[['Expiry alert','Sent Dec 5 · Email','good'],['Welcome and first-day letter','Sent Aug 26 · Email','good']];
+const letterRows=v=>[...(v.ltrSent||[]).map(l=>[l.t,'Sent '+l.d+' · '+l.by,'info']),...LTR0];
+const SECS=[
+ {id:'emp',tab:'per',title:'Employee Detail',desc:'Personal Info › Employee Detail',fields:[
+  F('photo','Staff Photo','photo'),
+  F('status','Status','r',{opts:['Active','Inactive'],req:1}),F('first','First Name','t',{req:1}),F('middle','Middle Name'),F('last','Last Name','t',{req:1}),
+  F('abbr','Abbreviation','t',{help:'Shown on timetables and duty lists'}),F('code','Employee code','t',{req:1,ro:1,help:'Auto-generated'}),
+  F('gender','Gender','r',{opts:['Female','Male','Other']}),F('dob','Date of Birth','d',{req:1}),F('marital','Marital status','s',{opts:['Single','Married','Prefer not to say']}),
+  F('qual','Highest qualification','t',{ph:'e.g. B.Ed.'}),F('father','Father’s name'),F('mother','Mother’s name'),
+  F('sin','SIN (Social Insurance Number)','t',{ph:'XXX-XXX-XXX',help:'Visible to HR only'}),
+  F('kids','Staff children at this school','chips',{addL:'Add child',chipPh:'Admission no., e.g. 212045',pre:'Adm ',max:3,help:'Up to 3 admission numbers. Name and grade are fetched automatically.'})]},
+ {id:'job',tab:'per',title:'Position',desc:'Position, department, type, dates and who they report to',fields:[
+  F('desig','Designation','s',{req:1,opts:(p,v)=>withCur(LIST(p,'desigs',DESIGS),v.desig),help:'Job title'}),F('dept','Department','s',{req:1,opts:(p,v)=>withCur(LIST(p,'depts',DEPTS),v.dept)}),
+  F('role','Role','s',{req:1,opts:(p,v)=>withCur(LIST(p,'roles',ROLES),v.role),help:'Controls what they can open in the portal'}),
+  F('etype','Employment type','r',{req:1,opts:['Full-time','Part-time','Contract','Substitute / casual']}),
+  F('teaching','Teaching or non-teaching','r',{req:1,opts:['Teaching','Non-teaching']}),F('subT','Can be a substitute teacher','cb'),
+  F('doj','Date of joining','d',{req:1}),F('reports','Reports to','s',{opts:['Principal','Vice Principal','Coordinator','HR','Office admin']}),
+  F('loc','School Location','r',{req:1,opts:['L1: Holmes Rd','L2: King Edward']})]},
+ {id:'contact',tab:'per',title:'Contact Details',desc:'Contact details are masked on the employee record. Only authorised staff can reveal them.',fields:[
+  F('mobile','Mobile No','t',{req:1,ph:'2045550100'}),F('email','Work email','t',{req:1,ph:'name@dasmeshschoolwpg.ca',help:'Also used as the login username'}),F('pemail','Personal email','t',{ph:'name@example.com'}),
+  F('caddr','Current address','t',{full:1}),F('cpost','Postal Code','t',{ph:'R2P 0A1'}),F('ccity','City','s',{opts:CITY}),F('cprov','Province','s',{opts:PROV}),
+  F('paSame','Permanent address is the same as current address','cb'),F('paddr','Permanent address','t',{full:1,when:v=>!v.paSame})]},
+ {id:'emg',tab:'per',title:'Emergency Contact',fields:[F('ecname','Emergency contact name','t',{req:1}),F('ecrel','Relation','s',{opts:['Spouse','Parent','Sibling','Friend','Other']}),F('ecno','Emergency contact number','t',{req:1,ph:'2045550100'}),F('ecalt','Alternate number')]},
+ {id:'login',tab:'per',title:'Login Credentials',desc:'Passwords are never shown on the record. Staff can be sent a reset link.',fields:[
+  F('user','Username','t',{req:1,ro:1,help:'Same as work email'}),F('pw','Temporary password','pw',{req:1,when:v=>!v._rec}),F('pw2','Retype password','pw',{req:1,match:'pw',when:v=>!v._rec}),
+  F('pwChg','Must change the password on first login','cb',{when:v=>!v._rec}),F('pwReset','Send a password reset link when I save','cb',{when:v=>!!v._rec}),F('sendBy','Send login details by','c',{opts:['Email','SMS']})]},
+ {id:'edu',tab:'per',title:'Educational Documents',desc:'Degree, transcripts and teaching certificate. Verified by the principal.',docs:'edudocs',fields:[F('edudocs','Documents','docs',{list:EDU}),F('eduVer','Principal verification','r',{opts:['Verified','Pending']})]},
+ {id:'reqd',tab:'per',title:'Required Documents',desc:'Personal Info › Required Documents. Expiry dates drive the alerts below.',docs:'reqdocs',fields:[
+  ...REQ.map(([k,l])=>F('x_'+k,l+' · valid to','d')),F('x_lic','Teacher licence · valid to','d',{when:v=>v.teaching==='Teaching'}),
+  F('reqdocs','Upload copies','docs',{list:REQ.map(x=>x[1])}),F('plate','Car plate number','t',{ph:'e.g. CKLM 482',help:'For the staff parking list'})]},
+ {id:'att',tab:'per',rec:1,title:'Attendance & Leave',desc:'Monthly calendar with in and out times, leave balance and leave requests.',fields:[INFO('att',[['December','3 present · 1 sick'],['Leave balance','8 of 10 days left'],['Leave Dec 17','Pending','warn']])]},
+ {id:'alerts',tab:'per',open:false,title:'Expiry Alerts & Notes',fields:[F('exprem','Expiry reminders','c',{opts:['60 days','30 days','7 days']}),F('expby','Send by','c',{opts:['Email','App','SMS']}),F('hrnotes','HR notes','a',{full:1,help:'HR and administrators only'})]},
+ {id:'jd',tab:'jd',title:'Duties & Responsibilities',desc:'Job Description › Duties & Responsibilities. Acknowledged by the employee.',fields:[
+  F('hours','Hours per week','t',{ph:'40'}),F('prob','Probation ends','d'),F('review','Next review','d'),
+  F('duties','Duty list','a',{full:1,ph:'One duty per line'}),F('ack','Ask the employee to acknowledge the job description on first login','cb',{when:v=>!v._rec}),
+  INFO('ack',v=>v._rec?[['Acknowledged',v.ack?'Yes':'Not yet',v.ack?'good':'warn']]:[])]},
+ {id:'sch',tab:'jd',title:'Schedule',desc:'Schedule files are shared with the employee. The first view is recorded.',docs:'schdocs',fields:[F('days','Working days','c',{opts:DAYS}),F('schdocs','Schedule files','docs',{list:['Work schedule','Duty roster']})]},
+ {id:'grp',tab:'jd',title:'Group Assigned',desc:'Staff groups, committees and student groups',fields:[F('groups','Groups and committees','c',{full:1,opts:['Admissions committee','Safety committee','Events committee','PD committee','Grade team','Transportation team']}),F('grole','Role in groups','r',{opts:['Member','Lead']})]},
+ {id:'tt',tab:'jd',rec:1,title:'Timetable',desc:'Built from duties and groups.',fields:[INFO('tt',v=>isT(v)?[['8:00–8:30','Bus arrival duty'],['8:30–10:10',(v.ctof||'Homeroom')+' · '+((v.subj||[])[0]||'Class')],['12:10–12:40','Lunch duty']]:[['8:00–8:30','Bus arrival duty'],['8:30–10:10','Front desk']])]},
+ {id:'subd',tab:'jd',rec:1,title:'Substitute Duties',desc:'Assigned when a colleague’s leave is approved, and added to the timesheet.',fields:[INFO('subd',[['Dec 10 · front desk','Assigned','info'],['Dec 15 · Grade 3-A','Pending','warn']])]},
+ {id:'duty',tab:'duty',title:'Duties & Assignments',desc:'One tab for all staff. The fields below change with the duty type.',fields:[
+  F('dtype','Duty type','r',{req:1,opts:['Teacher','Office','Non-teaching','Driver'],full:1}),
+  F('ctof','Class teacher of','s',{opts:CLS,when:isT}),F('subj','Subjects taught','c',{full:1,opts:['English Language Arts','Mathematics','Science','Social Studies','French','Punjabi','Physical Education','Art','Music'],when:isT}),
+  F('desk','Desk duties','c',{full:1,opts:['Front desk','Transportation desk','Admissions desk','Accounts desk'],when:v=>v.dtype==='Office'}),
+  F('ntd','Duties','c',{full:1,opts:['Parent pickup','Bus duty','Lunch duty','Recess duty','Library'],when:v=>v.dtype==='Non-teaching'||v.dtype==='Teacher'}),
+  F('bus','Bus','s',{opts:Array.from({length:9},(_,i)=>'Bus '+(i+1)),when:v=>v.dtype==='Driver'}),F('licCls','Driver licence class','s',{opts:['Class 2','Class 4','Class 5'],when:v=>v.dtype==='Driver'}),F('licExp','Driver licence · valid to','d',{when:v=>v.dtype==='Driver'}),
+  F('dnotes','Duty notes','a',{full:1})]},
+ {id:'shift',tab:'ts',title:'Shift Timings',desc:'Timesheet › Shift Timings',fields:[
+  F('shift','Shift','s',{req:1,opts:['Shift A · office 8:00–4:00','Teaching · 8:00–3:30','Driver split · 6:30–9:30 and 2:30–5:30','Custodial · 2:00–10:00','Child care · 7:00–6:00']}),
+  F('punch','Punch in / out by','r',{opts:['School app','Biometric','Web']}),F('tsApp','Timesheet approver','s',{opts:['Principal','Vice Principal','HR','Office admin']})]},
+ {id:'punchlog',tab:'ts',rec:1,title:'Punch In / Punch Out',desc:'Punch log with method and status. Late and missed punches are flagged.',fields:[INFO('punch',[['Today','In 8:02'],['This week','30.4 of 40 h'],['Late punches','0','good']])]},
+ {id:'tsform',tab:'ts',rec:1,title:'Timesheet Form & Monthly Report',desc:'Pre-filled from punches. Approved leave fills sick hours.',fields:[INFO('tsf',[['Pay period 7','Submitted Dec 5'],['Approved by','Waiting','warn'],['November','152.0 paid hours'],['December to date','139.2 hours']])]},
+ {id:'pay',tab:'ts',title:'Payroll',desc:'Timesheets are exported to Accounts for payroll.',fields:[F('payp','Pay period','r',{opts:['Bi-weekly','Semi-monthly','Monthly']}),F('salAcct','Salary account no.','t',{help:'Visible to HR only'})]},
+ {id:'obs',tab:'obs',rec:1,title:'My Observations',desc:'Observations, appraisals, recognition and concerns. The employee acknowledges or comments.',fields:[INFO('obs',[['Annual appraisal','Acknowledged','good'],['Observation Nov 20','Waiting for acknowledgement','warn']]),F('obsNote','Add an observation','a',{full:1,ph:'Visible to the employee after you save'})]},
+ {id:'cal',tab:'cal',rec:1,title:'My Calendar',desc:'Duties, substitute duties, leave, meetings, appointments and training due dates in one calendar.',fields:[INFO('cal',[['Dec 10','Substitute: front desk · training due'],['Dec 14','Appraisal meeting'],['Dec 17','Leave (pending)','warn']])]},
+ {id:'train',tab:'trn',title:'Training Module',desc:'Orientation modules by role. Each has four steps: Read, Questions, Approve, Complete.',fields:[F('mods','Modules to assign','c',{opts:MODS,all:1,full:1}),F('tdue','Complete by','d'),F('mentor','Mentor / buddy')]},
+ {id:'tprog',tab:'trn',rec:1,title:'Progress',desc:'A module cannot be approved while a question is open.',fields:[INFO('tprog',v=>[['Completed','3 of '+((v.mods||[]).length||6)],['Privacy module','Question open','warn'],['Sign-off','Locked until all complete']])]},
+ {id:'hrall',tab:'hr',rec:1,title:'All 12 Steps',desc:'Hiring (steps 1–6), then employee file and training (steps 7–12). HR only.',fields:[INFO('hr',[['Done','10 of 12'],['Training and orientation','In progress','warn']])]},
+ {id:'hire',tab:'hr',title:'Application & Interview (steps 1–3)',desc:'HR Portal. Only HR and administrators see this tab.',fields:[F('appd','Application received','d'),F('intd','Interview date','d'),F('dec','Decision','r',{opts:['Accepted','On hold','Rejected']}),F('demo','Demo lesson / road test','r',{opts:['Done','Not needed']})]},
+ {id:'offer',tab:'hr',title:'Offer & Confirmation (steps 4–5)',fields:[F('offd','Offer sent','d'),F('offa','Offer accepted on','d'),F('accN','Accounts notified','cb')]},
+ {id:'ctr',tab:'hr',title:'Contract (step 6 · HR only)',desc:'Prepared by Accounts. Pay details stay with HR.',docs:'ctrdocs',fields:[F('ctr','Signed contract','r',{opts:['Received','Pending']}),F('ctrdocs','Contract','docs',{list:['Signed contract']})]},
+ {id:'efile',tab:'hr',title:'Employee File (steps 7–12)',desc:'Tracks the file, documents, expiry alerts, training and sign-off. The exit checklist is used when the employee leaves.',fields:[
+  INFO('efile',v=>{const c=compOf(v);return[['Required documents',c.l,c.tone],['Training modules',((v.mods||[]).length)+' assigned'],['Items to return on exit',(v.items||[]).length+' issued']];}),
+  F('efOpen','File opened on','d'),F('efStat','File status','r',{opts:['Complete','In progress','Missing items']}),
+  F('efSteps','Steps completed','c',{full:1,opts:['7 · Employee file opened','8 · Required documents received','9 · Expiry alerts set','10 · Orientation and training assigned','11 · Training completed','12 · Principal sign-off']}),
+  F('efSign','Signed off by','t',{ph:'e.g. Rupinder Sidhu, Principal'}),F('efSignD','Sign-off date','d'),
+  F('exitChk','Exit checklist (when leaving)','c',{full:1,opts:['Resignation or termination letter on file','Issued items returned','Logins and access removed','Final timesheet approved','Final pay sent to Accounts','Record of employment issued']}),
+  F('efNotes','File notes','a',{full:1,help:'Visible to HR and administrators only'})]},
+ {id:'letter',tab:'hr',title:'Send Letter / Document',desc:'Default letters with fields that fill in from this record. Every letter sent is kept in the sent log.',fields:[
+  INFO('letter',v=>letterRows(v)),
+  F('ltrT','Letter or document','s',{opts:LETTERS}),F('ltrBy','Send by','c',{opts:['Email','App','Print']}),
+  F('ltrAtt','Attach a document','docs',{list:['Attachment']}),
+  F('ltrMsg','Message (optional)','a',{full:1,ph:'Added above the default letter text',help:'Sent when you save. Name, position, dates and school details fill in on their own.'})]},
+ {id:'reqs',tab:'req',rec:1,title:'My Requests',desc:'Leave, item, timesheet correction, document update, duty swap. Same four steps as student requests: Received, Review, Approve, Complete.',fields:[INFO('reqs',[['Leave Dec 17','In process','warn'],['Timesheet correction Dec 4','In process','warn'],['Duty swap','Completed','good']])]},
+ {id:'apts',tab:'apt',rec:1,title:'My Appointments',desc:'Appointments with the principal, HR or parents. Reminders go by email.',fields:[INFO('apts',[['Dec 14 · appraisal','Confirmed','good'],['Dec 16 · parent meeting','Requested','info']])]},
+ {id:'items',tab:'items',title:'Issued Items',desc:'Items still issued are flagged when the employee leaves.',fields:[F('items','Items issued','c',{full:1,opts:['Office key','Classroom key','Laptop','ID fob','Walkie-talkie','Parking pass']}),F('iret','Return by','d'),F('inotes','Condition / notes','a',{full:1})]},
+];
+const pd=n=>String(n).padStart(2,'0');
+const fmt=d=>pd(d.getDate())+'-'+pd(d.getMonth()+1)+'-'+d.getFullYear();
+const TD=fmt(new Date());
+const parseD=x=>{const m=String(x||'').match(/^(\d{2})-(\d{2})-(\d{4})$/);return m?new Date(+m[3],+m[2]-1,+m[1]):null;};
+const inDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return fmt(d);};
+const PW=()=>{const c='ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';let p='';for(let i=0;i<8;i++)p+=c[Math.floor(Math.random()*c.length)];return p+'@7';};
+const V0=()=>{const pw=PW();return{status:'Active',doj:TD,pw,pw2:pw,pwChg:true,sendBy:['Email'],paSame:true,cprov:'Manitoba',ccity:'Winnipeg',exprem:['60 days','30 days','7 days'],expby:['Email','App'],ack:true,days:[...DAYS],mods:[...MODS],punch:'School app',payp:'Bi-weekly'};};
+const compOf=v=>{const base=REQ.map(([k,l])=>[l,v['x_'+k]]);if(base.some(([,d])=>!parseD(d)))return{c:'missing',l:'Missing documents',tone:'bad'};
+  const now=new Date();now.setHours(0,0,0,0);let soon=null;base.forEach(([l,d])=>{const n=Math.round((parseD(d)-now)/864e5);if(n<=60&&(!soon||n<soon[1]))soon=[l,n];});
+  if(soon)return soon[1]<0?{c:'missing',l:soon[0]+' expired',tone:'bad'}:{c:'exp',l:soon[0]+' expires in '+soon[1]+' day'+(soon[1]===1?'':'s'),tone:'warn'};return{c:'ok',l:'Compliant',tone:'good'};};
+const fromRec=r=>{if(r.form)return{...V0(),...r.form,_rec:true};
+  const parts=String(r.name||'').trim().split(/\s+/),teach=!!r.teaching,long=inDays(900);
+  const v={...V0(),_rec:true,abbrSet:true,status:r.active===false?'Inactive':'Active',first:parts[0]||'',last:parts.slice(1).join(' '),abbr:r.init||'',code:r.code||'',desig:r.desig||'',role:r.role||'',dept:r.dept||'',
+    teaching:teach?'Teaching':'Non-teaching',mobile:r.mobile&&r.mobile!=='—'?r.mobile:'',email:r.email||'',user:r.user||r.email||'',etype:'Full-time',loc:'L1: Holmes Rd',doj:'21-08-2019',dob:'14-06-1988',
+    reports:'Principal',ecname:'On file',ecno:'2045550100',ecrel:'Spouse',dtype:teach?'Teacher':'Office',shift:teach?'Teaching · 8:00–3:30':'Shift A · office 8:00–4:00',hours:'40',review:'01-02-2027',
+    eduVer:'Verified',dec:'Accepted',ctr:'Received',items:teach?['Classroom key','ID fob']:['Office key','ID fob','Laptop']};
+  REQ.forEach(([k])=>v['x_'+k]=long);if(teach)v.x_lic=inDays(1500);
+  if(r.comp==='exp')v.x_fa=inDays(41);if(r.comp==='missing')v.x_whmis='';return v;};
+const filled=x=>Array.isArray(x)?x.length>0:(x&&typeof x==='object')?true:x===true||(typeof x==='string'&&x.trim()!=='');
+const AMB=['oklch(0.97 0.04 85)','oklch(0.48 0.12 65)'],GRN=['oklch(0.95 0.05 150)','oklch(0.42 0.11 150)'],MUT=['var(--muted)','var(--muted-foreground)'],RED=['oklch(0.96 0.03 25)','oklch(0.5 0.18 25)'],BLU=['oklch(0.95 0.03 250)','oklch(0.45 0.12 250)'];
+const TONE={good:GRN,warn:AMB,bad:RED,info:BLU};
+
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD=x=>{const d=parseD(x);return d?MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear():(String(x||'').trim()||'—');};
+const dash=x=>filled(x)?(Array.isArray(x)?x.join(', '):String(x)):'—';
+const daysTo=x=>{const d=parseD(x);if(!d)return null;const n=new Date();n.setHours(0,0,0,0);return Math.round((d-n)/864e5);};
+const expOf=x=>{const n=daysTo(x);if(n===null)return['Missing','bad'];if(n<0)return['Expired '+fmtD(x),'bad'];if(n<=60)return['Expires in '+n+' day'+(n===1?'':'s'),'warn'];return['Valid to '+fmtD(x),'good'];};
+const nextExp=v=>{let b=null;[...REQ,['lic','Teacher licence']].forEach(([k,l])=>{const n=daysTo(v['x_'+k]);if(n!==null&&n>=0&&(!b||n<b[1]))b=[l,n,v['x_'+k]];});return b?b[0]+' · '+fmtD(b[2]):'—';};
+const upN=(v,k,n)=>Array.from({length:n},(_,i)=>v[k+'_'+i]).filter(Boolean).length;
+const ROLEN={E:'Employee',O:'Office staff',A:'Administrator',H:'HR'};
+const VT=[
+ ['per',[
+  ['Employee Detail','Name, code, position, department, type, dates, reports to, masked contact details, emergency contact.',v=>[['Position',[v.desig,String(v.etype||'').toLowerCase()].filter(Boolean).join(' · ')||'—'],['Department',dash(v.dept)],['Portal role',dash(v.role)],['Teaching',dash(v.teaching)+(v.subT?' · can substitute':'')],['Joined',fmtD(v.doj)],['Reports to',dash(v.reports)],['School location',dash(v.loc)],['Date of birth',fmtD(v.dob)],['Mobile',v.mobile,null,'m'],['Work email',dash(v.email)],['Current address',[v.caddr,v.ccity,v.cprov,v.cpost].filter(Boolean).join(', '),null,'a'],['Emergency contact',[v.ecname,v.ecrel?'('+v.ecrel+')':''].filter(Boolean).join(' ')||'—'],['Emergency number',v.ecno,null,'m'],['Login username',dash(v.user)],['Staff children',(v.kids||[]).length?v.kids.map(k=>'Adm '+k).join(', '):'—']],'Roles and permissions · search card','EOAH','emp'],
+  ['Educational Documents','Degree, transcripts, teaching certificate; verified by the principal.',v=>[...EDU.map((n,i)=>{const d=v['edudocs_'+i];return[n,d?d.name:'Not uploaded',d?'good':null];}),['Principal verification',dash(v.eduVer),v.eduVer==='Verified'?'good':(v.eduVer?'warn':null)],['Highest qualification',dash(v.qual)]],'HR Portal step 8','EOAH','edu'],
+  ['Required Documents','Treaty Education, Respect in School, Commit to Kids, Child Abuse Registry Check, Criminal Record Check, First Aid and WHMIS.',v=>[...REQ.map(([k,l])=>[l,...expOf(v['x_'+k])]),...(v.teaching==='Teaching'?[['Teacher licence',...expOf(v.x_lic)]]:[]),['Copies uploaded',upN(v,'reqdocs',REQ.length)+' of '+REQ.length],['Car plate',dash(v.plate)]],'Expiry alerts · HR Portal step 9','EOAH','reqd'],
+  ['Attendance & Leave','Monthly calendar with in and out times, leave balance, leave requests.',[['December','3 present · 1 sick'],['Leave balance','8 of 10 days left'],['Leave Dec 17','Pending','warn']],'Timesheet · My Calendar · substitute duties','EOAH',null],
+  ['Expiry Alerts & Notes','Certificates by expiry date with the last alert sent; HR notes.',v=>[['Alert window',(v.exprem||[]).length?v.exprem.map(x=>x.replace(' days','')).join(' / ')+' days':'—'],['Send alerts by',dash(v.expby)],['Next expiry',nextExp(v)],['Last alert','Dec 5'],['HR notes',dash(v.hrnotes)]],'Required Documents · AI oversight','OAH','alerts']]],
+ ['jd',[
+  ['Duties & Responsibilities','Position, hours, probation and the duty list; acknowledged by the employee.',v=>[['Hours per week',dash(v.hours)],['Probation ends',fmtD(v.prob)],['Next review',fmtD(v.review)],['Acknowledged',v.ack?'Yes':'Not yet',v.ack?'good':'warn'],['Duty list',String(v.duties||'').split('\n').map(x=>x.trim()).filter(Boolean).join(' · ')||'—']],'HR Portal · contract','EOAH','jd'],
+  ['Schedule','Uploaded schedule files and weekly work schedule; first view is recorded.',v=>[['Working days',dash(v.days)],...['Work schedule','Duty roster'].map((n,i)=>{const d=v['schdocs_'+i];return[n,d?d.name:'Not uploaded',d?'good':null];})],'My Calendar','EOAH','sch'],
+  ['Group Assigned','Staff groups, committees and student groups.',v=>(v.groups||[]).length?v.groups.map(g=>[g,v.grole||'Member']):[['Groups','None assigned']],'Communication · Duties','EOAH','grp'],
+  ['Timetable','Built from duties and groups.',v=>isT(v)?[['8:00–8:30','Bus arrival duty'],['8:30–10:10',(v.ctof||'Homeroom')+' · '+((v.subj||[])[0]||'Class')],['12:10–12:40','Lunch duty']]:[['8:00–8:30','Bus arrival duty'],['8:30–10:10','Front desk']],'Duties & Assignments · class timetable','EOAH',null],
+  ['Substitute Duties','Assigned when a colleague’s leave is approved; added to the timesheet.',[['Dec 10 · front desk','Assigned','info'],['Dec 15 · Grade 3-A','Pending','warn']],'Attendance & Leave · Timesheet','EOAH',null]]],
+ ['duty',[
+  ['Duties & Assignments','One tab for all staff. Fields change with the role: driver (bus duty, bus number), teacher (class, subject), non-teaching (parent pickup, bus, lunch duty), office (front desk, transportation desk).',v=>{const r=[['Duty type',dash(v.dtype)]];
+    if(isT(v))r.push(['Class teacher of',dash(v.ctof)],['Subjects taught',dash(v.subj)]);
+    if(v.dtype==='Office')r.push(['Desk duties',dash(v.desk)]);
+    if(v.dtype==='Teacher'||v.dtype==='Non-teaching')r.push(['Duties',dash(v.ntd)]);
+    if(v.dtype==='Driver')r.push(['Bus',dash(v.bus)],['Driver licence class',dash(v.licCls)],['Driver licence',...expOf(v.licExp)]);
+    r.push(['Duty notes',dash(v.dnotes)]);return r;},'Timetable · My Calendar · transportation and pickup rosters','EOAH','duty']]],
+ ['ts',[
+  ['Punch In / Punch Out','Punch log with method and status; late and missed punches flagged.',v=>[['Today','In 8:02'],['This week','30.4 of 40 h'],['Late punches','0','good'],['Punch method',dash(v.punch)]],'Shift Timings · AI oversight','EOAH',null],
+  ['Timesheet Form','Pay-period form pre-filled from punches; approved leave fills sick hours.',v=>[['Pay period 7','Submitted Dec 5'],['Approver',v.tsApp?v.tsApp+' · waiting':'Waiting','warn']],'Accounts (payroll)','EOAH',null],
+  ['Weekly Timesheet','Week view with submit, approve, return for correction, export for payroll.',[['Week of Nov 30','30.4 h + 7.6 sick']],'Attendance & Leave','EOAH',null],
+  ['Monthly Report','Built from punches, leave and substitute duties.',[['November','152.0 paid hours'],['December to date','139.2 hours']],'Accounts (payroll)','EOAH',null],
+  ['Shift Timings','Shift per day and the school shift master (office, teaching, driver split, custodial).',v=>[['Shift',dash(v.shift)],['Working days',dash(v.days)],['Timesheet approver',dash(v.tsApp)],['Pay period',dash(v.payp)],['Salary account',v.salAcct,null,'a']],'Punch rules · late alerts','EOAH','shift']]],
+ ['obs',[['My Observations','Observations, appraisals, recognition and concerns; the employee acknowledges or comments.',[['Annual appraisal','Acknowledged','good'],['Observation Nov 20','Waiting for acknowledgement','warn']],'Coordinator · principal','EOAH','obs']]],
+ ['cal',[['My Calendar','Duties, substitute duties, leave, meetings, appointments and training due dates in one calendar.',v=>[['Dec 10','Substitute: front desk'],['Dec 14','Appraisal meeting'],['Dec 17','Leave (pending)','warn'],...(v.tdue?[[fmtD(v.tdue),'Training due']]:[])],'Every other employee tab','EOAH',null]]],
+ ['trn',[['Training Module','Orientation modules by role. Four steps each: Read, Questions, Approve, Complete. Cannot be approved while a question is open.',v=>{const n=(v.mods||[]).length;return[['Modules assigned',n+' of '+MODS.length],['Completed',Math.min(3,n)+' of '+n],['Privacy module','Question open','warn'],['Complete by',fmtD(v.tdue)],['Mentor / buddy',dash(v.mentor)],['Sign-off','Locked until all complete']];},'HR Portal steps 11–12','EOAH','train']]],
+ ['hr',[
+  ['All 12 Steps','Hiring (steps 1–6) then employee file and training (steps 7–12). HR only.',[['Done','10 of 12'],['Training and orientation','In progress','warn']],'Every HR sub-tab','AH',null],
+  ['1–3 Application & Interview','Website application, interview invitation, interview and decision, demo lesson or road test.',v=>[['Application received',fmtD(v.appd)],['Interview',fmtD(v.intd)],['Decision',dash(v.dec),v.dec==='Accepted'?'good':v.dec==='Rejected'?'bad':(v.dec?'warn':null)],['Demo lesson / road test',dash(v.demo)]],'Send Letter / Document','AH','hire'],
+  ['4–5 Offer & Confirmation','Job offer, candidate confirmation, accounts notified.',v=>[['Offer sent',fmtD(v.offd)],['Offer accepted',fmtD(v.offa)],['Accounts notified',v.accN?'Yes':'No']],'Contract','AH','offer'],
+  ['6 Contract (HR only)','Prepared by accounts; pay details stay with HR.',v=>[['Signed contract',dash(v.ctr),v.ctr==='Received'?'good':(v.ctr?'warn':null)],['Contract file',v.ctrdocs_0?v.ctrdocs_0.name:'Not uploaded']],'Accounts payroll file','H','ctr'],
+  ['7–12 Employee File','Tracks the file, documents, expiry alerts, training and sign-off; exit checklist.',v=>{const c=compOf(v);return[['Required documents',c.l,c.tone],['Items to return on exit',(v.items||[]).length+' issued']];},'Issued Items · Personal Info','AH','efile'],
+  ['Send Letter / Document','Default letters with fields that update; sent log.',v=>letterRows(v).slice(0,4),'Communication hub','AH','letter']]],
+ ['req',[['My Requests','Leave, item, timesheet correction, document update, duty swap. Same four steps as student requests.',[['Leave Dec 17','In process','warn'],['Timesheet correction Dec 4','In process','warn'],['Duty swap','Completed','good']],'Attendance & Leave · Timesheet · Issued Items','EOAH',null]]],
+ ['apt',[['My Appointments','Appointments with principal, HR or parents; reminders by email.',[['Dec 14 · appraisal','Confirmed','good'],['Dec 16 · parent meeting','Requested','info']],'My Calendar · PTM','EOAH',null]]],
+ ['items',[['Issued Items','Keys, laptop, ID fob, walkie-talkie; condition and return date. Items still issued are flagged on leaving.',v=>[...((v.items||[]).length?v.items.map(i=>[i,'Issued']):[['Items','None issued']]),['Return by',fmtD(v.iret)],['Condition / notes',dash(v.inotes)]],'Key register · HR exit','EOAH','items']]],
+];
+
+const TASKS0=[['Check Epi-pen expiry dates','Due Jan 5 · every month','warn'],['Call 5 families about consent forms','Due Dec 9','warn']];
+const taskRows=v=>[...(v.tasksAdded||[]).map(t=>[t.t,'Due '+fmtD(t.d)+(t.r&&t.r!=='Does not repeat'?' · '+t.r.toLowerCase():''),'info']),...TASKS0,['Done this month','11','good']];
+VT.push(['tasks',[['My Tasks','Tasks given to me, with due dates. Repeating tasks come back on their own.',v=>taskRows(v),'Tasks · My Calendar','EOAH','tasks']]]);
+SECS.push({id:'tasks',tab:'tasks',rec:1,title:'My Tasks',desc:'Tasks given to this employee, with due dates. Repeating tasks come back on their own.',fields:[
+  INFO('tasks',v=>taskRows(v)),
+  F('newTask','Assign a new task','t',{full:1,ph:'e.g. Check Epi-pen expiry dates',help:'Added to their task list and My Calendar when you save'}),
+  F('newDue','Due date','d'),F('newRep','Repeats','r',{opts:['Does not repeat','Every week','Every month']})]});
+
+class Component extends DCLogic {
+  state={step:0,v:V0(),open:{},tried:{},reqOnly:false,pwShow:{},chip:{},toast:'',saved:null,done:false,resetAsk:false,w:1200,recId:null,mode:'edit',vt:0,vs:0,reveal:{},about:false};
+  rootRef=React.createRef();
+  componentDidMount(){const el=this.rootRef.current;if(el&&window.ResizeObserver){this.ro=new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(Math.abs(w-this.state.w)>4)this.setState({w});});this.ro.observe(el);}
+    this.load(this.props.mode);}
+  load(mode){const r=this.props.record;if(r){const st={v:fromRec(r),recId:r.id,open:{},tried:{},saved:null,done:false,resetAsk:false,reveal:{}};if(mode){st.mode=mode;st.step=0;st.vt=0;st.vs=0;}if(!window.__dsStaffNavDone){window.__dsStaffNavDone=true;try{const o=JSON.parse(sessionStorage.getItem('dsAS-staffNav')||'null');if(o&&o.id===r.id)Object.assign(st,{mode:o.mode,step:o.step,vt:o.vt,vs:o.vs});}catch(e){}}this.setState(st);}else if(!this.state.v.code)this.setState(s=>({v:{...s.v,code:this.props.nextCode||'EMP-1306'}}));}
+  componentDidUpdate(pp,ps){const r=this.props.record;if(r&&r.id!==this.state.recId)this.load(this.props.mode);if(this.state.recId!=null){const n=this.state,j=JSON.stringify({id:n.recId,mode:n.mode,step:n.step,vt:n.vt,vs:n.vs});if(j!==this._navJ){this._navJ=j;try{sessionStorage.setItem('dsAS-staffNav',j);}catch(e){}}}
+    if(ps&&ps.step!==this.state.step){const row=document.getElementById('stf-pills'),el=document.getElementById('stf-pill-'+this.state.step);if(row&&el)row.scrollTo({left:el.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft-12,behavior:'smooth'});}}
+  componentWillUnmount(){this.ro&&this.ro.disconnect();clearTimeout(this.tt);}
+  setV(k,val){this.setState(s=>{const v={...s.v,[k]:val};
+    if(k==='email')v.user=String(val||'').trim();
+    if((k==='first'||k==='last')&&!v.abbrSet){v.abbr=[v.first,v.last].map(x=>String(x||'').trim()[0]||'').join('').toUpperCase();}
+    if(k==='abbr')v.abbrSet=true;
+    if(k==='dtype'&&!v.teaching&&val)v.teaching=val==='Teacher'?'Teaching':'Non-teaching';
+    return {v,saved:'unsaved'};});}
+  flash(t){this.setState({toast:t});clearTimeout(this.tt);this.tt=setTimeout(()=>this.setState({toast:''}),2600);}
+  scrollTo(id){setTimeout(()=>{const el=document.getElementById(id);if(!el)return;let p=el.parentElement;while(p&&p!==document.body){const o=getComputedStyle(p).overflowY;if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight)break;p=p.parentElement;}
+    if(p&&p!==document.body)p.scrollTo({top:el.getBoundingClientRect().top-p.getBoundingClientRect().top+p.scrollTop-80,behavior:'smooth'});else window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});},30);}
+  goStep(i){this.setState({step:i,resetAsk:false});this.scrollTo('stf-top');}
+  jump(step,sec){this.setState(s=>({step,open:{...s.open,[sec]:true}}));this.scrollTo('stf-sec-'+sec);}
+  file(k,e){const fl=e.target.files&&e.target.files[0];if(!fl)return;const name=fl.name;if(fl.type&&fl.type.indexOf('image/')===0){const r=new FileReader();r.onload=()=>this.setV(k,{name,src:r.result});r.readAsDataURL(fl);}else this.setV(k,{name,src:''});e.target.value='';}
+  nextCode(c){const m=String(c||'').match(/^(.*?)(\d+)$/);return m?m[1]+String(+m[2]+1).padStart(m[2].length,'0'):'EMP-1306';}
+  reset(){if(this.props.record){this.load(null);this.flash('Changes discarded.');return;}const code=this.state.done?this.nextCode(this.state.v.code):this.state.v.code;this.setState({v:{...V0(),code},open:{},tried:{},step:0,resetAsk:false,done:false,saved:null,chip:{}});this.scrollTo('stf-top');}
+  renderVals(){
+    const s=this.state,v=s.v,vert=s.w>=720,wide=s.w>=1180,props=this.props,isRec=!!props.record;
+    const tabs=isRec?REC:ADD,NT=tabs.length,NS=isRec?NT:NT+1;
+    const optsOf=f=>typeof f.opts==='function'?f.opts(props,v):(f.opts||[]);
+    const vis=f=>!f.when||!!f.when(v);
+    const errOf=f=>{if(!vis(f))return '';const x=v[f.k];if(f.req&&!filled(x))return 'Required';if(f.match&&filled(x)&&x!==v[f.match])return 'Passwords don’t match';if(/email$/i.test(f.k)&&filled(x)&&!/^\S+@\S+\.\S+$/.test(x))return 'Enter a valid email';if(/^(mobile|ecno)$/.test(f.k)&&filled(x)&&String(x).replace(/\D/g,'').length<10)return 'Enter a 10-digit number';return '';};
+    const secsOf=i=>SECS.filter(x=>x.tab===tabs[i]&&(isRec||!x.rec));
+    const issuesOf=i=>{const out=[];secsOf(i).forEach(sec=>sec.fields.forEach(f=>{const e=errOf(f);if(e)out.push({f,sec,e});}));return out;};
+    const iss=Array.from({length:NT},(_,i)=>issuesOf(i));
+    const allReq=tabs.flatMap((_,i)=>secsOf(i)).flatMap(sec=>sec.fields.filter(f=>f.req&&vis(f)));
+    const reqDone=allReq.filter(f=>!errOf(f)).length;
+    const nIss=iss.reduce((a,b)=>a+b.length,0);
+    const chk=on=>({box:on?'var(--primary)':'var(--card)',boxBd:on?'var(--primary)':'var(--border)',ck:on?1:0});
+    const docList=k=>{const f=SECS.flatMap(x=>x.fields).find(x=>x.k===k);return f?f.list:[];};
+    const docN=k=>docList(k).filter((_,i)=>v[k+'_'+i]).length;
+    const mk=(f,showErr)=>{
+      const t=f.t,val=v[f.k],e=showErr?errOf(f):'',opts=optsOf(f);
+      const o={key:f.k,domId:'stf-f-'+f.k,label:f.l,req:!!f.req,help:f.help||'',hasHelp:!!f.help&&!e,err:e,hasErr:!!e,
+        span:(f.full||['h','p','cb','photo','docs','chips','info'].includes(t))?'1 / -1':'auto',bd:e?'var(--destructive)':'var(--border)',
+        isT:t==='t',isD:t==='d',isS:t==='s',isA:t==='a',isR:t==='r',isC:t==='c',isPw:t==='pw',isCb:t==='cb',isH:t==='h',isP:t==='p',isPhoto:t==='photo',isDocs:t==='docs',isChips:t==='chips',isInfo:t==='info',
+        hasLabel:!['cb','h','p','info'].includes(t),val:typeof val==='string'?val:'',ph:f.ph||'',ro:!!f.ro,inBg:f.ro?'var(--muted)':'var(--card)',
+        set:t==='d'?(ev=>{const d=ev.target.value.replace(/\D/g,'').slice(0,8);this.setV(f.k,d.length>4?d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4):d.length>2?d.slice(0,2)+'-'+d.slice(2):d);}):(ev=>this.setV(f.k,ev.target.value)),
+        sopts:t==='s'?opts:[],ropts:[],copts:[],rBd:e?'var(--destructive)':'transparent'};
+      if(t==='r')o.ropts=opts.map(l=>{const on=val===l;return{l,bg:on?'var(--card)':'transparent',fg:on?'var(--foreground)':'var(--muted-foreground)',sh:on?'0 1px 2px rgba(0,0,0,.1)':'none',pick:()=>this.setV(f.k,on?'':l)};});
+      if(t==='c'){const arr=Array.isArray(val)?val:[];o.copts=opts.map(l=>{const on=arr.includes(l);return{l,bd:on?'var(--foreground)':'var(--border)',bg:on?'var(--muted)':'var(--card)',...chk(on),tog:()=>this.setV(f.k,on?arr.filter(x=>x!==l):[...arr,l])};});
+        o.hasAll=!!f.all;const allOn=arr.length===opts.length;o.allL=allOn?'Clear all':'Select all';o.togAll=()=>this.setV(f.k,allOn?[]:[...opts]);}
+      if(t==='cb'){const on=!!val;Object.assign(o,chk(on),{cbBd:on?'var(--foreground)':'var(--border)',cbBg:on?'var(--muted)':'var(--card)',tog:()=>this.setV(f.k,!on)});}
+      if(t==='pw'){const sh=!!s.pwShow[f.k];o.inType=sh?'text':'password';o.eye=I(sh?'eye-off':'eye');o.togPw=()=>this.setState(x=>({pwShow:{...x.pwShow,[f.k]:!sh}}));}
+      if(t==='photo'){const has=!!(val&&val.src);Object.assign(o,{hasPhoto:has,noPhoto:!has,src:has?val.src:'',upL:has?'Replace photo':'Upload photo',upload:ev=>this.file(f.k,ev),clear:()=>this.setV(f.k,null)});}
+      if(t==='docs')o.docs=(f.list||[]).map((name,i)=>{const key=f.k+'_'+i,d=v[key];return{name,has:!!d,statusL:d?d.name:'Not uploaded',btnL:d?'Replace':'Upload',icon:I(d?'file-check-2':'file'),iBg:d?GRN[0]:'var(--muted)',upload:ev=>this.file(key,ev),remove:()=>this.setV(key,null)};});
+      if(t==='chips'){const arr=Array.isArray(val)?val:[];const dr=s.chip[f.k]||'';const add=()=>{const x=dr.trim();if(!x||arr.includes(x))return;if(f.max&&arr.length>=f.max){this.flash('Up to '+f.max+' only.');return;}this.setV(f.k,[...arr,x]);this.setState(z=>({chip:{...z.chip,[f.k]:''}}));};
+        Object.assign(o,{draft:dr,addL:f.addL||'Add',chipPh:f.chipPh||'',setDraft:ev=>{const val2=ev.target.value;this.setState(z=>({chip:{...z.chip,[f.k]:val2}}));},add,key:ev=>{if(ev.key==='Enter'){ev.preventDefault();add();}},chips:arr.map(x=>({x,pre:f.pre||'',rm:()=>this.setV(f.k,arr.filter(y=>y!==x))}))});}
+      if(t==='info'){const rows=typeof f.rows==='function'?f.rows(v):f.rows;o.rows=rows.map(([l,x,tone])=>{const c=TONE[tone];return{l,v:x,pill:!!c,plain:!c,bg:c?c[0]:'',fg:c?c[1]:''};});o.hasRows=o.rows.length>0;}
+      return o;};
+    const step=Math.min(s.step,NS-1),isReview=!isRec&&step===NT,showErr=!!s.tried[step];
+    const secView=sec=>{
+      const fs=sec.fields.filter(f=>vis(f)&&(!s.reqOnly||f.req)&&!(f.t==='info'&&!(typeof f.rows==='function'?f.rows(v):f.rows).length));
+      const req=sec.fields.filter(f=>vis(f)&&f.req),miss=sec.fields.filter(f=>errOf(f)).length;
+      const fillN=sec.fields.filter(f=>vis(f)&&!['h','p','docs','info'].includes(f.t)&&filled(v[f.k])).length;
+      let badge,c;
+      if(req.length){badge=miss?miss+' required left':'Complete';c=miss?AMB:GRN;}
+      else if(sec.docs){const n=docN(sec.docs),t=docList(sec.docs).length;badge=n+' of '+t+' uploaded';c=n===t?GRN:MUT;}
+      else if(sec.rec){badge='Activity';c=MUT;}
+      else{badge=fillN?fillN+' filled':'Optional';c=MUT;}
+      const open=s.open[sec.id]??(sec.open??true);
+      return{sec,fs,miss,req:req.length,badge,c,open};};
+    const curSecs=isReview?[]:secsOf(step).map(secView).filter(x=>!s.reqOnly||x.req>0);
+    const sections=curSecs.map(x=>({domId:'stf-sec-'+x.sec.id,title:x.sec.title,desc:x.sec.desc||'',hasDesc:!!x.sec.desc,badge:x.badge,bBg:x.c[0],bFg:x.c[1],open:x.open,rot:x.open?'rotate(180deg)':'none',
+      toggle:()=>this.setState(z=>({open:{...z.open,[x.sec.id]:!x.open}})),fields:x.fs.map(f=>mk(f,showErr))}));
+    const rail=curSecs.map(x=>({title:x.sec.title,dot:x.miss?AMB[1]:(x.req?GRN[1]:'var(--border)'),hasN:x.miss>0,n:x.miss,go:()=>this.jump(step,x.sec.id)}));
+    const LBL=i=>i<NT?T[tabs[i]]:'Review';
+    const steps=Array.from({length:NS},(_,i)=>{const label=LBL(i);const n=i<NT?iss[i].length:nIss;const on=i===step;const hasReq=i<NT&&secsOf(i).some(sec=>sec.fields.some(f=>f.req&&vis(f)));const ok=i<NT&&n===0&&hasReq&&!on;
+      const sub=i===NT?(nIss?nIss+' item'+(nIss===1?'':'s')+' to fix':'Ready to save'):(n?n+' required left':(isRec?TSUB[tabs[i]]:(!hasReq?'Optional':'Complete')));
+      return{n:i+1,label,sub,ok,notOk:!ok,fw:on?600:500,
+        cBg:on?'var(--primary)':(ok?GRN[0]:'var(--card)'),cFg:on?'var(--primary-foreground)':'var(--foreground)',cBd:on?'var(--primary)':(ok?'transparent':'var(--border)'),subFg:n&&i<NT?AMB[1]:'var(--muted-foreground)',go:()=>this.goStep(i),
+        short:label.replace(/^\d+\.\s*/,''),pid:'stf-pill-'+i,cur:on?'step':undefined,rowBg:on?'var(--muted)':'transparent',
+        lineBg:ok?'color-mix(in oklch, var(--primary) 35%, transparent)':'var(--border)',lineOp:i===NS-1?0:1,
+        pillBg:on?'color-mix(in oklch, var(--primary) 8%, var(--card))':'var(--card)',pillBd:on?'var(--primary)':'var(--border)'};});
+    const name=[v.first,v.middle,v.last].filter(Boolean).join(' ');
+    const comp=compOf(v);
+    const fv=f=>{const x=v[f.k];if(f.t==='pw')return '••••••';if(f.t==='photo')return x&&x.name?x.name:'';if(f.t==='docs'){const n=docN(f.k);return n?n+' of '+(f.list||[]).length+' uploaded':'';}if(f.t==='cb')return x?'Yes':'';if(f.t==='info')return '';return filled(x)?(Array.isArray(x)?x.join(', '):String(x)):'';};
+    const revCards=isRec?[]:Array.from({length:NT},(_,i)=>{const list=iss[i];const kv=[];secsOf(i).forEach(sec=>sec.fields.forEach(f=>{if(['h','p','info'].includes(f.t)||!vis(f))return;const x=fv(f);if(x&&kv.length<8)kv.push({k:f.l,v:x});}));
+      return{label:LBL(i),hasIssues:list.length>0,status:list.length?list.length+' to fix':'Ready',bBg:(list.length?AMB:GRN)[0],bFg:(list.length?AMB:GRN)[1],
+      kv:kv.length?kv:[{k:'Details',v:'Nothing entered yet'}],edit:()=>this.goStep(i),
+      issues:list.map(({f,sec,e})=>({l:f.l,sec:sec.title,e,go:()=>{this.setState(z=>({tried:{...z.tried,[i]:true}}));this.jump(i,sec.id);}}))};});
+    const payload=()=>({...v,name,first:String(v.first||'').trim(),last:String(v.last||'').trim(),comp:comp.c,id:isRec?props.record.id:undefined});
+    const markAll=()=>{const t={};for(let i=0;i<NT;i++)t[i]=true;const first=iss.findIndex(l=>l.length);this.setState({tried:t});if(first>=0)this.jump(first,iss[first][0].sec.id);};
+    const saveRec=()=>{if(nIss){markAll();this.flash('Fix '+nIss+' item'+(nIss===1?'':'s')+' before saving.');return;}
+      const d=new Date();const nt=String(v.newTask||'').trim();const tk=nt?{tasksAdded:[{t:nt,d:v.newDue||'',r:v.newRep||''},...(v.tasksAdded||[])],newTask:'',newDue:'',newRep:''}:{};if(v.ltrT){tk.ltrSent=[{t:v.ltrT,d:d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),by:(v.ltrBy&&v.ltrBy.length?v.ltrBy:['Email']).join(', ')},...(v.ltrSent||[])];tk.ltrT='';tk.ltrMsg='';}this.setState(z=>({saved:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),v:{...z.v,...tk,obsNote:'',pwReset:false}}));if(props.onSave)props.onSave({...payload(),...tk});this.setState({mode:'view',vt:step,vs:0,about:false});this.scrollTo('stf-top');
+      this.flash('Changes saved'+(v.pwReset?' · reset link sent to '+(v.user||'their email'):'')+'.');};
+    const next=()=>{
+      if(isRec){if(step<NT-1)this.goStep(step+1);return;}
+      if(isReview){if(nIss){markAll();this.flash('Fix '+nIss+' item'+(nIss===1?'':'s')+' before saving.');return;}
+        this.setState({done:true,saved:null});if(props.onSave)props.onSave(payload());this.scrollTo('stf-top');return;}
+      const list=iss[step];
+      if(list.length){const ids=[...new Set(list.map(x=>x.sec.id))];this.setState(z=>{const open={...z.open};ids.forEach(id=>open[id]=true);return{tried:{...z.tried,[step]:true},open};});this.flash(list.length+' required field'+(list.length===1?'':'s')+' need attention.');this.scrollTo('stf-sec-'+ids[0]);return;}
+      this.goStep(step+1);};
+    const back=()=>{if(step===0){props.onBack&&props.onBack();return;}this.goStep(step-1);};
+    const nm=name||'New staff member';
+    const ph=v.photo&&v.photo.src;
+    const ini=name?name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase():'?';
+    const recBadges=isRec?[{l:v.status==='Inactive'?'Inactive':'Active',bg:(v.status==='Inactive'?MUT:GRN)[0],fg:(v.status==='Inactive'?MUT:GRN)[1]},{l:comp.l,bg:TONE[comp.tone][0],fg:TONE[comp.tone][1]}]:[];
+    const showNext=!isRec||step<NT-1;
+    const isView=isRec&&s.mode==='view';
+    let vw={tabs:[],subs:[],hasSubs:false,rows:[],roles:[],title:'',desc:'',conn:'',canEdit:false,editL:'',editSec:()=>{},aboutWho:'',stat:'',mob:'',mail:'',hasBanner:false,banner:'',banBg:'',banFg:'',facts:[],day:'',today:[],legend:[],code:'',sub:'',today0:{v:'',bg:'',fg:''}};
+    if(isView){const vt=Math.min(s.vt,VT.length-1),cur=VT[vt],subs=cur[1],vs=Math.min(s.vs,subs.length-1),sb=subs[vs];
+      const raw=typeof sb[2]==='function'?sb[2](v):sb[2];
+      vw={tabs:VT.map((t,i)=>{const on=i===vt;return{label:T[t[0]],sel:on?'true':'false',fg:on?'var(--foreground)':'var(--muted-foreground)',fw:on?600:500,bd:on?'var(--primary)':'transparent',go:()=>this.setState({vt:i,vs:0,about:false})};}),
+        subs:subs.map((x,i)=>{const on=i===vs;return{label:x[0],sel:on?'true':'false',bg:on?'var(--primary)':'var(--card)',fg:on?'var(--primary-foreground)':'var(--foreground)',bd:on?'var(--primary)':'var(--border)',go:()=>this.setState({vs:i,about:false})};}),
+        hasSubs:subs.length>1,title:sb[0],desc:sb[1],conn:sb[3],
+        roles:'EOAH'.split('').map(r=>{const on=sb[4].includes(r);return{r,name:ROLEN[r]+(on?' can view':' cannot view'),bg:on?'var(--primary)':'var(--card)',fg:on?'var(--primary-foreground)':'var(--muted-foreground)',bd:on?'var(--primary)':'var(--border)'};}),
+        aboutWho:sb[4].split('').map(r=>ROLEN[r]).join(', '),
+        rows:raw.map(([l,x,tone,mask],i)=>{const key=vt+'.'+vs+'.'+i,has=filled(x),c=TONE[tone],shown=!!s.reveal[key];
+          let disp=has?String(x):'—';if(mask&&has&&!shown)disp=mask==='m'?'••• ••• '+String(x).replace(/\D/g,'').slice(-4):'Hidden';
+          return{l,v:disp,pill:!!c,plain:!c,bg:c?c[0]:'',fg:c?c[1]:'',hasMask:!!mask&&has,maskL:shown?'Hide':'Show',tog:()=>this.setState(z=>({reveal:{...z.reveal,[key]:!shown}}))};}),
+        canEdit:!!sb[5],editL:'Edit '+sb[0],
+        stat:String(v.status||'Active').toUpperCase(),
+        mob:filled(v.mobile)?'••• ••• '+String(v.mobile).replace(/\D/g,'').slice(-4):'—',mail:dash(v.email),
+        hasBanner:comp.tone!=='good',banner:'Certificates: '+comp.l,banBg:comp.tone==='bad'?'oklch(0.96 0.03 27)':'oklch(0.96 0.05 85)',banFg:comp.tone==='bad'?'oklch(0.45 0.18 27)':'oklch(0.40 0.10 60)',
+        facts:[['Department',dash(v.dept)],['Portal role',dash(v.role)],['Teaching',dash(v.teaching)],['Joined',fmtD(v.doj)],['School location',dash(v.loc)],['Shift',dash(v.shift)]].map(([k,x])=>({k,v:x})),
+        code:v.code||'—',sub:[v.desig,v.etype,v.reports?'Reports to '+v.reports:''].filter(Boolean).join(' · '),today0:v.status==='Inactive'?{v:'Inactive',bg:MUT[0],fg:MUT[1]}:{v:'Present · in 8:02',bg:GRN[0],fg:GRN[1]},day:(()=>{const d=new Date();return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+', '+fmt(d);})(),
+        today:[['Attendance',v.status==='Inactive'?'NOT WORKING':'PRESENT · in 8:02',v.status==='Inactive'?MUT:GRN],['Schedule today',(isT(v)&&v.ctof?v.ctof+' · ':'')+(v.shift||'Not set'),BLU],['Certificates',comp.l,TONE[comp.tone]]].map(([k,x,c])=>({k,v:x,bg:c[0],fg:c[1]})),
+        legend:'EOAH'.split('').map(r=>({l:r,t:ROLEN[r]})),
+        editSec:()=>{const sec=sb[5];this.setState(z=>({mode:'edit',step:vt,tried:{},open:{...z.open,[sec]:true}}));this.scrollTo('stf-sec-'+sec);}};}
+    const toEdit=()=>{this.setState({mode:'edit',step:Math.min(s.vt,NT-1),tried:{}});this.scrollTo('stf-top');};
+    const toView=()=>{const dirty=s.saved==='unsaved';this.load(null);this.setState({mode:'view',vt:Math.min(step,VT.length-1),vs:0});if(dirty)this.flash('Changes discarded.');this.scrollTo('stf-top');};
+    return{rootRef:this.rootRef,wide,isView,notView:!isView,formOn:!s.done&&!isView,vw,toEdit,toView,about:s.about,aboutRot:s.about?'rotate(90deg)':'none',togAbout:()=>this.setState(z=>({about:!z.about})),presL:v.status==='Inactive'?'Inactive':'Present · in 8:02',presBg:(v.status==='Inactive'?MUT:GRN)[0],presFg:(v.status==='Inactive'?MUT:GRN)[1],compL:comp.l,compBg:TONE[comp.tone][0],compFg:TONE[comp.tone][1],mainCols:wide?'minmax(0,1fr) 260px':'minmax(0,1fr)',
+      vert,narrow:!vert,railSum:vert&&!wide,shellCols:vert?'232px minmax(0,1fr)':'minmax(0,1fr)',curSub:steps[step].sub,curSubFg:steps[step].subFg,
+      steps,sections,isReview,revCards,rail,hasRail:!isReview&&rail.length>0,
+      isRec,notRec:!isRec,recTop:isRec&&vert,recBadges,recIni:ini,hasRecPhoto:!!ph,noRecPhoto:!ph,recPhoto:ph||'',
+      title:isRec?nm:'Add new staff',
+      desc:isRec?['Employee code '+v.code,v.desig||'No designation',v.etype,v.dept,v.reports?'Reports to '+v.reports:''].filter(Boolean).join(' · '):'Add a teacher or staff member. The form uses the same tabs and fields as the employee record, so everything entered here appears in the record. Move between steps in any order; your progress is kept as a draft.',
+      sum:{name:nm,ini,meta:(v.desig||'No position yet')+' · '+(v.code||''),hasPhoto:!!ph,noPhoto:!ph,photo:ph||'',reqL:reqDone+' / '+allReq.length,pct:(allReq.length?Math.round(reqDone/allReq.length*100):100)+'%'},
+      savedL:s.saved==='unsaved'?'Unsaved changes':(s.saved?(isRec?'Saved at ':'Draft saved at ')+s.saved:(isRec?'No changes':'Not saved yet')),
+      saveDraft:()=>{const d=new Date();this.setState({saved:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})});this.flash('Draft saved.');},
+      togReq:()=>this.setState(z=>({reqOnly:!z.reqOnly})),reqTrack:s.reqOnly?'var(--primary)':'var(--border)',reqKnob:s.reqOnly?'14px':'2px',
+      done:s.done,notDone:!s.done,doneMsg:nm+' has been added as '+(v.desig||'staff')+' in '+(v.dept||'the selected department')+' with employee code '+v.code+'. Login details for '+(v.user||'their work email')+' are ready to send'+(Array.isArray(v.sendBy)&&v.sendBy.length?' by '+v.sendBy.join(' and ').toLowerCase():'')+'.',
+      backOut:()=>props.onBack&&props.onBack(),openRec:()=>props.onOpen&&props.onOpen(v.code),hasOpen:!!props.onOpen,doReset:()=>this.reset(),
+      resetAsk:s.resetAsk,noResetAsk:!s.resetAsk,askReset:()=>this.setState({resetAsk:true}),cancelReset:()=>this.setState({resetAsk:false}),
+      resetL:isRec?'Discard changes':'Reset',resetQ:isRec?'Discard unsaved changes?':'Discard everything entered so far?',resetBtnL:isRec?'Discard':'Reset form',
+      footL:(isRec?'Tab ':'Step ')+(step+1)+' of '+NS,backL:step===0?(isRec?'Back to staff':'Cancel'):'Back',
+      nextL:isReview?'Add staff member':(isRec&&!vert?'Next':'Next: '+LBL(Math.min(step+1,NS-1)).replace(/^\d+\.\s*/,'')),nextOp:isReview&&nIss?0.55:1,next,back,showNext,
+      nextBg:isRec?'var(--card)':'var(--primary)',nextFg:isRec?'var(--foreground)':'var(--primary-foreground)',nextBd:isRec?'1px solid var(--border)':'0',saveRec,
+      hasToast:!!s.toast,toast:s.toast};
+  }
+}
+</script>
+</body>
+</html>

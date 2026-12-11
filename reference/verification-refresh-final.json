@@ -1,0 +1,84 @@
+{
+  "routes": [
+    {
+      "item": {
+        "kind": "native",
+        "id": "attendance"
+      },
+      "before": {
+        "hash": "#screen/attendance",
+        "screen": "attendance",
+        "client": "sop"
+      },
+      "after": {
+        "hash": "#screen/attendance",
+        "screen": "attendance"
+      },
+      "pass": true
+    },
+    {
+      "item": {
+        "kind": "client",
+        "id": "requests"
+      },
+      "before": {
+        "hash": "#workflow/requests",
+        "screen": "client",
+        "client": "requests"
+      },
+      "after": {
+        "hash": "#workflow/requests",
+        "screen": "client",
+        "client": "requests"
+      },
+      "pass": true
+    },
+    {
+      "item": {
+        "kind": "admin",
+        "id": "bsMedical",
+        "title": "Medical module setup"
+      },
+      "before": {
+        "hash": "#admin/bsMedical",
+        "screen": "admin",
+        "client": "requests",
+        "admin": "bsMedical"
+      },
+      "after": {
+        "hash": "#admin/bsMedical",
+        "screen": "admin",
+        "admin": "bsMedical"
+      },
+      "pass": true
+    },
+    {
+      "item": {
+        "kind": "foundation",
+        "id": "settings",
+        "title": "School settings"
+      },
+      "before": {
+        "hash": "#foundation/settings",
+        "screen": "foundation",
+        "admin": "settings"
+      },
+      "after": {
+        "hash": "#foundation/settings",
+        "screen": "foundation",
+        "admin": "settings"
+      },
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "back": {
+    "screen": "client",
+    "route": "requests",
+    "hash": "#workflow/requests"
+  },
+  "catalog": {
+    "count": 178,
+    "missing": []
+  }
+}

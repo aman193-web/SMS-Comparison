@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="vendor/fonts.css"><script src="vendor/react.js"></script><script src="vendor/react-dom.js"></script><script src="./support.js"></script>
+</head>
+<body>
+<template data-ds-template><x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/styles.css">
+  <script src="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/_ds_bundle.js"></script>
+<style>
+:root{--background:#F2F4F5;--foreground:#111827;--card:#FFFFFF;--card-foreground:#111827;--popover:#FFFFFF;--popover-foreground:#111827;--primary:#054431;--primary-foreground:#FFFFFF;--secondary:#F2F4F5;--secondary-foreground:#111827;--muted:#F4F5F7;--muted-foreground:#6B7280;--accent:#F2F4F5;--accent-foreground:#111827;--border:#E3E6EA;--input:#D5D9DF;--ring:#054431;--chart-1:#054431;--chart-2:#00B894;--chart-3:#3B82F6;--chart-4:#9CA3AF;--chart-5:#111827;--sidebar:#FFFFFF;--sidebar-foreground:#111827;--sidebar-primary:#054431;--sidebar-primary-foreground:#FFFFFF;--sidebar-accent:color-mix(in oklab,#054431 9%,#FFFFFF);--sidebar-accent-foreground:#054431;--sidebar-border:#E3E6EA;--sidebar-ring:#054431;--success:#00B894;--success-soft:color-mix(in oklab,#00B894 13%,#FFFFFF);--success-ink:color-mix(in oklab,#00B894 55%,#054431);--info:#3B82F6;--info-soft:color-mix(in oklab,#3B82F6 11%,#FFFFFF);--info-ink:color-mix(in oklab,#3B82F6 75%,#111827)}
+.ui-btn--outline,.ui-input-group,.ui-input,.ui-select-trigger,.ui-native-select,.ui-textarea{background:var(--card)}.ui-btn--outline:hover{background:var(--accent)}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;gap:24px">
+
+<sc-if value="{{ r.depts }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Departments & Designations" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Departments &amp; Designations</h1>
+      <p style="margin:0;font-size:14px;color:var(--muted-foreground);max-width:720px;text-wrap:pretty">Designation is a job title shown on documents. It grants no access. What a person can do comes from their role(s).</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start">
+      <sc-for list="{{ lists }}" as="l" hint-placeholder-count="2">
+        <div class="ui-card" style="padding:0;gap:0;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 20px;border-bottom:1px solid var(--border)">
+            <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">{{ l.title }}</span><span style="font-size:13px;color:var(--muted-foreground)">{{ l.desc }}</span></div>
+            <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ l.add }}" style="height:32px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="user-plus" hint-size="14px,14px"></x-import>Add</button>
+          </div>
+          <sc-for list="{{ l.items }}" as="i" hint-placeholder-count="6">
+            <div style="display:flex;align-items:center;gap:12px;padding:0 20px;min-height:48px;border-bottom:1px solid var(--border)">
+              <span style="flex:1;font-size:14px">{{ i.name }}</span>
+              <sc-if value="{{ i.hasNote }}" hint-placeholder-val="{{ false }}"><span class="ui-badge ui-badge--outline" style="font-size:11px">{{ i.note }}</span></sc-if>
+              <span style="font-size:13px;color:var(--muted-foreground);font-variant-numeric:tabular-nums;min-width:64px;text-align:right">{{ i.count }} staff</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <div class="ui-alert" style="display:flex;gap:12px;align-items:flex-start;max-width:880px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="16px,16px"></x-import><div><div class="ui-alert-title" style="font-weight:500">Cleaned up from the previous system</div><div class="ui-alert-description" style="font-size:14px;color:var(--muted-foreground);text-wrap:pretty">“Transportation” appeared as both a designation and a department, and “Office Admin” as a role, department and designation. Duplicates are merged here; the previous system’s value is kept as an alias for import matching. <strong>Needs Product Confirmation.</strong></div></div></div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ r.roles }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Roles & Permissions" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Roles &amp; Permissions</h1>
+        <p style="margin:0;font-size:14px;color:var(--muted-foreground);max-width:720px;text-wrap:pretty">Custom roles replace the previous system’s fixed roles. A person can hold several roles in one login; permissions add up, scope limits what records they reach.</p>
+      </div>
+      <button type="button" class="ui-btn ui-btn--default" onClick="{{ newRole }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="user-plus" hint-size="16px,16px"></x-import>Create Role</button>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ cols }};gap:16px;align-items:start">
+      <div class="ui-card" style="padding:6px;gap:2px">
+        <sc-for list="{{ roles }}" as="ro" hint-placeholder-count="10">
+          <button type="button" onClick="{{ ro.pick }}" style="display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 10px;border:0;border-radius:var(--radius-md);background:{{ ro.bg }};cursor:pointer;text-align:left;color:inherit">
+            <span style="flex:1;display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:14px;font-weight:{{ ro.fw }}">{{ ro.name }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ ro.meta }}</span></span>
+            <sc-if value="{{ ro.tbd }}" hint-placeholder-val="{{ false }}"><span title="Permissions not yet defined" style="width:8px;height:8px;border-radius:9999px;background:oklch(0.75 0.15 75);flex-shrink:0"></span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+        <div class="ui-card" style="padding:20px;gap:16px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start">
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:18px;font-weight:600">{{ cur.name }}</span><span style="font-size:14px;color:var(--muted-foreground)">{{ cur.desc }}</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ dup }}" style="height:32px">Duplicate</button><button type="button" class="ui-btn ui-btn--default ui-btn--sm" onClick="{{ save }}" style="height:32px">Save changes</button></div>
+          </div>
+          <sc-if value="{{ cur.tbd }}" hint-placeholder-val="{{ false }}">
+            <div class="ui-alert" style="display:flex;gap:12px;align-items:flex-start;border-color:oklch(0.85 0.1 80);background:oklch(0.98 0.03 85)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="16px,16px"></x-import><div><div class="ui-alert-title" style="font-weight:500">Needs Product Confirmation</div><div class="ui-alert-description" style="font-size:14px;text-wrap:pretty">The feature sheet says this role’s permissions “differ from Class Teacher” but lists none. It starts as a copy of the Class Teacher baseline; adjust once the school confirms.</div></div></div>
+          </sc-if>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+            <div class="ui-field"><label class="ui-label">Data scope</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" value="{{ cur.scope }}" onChange="{{ setScope }}" style="width:100%;height:40px"><option>Assigned classes &amp; subjects only</option><option>Own campus</option><option>All campuses</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+            <div class="ui-field"><label class="ui-label">Portal</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" value="{{ cur.portal }}" style="width:100%;height:40px"><option>Teacher Portal</option><option>Admin Portal</option><option>Office Portal</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px;padding-top:24px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Switch" checked="{{ cur.mfa }}" hint-size="32px,18px"></x-import>Require MFA</label>
+          </div>
+        </div>
+        <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+          <table class="ui-table">
+            <thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)"><th style="padding-left:16px">Module</th><sc-for list="{{ acts }}" as="a" hint-placeholder-count="5"><th style="text-align:center;width:84px">{{ a }}</th></sc-for></tr></thead>
+            <tbody>
+              <sc-for list="{{ matrix }}" as="m" hint-placeholder-count="10">
+                <tr style="height:48px">
+                  <td style="padding-left:16px"><span style="display:flex;flex-direction:column"><span style="font-weight:500">{{ m.mod }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ m.hint }}</span></span></td>
+                  <sc-for list="{{ m.cells }}" as="c" hint-placeholder-count="5">
+                    <td style="text-align:center"><span style="display:inline-flex;opacity:{{ c.op }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" checked="{{ c.on }}" on-checked-change="{{ c.toggle }}" disabled="{{ c.na }}" aria-label="{{ c.label }}" hint-size="16px,16px"></x-import></span></td>
+                  </sc-for>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <span style="font-size:12px;color:var(--muted-foreground)">Every permission change is written to the Audit Log. Export is off by default for student and health data.</span>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props="{&quot;route&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;roles&quot;,&quot;options&quot;:[&quot;roles&quot;,&quot;departments&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;go&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;toast&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;mobile&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const ROLES = [
+  ['Administrator', 'Full access to setup, people and settings', 'All campuses', 'Admin Portal', true, false, 2],
+  ['Principal', 'Oversight of academics and staff', 'All campuses', 'Admin Portal', true, false, 1],
+  ['Office Admin', 'Admissions, records, circulars', 'Own campus', 'Office Portal', true, false, 3],
+  ['Accountant', 'Fees and finance (Phase 4)', 'All campuses', 'Office Portal', true, false, 1],
+  ['Admission Coordinator', 'Admissions and student intake', 'Own campus', 'Office Portal', true, false, 1],
+  ['Class Teacher', 'Baseline teacher role · attendance for homeroom', 'Assigned classes & subjects only', 'Teacher Portal', false, false, 18],
+  ['Class Teacher (Coordinator Admin)', 'Differs from Class Teacher · to be defined', 'Assigned classes & subjects only', 'Teacher Portal', false, true, 2],
+  ['Class Teacher (Coordinator)', 'Differs from Class Teacher · to be defined', 'Assigned classes & subjects only', 'Teacher Portal', false, true, 3],
+  ['Class Teacher (LTP)', 'Differs from Class Teacher · to be defined', 'Assigned classes & subjects only', 'Teacher Portal', false, true, 2],
+  ['Teacher', 'Subject teacher · to be defined', 'Assigned classes & subjects only', 'Teacher Portal', false, true, 14],
+  ['Dance Teacher', 'To be defined', 'Assigned classes & subjects only', 'Teacher Portal', false, true, 1],
+  ['ECE Teacher', 'To be defined', 'Assigned classes & subjects only', 'Teacher Portal', false, true, 4],
+  ['Teacher Assistant', 'To be defined', 'Assigned classes & subjects only', 'Teacher Portal', false, true, 5],
+  ['General / Casual / Substitute', 'Temporary access to covered classes', 'Assigned classes & subjects only', 'Teacher Portal', false, true, 6],
+  ['Driver', 'Transport (Phase 5)', 'Own campus', 'Teacher Portal', false, false, 4],
+  ['Transport Manager', 'Routes and drivers (Phase 5)', 'All campuses', 'Office Portal', true, false, 1],
+  ['Transport Supervisor', 'Transport attendance (Phase 5)', 'Own campus', 'Office Portal', false, false, 1],
+].map(r => ({ name: r[0], desc: r[1], scope: r[2], portal: r[3], mfa: r[4], tbd: r[5], count: r[6] }));
+const ACTS = ['View', 'Create', 'Edit', 'Delete', 'Export'];
+const MODS = [['Students', 'Profiles, guardians, custom fields'], ['Student health data', 'Masked by default; every view logged'], ['Attendance', 'Daily and date-range registers'], ['Staff', 'Directory, compliance documents'], ['Classes & subjects', 'Setup and teacher mapping'], ['Timetable', 'Class and teacher timetables'], ['Circulars & messages', 'Announcements, inbox, SMS/email'], ['Resources', 'Homework, classwork, worksheets, notes'], ['Tasks', 'Assign and track tasks'], ['Marks & report cards', 'Enter marks, print report cards'], ['Leave approvals', 'Student and staff leave'], ['Reports', 'Absent, register, student list'], ['Settings & roles', 'School configuration']];
+const TEACHER = { 'Students': [1, 0, 0, 0, 0], 'Student health data': [1, 0, 0, 0, 0], 'Attendance': [1, 1, 1, 0, 0], 'Staff': [0, 0, 0, 0, 0], 'Classes & subjects': [1, 0, 0, 0, 0], 'Timetable': [1, 0, 0, 0, 0], 'Circulars & messages': [1, 1, 0, 0, 0], 'Resources': [1, 1, 1, 0, 0], 'Tasks': [1, 1, 1, 0, 1], 'Marks & report cards': [1, 1, 1, 0, 1], 'Leave approvals': [1, 0, 1, 0, 0], 'Reports': [1, 0, 0, 0, 1], 'Settings & roles': [0, 0, 0, 0, 0] };
+const base = (r) => { const out = {}; MODS.forEach(([m]) => { out[m] = r.portal === 'Admin Portal' ? [1, 1, 1, 1, /health/.test(m) ? 0 : 1] : r.portal === 'Office Portal' ? (/Settings/.test(m) ? [0, 0, 0, 0, 0] : [1, 1, 1, 0, /health/.test(m) ? 0 : 1]) : (r.name === 'Driver' ? [0, 0, 0, 0, 0] : [...TEACHER[m]]); }); return out; };
+
+class Component extends DCLogic {
+  state = { sel: 'Class Teacher', perms: {}, scopes: {} };
+  renderVals() {
+    const p = this.props, s = this.state, route = p.route || 'roles', mobile = !!p.mobile;
+    const toast = (t, d) => p.toast && p.toast(t, d);
+    const cur = ROLES.find(r => r.name === s.sel) || ROLES[5];
+    const perms = s.perms[cur.name] || base(cur);
+    const setPerm = (m, i, v) => this.setState(st => { const pr = { ...(st.perms[cur.name] || base(cur)) }; pr[m] = [...pr[m]]; pr[m][i] = v ? 1 : 0; return { perms: { ...st.perms, [cur.name]: pr } }; });
+    const DEPT = [['Academics', 64, ''], ['Office Administration', 9, 'Alias: OFFICE ADMIN'], ['Casual / Substitute', 11, ''], ['Transportation', 8, ''], ['Weston Child Care Centre', 14, '']];
+    const DESIG = [['Administrator', 2], ['Principal', 1], ['Class Teacher', 18], ['Class Teacher (Coordinator Admin)', 2], ['Class Teacher (Coordinator)', 3], ['Class Teacher (LTP)', 2], ['Teacher', 14], ['Teacher Assistant', 5], ['Dance Teacher', 1], ['ECE Teacher', 4], ['Child Care Assistant', 6], ['Office Administrator', 3], ['Driver', 4], ['General', 2]];
+    return {
+      r: { roles: route === 'roles', depts: route === 'departments' },
+      cols: mobile ? '1fr' : 'minmax(240px,300px) minmax(0,1fr)',
+      lists: [
+        { title: 'Departments', desc: 'Organizational groups for reporting and scope', items: DEPT.map(([name, count, note]) => ({ name, count, note, hasNote: !!note })), add: () => toast('Add department', 'Name, campus, head of department.') },
+        { title: 'Designations', desc: 'Job titles · no access attached', items: DESIG.map(([name, count]) => ({ name, count, note: '', hasNote: false })), add: () => toast('Add designation', 'Title and optional default role.') },
+      ],
+      roles: ROLES.map(r => ({ name: r.name, meta: r.count + ' people · ' + r.portal, tbd: r.tbd, bg: r.name === cur.name ? 'var(--accent)' : 'transparent', fw: r.name === cur.name ? 600 : 500, pick: () => this.setState({ sel: r.name }) })),
+      cur: { ...cur, scope: s.scopes[cur.name] || cur.scope },
+      setScope: (e) => this.setState(st => ({ scopes: { ...st.scopes, [cur.name]: e.target.value } })),
+      acts: ACTS,
+      matrix: MODS.map(([m, hint]) => ({ mod: m, hint, cells: ACTS.map((a, i) => { const na = /health/.test(m) && i > 0 && i < 4 && cur.portal === 'Teacher Portal'; return { label: a + ' ' + m, on: !!perms[m][i], na, op: na ? 0.4 : 1, toggle: (v) => setPerm(m, i, v) }; }) })),
+      newRole: () => toast('New role drafted', 'Start from a copy of an existing role.'),
+      dup: () => toast('Role duplicated', cur.name + ' (copy)'),
+      save: () => toast('Permissions saved', cur.name + ' · change recorded in Audit Log'),
+    };
+  }
+}
+</script>
+</body>
+</html>

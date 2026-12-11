@@ -1,0 +1,7358 @@
+[
+  {
+    "id": "home",
+    "title": "Good morning · Office admin dashboard",
+    "states": [
+      {
+        "tab": "",
+        "headings": [
+          "To complete",
+          "School today",
+          "Waiting for your approval",
+          "Staff today",
+          "Expiring soon",
+          "AI: workflow tracker",
+          "AI: record discrepancies",
+          "Forms",
+          "Timeline",
+          "My tasks",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": [
+          "Customize dashboard"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "students",
+    "title": "Noor A. · Reg No 20417",
+    "states": [
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Student Info",
+        "headings": [
+          "Student Info",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Parent Info",
+        "headings": [
+          "Parent Info",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Emergency Info",
+        "headings": [
+          "Emergency Info",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Custody Info",
+        "headings": [
+          "Custody Info",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "ID Card",
+        "headings": [
+          "ID Card",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Letters",
+        "headings": [
+          "Letters",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Login Credentials",
+        "headings": [
+          "Login Credentials",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Profile Changes",
+        "headings": [
+          "Profile Changes",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "House, Roll No. & Category",
+        "headings": [
+          "House, Roll No. & Category",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "2. Transportation",
+        "subtab": "Address Info & Updates",
+        "headings": [
+          "Address Info & Updates",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "2. Transportation",
+        "subtab": "Current Bus Route",
+        "headings": [
+          "Current Bus Route",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "2. Transportation",
+        "subtab": "Transportation Attendance",
+        "headings": [
+          "Transportation Attendance",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "3. Fee Details",
+        "subtab": "Fee Structure",
+        "headings": [
+          "Fee Structure",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "3. Fee Details",
+        "subtab": "Fee Receipts",
+        "headings": [
+          "Fee Receipts",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "3. Fee Details",
+        "subtab": "Uniform",
+        "headings": [
+          "Uniform",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "3. Fee Details",
+        "subtab": "Booklet / Text Money",
+        "headings": [
+          "Booklet / Text Money",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "3. Fee Details",
+        "subtab": "Misc Fee",
+        "headings": [
+          "Misc Fee",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "3. Fee Details",
+        "subtab": "Tax Receipt",
+        "headings": [
+          "Tax Receipt",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Academics",
+        "subtab": "Class & Timetable",
+        "headings": [
+          "Class & Timetable",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Academics",
+        "subtab": "Attendance",
+        "headings": [
+          "Attendance",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Academics",
+        "subtab": "Class Performance",
+        "headings": [
+          "Class Performance",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Academics",
+        "subtab": "Observations",
+        "headings": [
+          "Observations",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Academics",
+        "subtab": "PTM",
+        "headings": [
+          "PTM",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Academics",
+        "subtab": "Report Cards",
+        "headings": [
+          "Report Cards",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Academics",
+        "subtab": "Academic Credentials",
+        "headings": [
+          "Academic Credentials",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Academics",
+        "subtab": "Homework & Planner",
+        "headings": [
+          "Homework & Planner",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Academics",
+        "subtab": "Support Plan",
+        "headings": [
+          "Support Plan",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "5. Policies",
+        "subtab": "All Policies",
+        "headings": [
+          "All Policies",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "5. Policies",
+        "subtab": "Fee & Tuition",
+        "headings": [
+          "Fee & Tuition",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "5. Policies",
+        "subtab": "Transportation",
+        "headings": [
+          "Transportation",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "5. Policies",
+        "subtab": "Communication & Social Media",
+        "headings": [
+          "Communication & Social Media",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "5. Policies",
+        "subtab": "Academic & Conduct",
+        "headings": [
+          "Academic & Conduct",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "5. Policies",
+        "subtab": "School Life & Registration",
+        "headings": [
+          "School Life & Registration",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "5. Policies",
+        "subtab": "Consent Forms",
+        "headings": [
+          "Consent Forms",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "6. Education Dept.",
+        "subtab": "New Admitted Student",
+        "headings": [
+          "New Admitted Student",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "6. Education Dept.",
+        "subtab": "Withdrawal Student",
+        "headings": [
+          "Withdrawal Student",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "6. Education Dept.",
+        "subtab": "Transfer Request Form",
+        "headings": [
+          "Transfer Request Form",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "7. My Requests",
+        "subtab": "All Requests",
+        "headings": [
+          "All Requests",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "7. My Requests",
+        "subtab": "Transportation Change",
+        "headings": [
+          "Transportation Change",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "7. My Requests",
+        "subtab": "Fee Adjustment",
+        "headings": [
+          "Fee Adjustment",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "7. My Requests",
+        "subtab": "Uniform Change",
+        "headings": [
+          "Uniform Change",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "7. My Requests",
+        "subtab": "Withdrawal",
+        "headings": [
+          "Withdrawal",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "7. My Requests",
+        "subtab": "Address Update",
+        "headings": [
+          "Address Update",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "7. My Requests",
+        "subtab": "Phone / Email Update",
+        "headings": [
+          "Phone / Email Update",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "7. My Requests",
+        "subtab": "Other",
+        "headings": [
+          "Other",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "7. My Requests",
+        "subtab": "Gate Pass",
+        "headings": [
+          "Gate Pass",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "8. Pre-Admission",
+        "headings": [
+          "Enquiry Stages",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "employees",
+    "title": "Ms. H. Sandhu · Employee code 1042",
+    "states": [
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Employee Detail",
+        "headings": [
+          "Employee Detail",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Educational Documents",
+        "headings": [
+          "Educational Documents",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Required Documents",
+        "headings": [
+          "Required Documents",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Attendance & Leave",
+        "headings": [
+          "Attendance & Leave",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "1. Personal Info",
+        "subtab": "Expiry Alerts & Notes",
+        "headings": [
+          "Expiry Alerts & Notes",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "2. Job Description",
+        "subtab": "Duties & Responsibilities",
+        "headings": [
+          "Duties & Responsibilities",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "2. Job Description",
+        "subtab": "Schedule",
+        "headings": [
+          "Schedule",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "2. Job Description",
+        "subtab": "Group Assigned",
+        "headings": [
+          "Group Assigned",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "2. Job Description",
+        "subtab": "Timetable",
+        "headings": [
+          "Timetable",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "2. Job Description",
+        "subtab": "Substitute Duties",
+        "headings": [
+          "Substitute Duties",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "3. Duties & Assignments",
+        "headings": [
+          "Duties & Assignments",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Timesheet",
+        "subtab": "Punch In / Punch Out",
+        "headings": [
+          "Punch In / Punch Out",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Timesheet",
+        "subtab": "Timesheet Form",
+        "headings": [
+          "Timesheet Form",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Timesheet",
+        "subtab": "Weekly Timesheet",
+        "headings": [
+          "Weekly Timesheet",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Timesheet",
+        "subtab": "Monthly Report",
+        "headings": [
+          "Monthly Report",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "4. Timesheet",
+        "subtab": "Shift Timings",
+        "headings": [
+          "Shift Timings",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "5. My Observations",
+        "headings": [
+          "My Observations",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "6. My Calendar",
+        "headings": [
+          "My Calendar",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "7. Training Module",
+        "headings": [
+          "Training Module",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "8. HR Portal",
+        "subtab": "All 12 Steps",
+        "headings": [
+          "All 12 Steps",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "8. HR Portal",
+        "subtab": "1–3 Application & Interview",
+        "headings": [
+          "1–3 Application & Interview",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "8. HR Portal",
+        "subtab": "4–5 Offer & Confirmation",
+        "headings": [
+          "4–5 Offer & Confirmation",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "8. HR Portal",
+        "subtab": "6 Contract (HR only)",
+        "headings": [
+          "6 Contract (HR only)",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "8. HR Portal",
+        "subtab": "7–12 Employee File",
+        "headings": [
+          "7–12 Employee File",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "8. HR Portal",
+        "subtab": "Send Letter / Document",
+        "headings": [
+          "Send Letter / Document",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "9. My Requests",
+        "headings": [
+          "My Requests",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "10. My Appointments",
+        "headings": [
+          "My Appointments",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "11. Issued Items",
+        "headings": [
+          "Issued Items",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "12. My Tasks",
+        "headings": [
+          "My Tasks",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "attendance",
+    "title": "Attendance · Grade 3-B",
+    "states": [
+      {
+        "tab": "",
+        "headings": [
+          "Monthly reports",
+          "Leave, gate passes and holidays",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Student",
+          "Bus this morning",
+          "Note",
+          "Class register",
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": [
+          "Verify register",
+          "Present",
+          "Absent",
+          "Late",
+          "Present",
+          "Absent",
+          "Late",
+          "Present",
+          "Absent",
+          "Late",
+          "Present",
+          "Absent",
+          "Late",
+          "Present",
+          "Absent",
+          "Late",
+          "Present",
+          "Absent",
+          "Late",
+          "Present",
+          "Absent",
+          "Late",
+          "Present",
+          "Absent",
+          "Late",
+          "View November",
+          "Print bus lists"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "curriculum",
+    "title": "Curriculum",
+    "states": [
+      {
+        "tab": "Curriculum home",
+        "headings": [
+          "Curriculum coverage",
+          "Grade 5 · Math"
+        ],
+        "fields": [],
+        "columns": [
+          "",
+          "Math",
+          "ELA",
+          "Science",
+          "Social",
+          "Punjabi",
+          "PE"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Courses",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Course",
+          "Grade",
+          "Units",
+          "Outcomes",
+          "Teachers",
+          "Year plan"
+        ],
+        "actions": [
+          "Add course",
+          "Import Manitoba outcomes",
+          "Copy plan from last session"
+        ]
+      },
+      {
+        "tab": "Assign & Review 3",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Verify",
+          "Return",
+          "Verify",
+          "Return",
+          "Verify",
+          "Return"
+        ]
+      },
+      {
+        "tab": "Monitoring",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Class",
+          "Subject",
+          "Planned by now",
+          "Taught",
+          "Gap",
+          "Action"
+        ],
+        "actions": [
+          "Message teacher",
+          "Message teacher"
+        ]
+      },
+      {
+        "tab": "Students & groups",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Group",
+          "Class",
+          "Students",
+          "Purpose",
+          "Led by",
+          "Review date"
+        ],
+        "actions": [
+          "New group"
+        ]
+      },
+      {
+        "tab": "Assess",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Assessment",
+          "Class",
+          "Linked outcomes",
+          "Date",
+          "Marks entered",
+          "Status"
+        ],
+        "actions": [
+          "New assessment",
+          "Rubric library"
+        ]
+      },
+      {
+        "tab": "Results",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Class",
+          "Subject",
+          "At or above threshold",
+          "Below",
+          "Not assessed"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Reports",
+        "headings": [
+          "Reports"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Resource Hub",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Resource",
+          "For",
+          "Shared with",
+          "Shared on",
+          "By"
+        ],
+        "actions": [
+          "Upload resource",
+          "Send to parents"
+        ]
+      },
+      {
+        "tab": "Library",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Title",
+          "Type",
+          "Copies",
+          "Issued",
+          "Due back"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Settings",
+        "headings": [
+          "Curriculum settings"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Audit log",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "When",
+          "Who",
+          "What"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "academics",
+    "title": "Academics",
+    "states": [
+      {
+        "tab": "Classes",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Class",
+          "Class teacher",
+          "Students",
+          "Register today",
+          "Timetable",
+          "Report cards"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Report cards",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Class",
+          "Marks entered",
+          "Comments drafted",
+          "Coordinator review",
+          "Principal approval",
+          "Publish"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Observations & PTM",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Class",
+          "Observations this term",
+          "Shared with parents",
+          "PTM 1 attended",
+          "PTM 2"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Promotion",
+        "headings": [
+          "Year-end promotion · preview for June"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Houses and roll numbers",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "House",
+          "Colour",
+          "Students",
+          "House teacher",
+          "Points this term"
+        ],
+        "actions": [
+          "Assign houses to new students",
+          "Balance houses",
+          "Assign roll numbers by class"
+        ]
+      },
+      {
+        "tab": "Certificates",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Certificate",
+          "Design",
+          "Printed this session",
+          "Last printed"
+        ],
+        "actions": [
+          "Design a certificate",
+          "Print for a class",
+          "Printed certificates report"
+        ]
+      },
+      {
+        "tab": "Observation setup",
+        "headings": [
+          "Observation categories",
+          "Bulk observation"
+        ],
+        "fields": [],
+        "columns": [
+          "Category",
+          "Shown to parents by default",
+          "Used this term"
+        ],
+        "actions": [
+          "Start a bulk observation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "timetable",
+    "title": "Timetable and duty schedule",
+    "states": [
+      {
+        "tab": "Class timetable",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Mon 8:30",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Tue 8:30",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Wed 8:30",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Thu 8:30",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Fri 8:30",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Mon 9:20",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Tue 9:20",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Wed 9:20",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Thu 9:20",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Fri 9:20",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Mon 10:25",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Tue 10:25",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Wed 10:25",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Thu 10:25",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Fri 10:25",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Mon 11:15",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Tue 11:15",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Wed 11:15",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Thu 11:15",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Fri 11:15",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Mon 12:45",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Tue 12:45",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Wed 12:45",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Thu 12:45",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Fri 12:45",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Mon 1:35",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Tue 1:35",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Wed 1:35",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Thu 1:35",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Fri 1:35",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Mon 2:25",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Tue 2:25",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Wed 2:25",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Thu 2:25",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          },
+          {
+            "label": "Fri 2:25",
+            "type": "select-one",
+            "options": [
+              "ELA",
+              "Mathematics",
+              "Social Studies",
+              "Science",
+              "Punjabi",
+              "French",
+              "Physical Ed.",
+              "Arts",
+              "Library"
+            ]
+          }
+        ],
+        "columns": [
+          "Period",
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri"
+        ],
+        "actions": [
+          "Publish timetable"
+        ]
+      },
+      {
+        "tab": "Employee schedule",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Employee",
+            "type": "select-one",
+            "options": [
+              "Teacher A",
+              "Teacher B",
+              "Teacher C",
+              "Teacher D",
+              "Teacher E"
+            ]
+          }
+        ],
+        "columns": [
+          "Period",
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri"
+        ],
+        "actions": [
+          "Send to employee"
+        ]
+      },
+      {
+        "tab": "Coordinator duty schedule",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Bus arrival Mon",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Bus arrival Tue",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Bus arrival Wed",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Bus arrival Thu",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Bus arrival Fri",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Recess Mon",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Recess Tue",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Recess Wed",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Recess Thu",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Recess Fri",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Lunch Mon",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Lunch Tue",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Lunch Wed",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Lunch Thu",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Lunch Fri",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Parent pickup Mon",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Parent pickup Tue",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Parent pickup Wed",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Parent pickup Thu",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Parent pickup Fri",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Bus departure Mon",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Bus departure Tue",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Bus departure Wed",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Bus departure Thu",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Bus departure Fri",
+            "type": "select-one",
+            "options": [
+              "Unassigned",
+              "Office staff A",
+              "Office staff B",
+              "Teacher assistant A",
+              "Teacher assistant B",
+              "Teacher E",
+              "Custodian A"
+            ]
+          }
+        ],
+        "columns": [
+          "Duty",
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri"
+        ],
+        "actions": [
+          "Publish duties"
+        ]
+      },
+      {
+        "tab": "Substitutes",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Date",
+          "Covering for",
+          "Class or duty",
+          "Time",
+          "Substitute",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Period labels",
+        "headings": [
+          "Period labels",
+          "Which classes use which labels"
+        ],
+        "fields": [],
+        "columns": [
+          "Label",
+          "Time",
+          "Type",
+          "Label set",
+          "Classes"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Whole school and print",
+        "headings": [
+          "Whole school timetable (sample of 4 classes)"
+        ],
+        "fields": [],
+        "columns": [
+          "Period",
+          "K-A",
+          "3-B",
+          "5-A",
+          "6-C"
+        ],
+        "actions": [
+          "Print whole school",
+          "Print by class",
+          "Print by teacher",
+          "Print by room"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "planning",
+    "title": "Classroom planning · 2027-28",
+    "states": [
+      {
+        "tab": "",
+        "headings": [
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Grade 2027-28",
+          "Sections",
+          "Seats",
+          "Moving up",
+          "Accepted admissions",
+          "Projected",
+          "Seats left",
+          "",
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": [
+          "Add a section",
+          "Add a section",
+          "Add a section",
+          "Add a section",
+          "Add a section",
+          "Add a section"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "admissions",
+    "title": "Admissions and withdrawals",
+    "states": [
+      {
+        "tab": "Enquiries",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Stage for Applicant A",
+            "type": "select-one",
+            "options": [
+              "1. Cross check and update transport availability",
+              "2. Application fee collection and send complete form link to parent",
+              "3. Assessment invitation and scheduling",
+              "4. Assessment and review",
+              "5. Admission decision",
+              "6. Registration after acceptance",
+              "7. Final enrolment"
+            ]
+          },
+          {
+            "label": "Stage for Applicant B",
+            "type": "select-one",
+            "options": [
+              "1. Cross check and update transport availability",
+              "2. Application fee collection and send complete form link to parent",
+              "3. Assessment invitation and scheduling",
+              "4. Assessment and review",
+              "5. Admission decision",
+              "6. Registration after acceptance",
+              "7. Final enrolment"
+            ]
+          },
+          {
+            "label": "Stage for Applicant C",
+            "type": "select-one",
+            "options": [
+              "1. Cross check and update transport availability",
+              "2. Application fee collection and send complete form link to parent",
+              "3. Assessment invitation and scheduling",
+              "4. Assessment and review",
+              "5. Admission decision",
+              "6. Registration after acceptance",
+              "7. Final enrolment"
+            ]
+          },
+          {
+            "label": "Stage for Applicant D",
+            "type": "select-one",
+            "options": [
+              "1. Cross check and update transport availability",
+              "2. Application fee collection and send complete form link to parent",
+              "3. Assessment invitation and scheduling",
+              "4. Assessment and review",
+              "5. Admission decision",
+              "6. Registration after acceptance",
+              "7. Final enrolment"
+            ]
+          },
+          {
+            "label": "Stage for Applicant E",
+            "type": "select-one",
+            "options": [
+              "1. Cross check and update transport availability",
+              "2. Application fee collection and send complete form link to parent",
+              "3. Assessment invitation and scheduling",
+              "4. Assessment and review",
+              "5. Admission decision",
+              "6. Registration after acceptance",
+              "7. Final enrolment"
+            ]
+          },
+          {
+            "label": "Stage for Applicant F",
+            "type": "select-one",
+            "options": [
+              "1. Cross check and update transport availability",
+              "2. Application fee collection and send complete form link to parent",
+              "3. Assessment invitation and scheduling",
+              "4. Assessment and review",
+              "5. Admission decision",
+              "6. Registration after acceptance",
+              "7. Final enrolment"
+            ]
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Add enquiry",
+          "Mark contacted",
+          "Admit",
+          "Mark contacted",
+          "Admit",
+          "Admit",
+          "Admit",
+          "Admit",
+          "Admit"
+        ]
+      },
+      {
+        "tab": "Stage setup",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "#",
+          "Stage",
+          "Tasks at this stage",
+          "Owner",
+          "Target time"
+        ],
+        "actions": [
+          "Add enquiry"
+        ]
+      },
+      {
+        "tab": "Withdrawals",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Add enquiry",
+          "Mark step done",
+          "Mark step done",
+          "Mark step done"
+        ]
+      },
+      {
+        "tab": "Procedures",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Procedure",
+          "Steps",
+          "Owner",
+          "Document"
+        ],
+        "actions": [
+          "Add enquiry",
+          "Add procedure",
+          "Upload document"
+        ]
+      },
+      {
+        "tab": "Policies",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Policy",
+          "Signed at",
+          "Signed by this year",
+          "Weekly reminder"
+        ],
+        "actions": [
+          "Add enquiry"
+        ]
+      },
+      {
+        "tab": "Reports",
+        "headings": [
+          "Admission and withdrawal reports"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Add enquiry"
+        ]
+      },
+      {
+        "tab": "Follow-ups and assignment",
+        "headings": [
+          "Assign new enquiries automatically",
+          "Automatic follow-ups"
+        ],
+        "fields": [],
+        "columns": [
+          "Source",
+          "Enquiries go to",
+          "When",
+          "What happens",
+          "To"
+        ],
+        "actions": [
+          "Add enquiry"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hr",
+    "title": "HR department",
+    "states": [
+      {
+        "tab": "Hiring tracker",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Mark step done",
+          "Record road test pass",
+          "Mark step done",
+          "Mark step done"
+        ]
+      },
+      {
+        "tab": "Hiring forms",
+        "headings": [
+          "1 · Invite for interview",
+          "2 · Interview notes",
+          "3 · Demonstration or road test",
+          "4 · Offer"
+        ],
+        "fields": [
+          {
+            "label": "CandidateCandidate A · Teacher · Grade 4Candidate B · Bus driverCandidate C · Office assistantCandidate D · Teacher assistant",
+            "type": "select-one",
+            "options": [
+              "Candidate A · Teacher · Grade 4",
+              "Candidate B · Bus driver",
+              "Candidate C · Office assistant",
+              "Candidate D · Teacher assistant"
+            ]
+          },
+          {
+            "label": "Date",
+            "type": "date"
+          },
+          {
+            "label": "Time",
+            "type": "time"
+          },
+          {
+            "label": "FormatIn personVideoPhone",
+            "type": "select-one",
+            "options": [
+              "In person",
+              "Video",
+              "Phone"
+            ]
+          },
+          {
+            "label": "Interview panel",
+            "type": "text"
+          },
+          {
+            "label": "Interview taken by",
+            "type": "text"
+          },
+          {
+            "label": "DecisionAcceptedNot acceptedOn hold",
+            "type": "select-one",
+            "options": [
+              "Accepted",
+              "Not accepted",
+              "On hold"
+            ]
+          },
+          {
+            "label": "Notes",
+            "type": "textarea"
+          },
+          {
+            "label": "TypeDemonstration lessonRoad testSkills test (office)Not needed",
+            "type": "select-one",
+            "options": [
+              "Demonstration lesson",
+              "Road test",
+              "Skills test (office)",
+              "Not needed"
+            ]
+          },
+          {
+            "label": "Date",
+            "type": "date"
+          },
+          {
+            "label": "Observed or tested by",
+            "type": "text"
+          },
+          {
+            "label": "Class, or licence class and bus",
+            "type": "text"
+          },
+          {
+            "label": "ResultPassFailNot done yet",
+            "type": "select-one",
+            "options": [
+              "Pass",
+              "Fail",
+              "Not done yet"
+            ]
+          },
+          {
+            "label": "Offer typeJob offerVolunteer position",
+            "type": "select-one",
+            "options": [
+              "Job offer",
+              "Volunteer position"
+            ]
+          },
+          {
+            "label": "Position",
+            "type": "text"
+          },
+          {
+            "label": "TypeFull-timePart-timeCasualTerm (fixed dates)",
+            "type": "select-one",
+            "options": [
+              "Full-time",
+              "Part-time",
+              "Casual",
+              "Term (fixed dates)"
+            ]
+          },
+          {
+            "label": "From date",
+            "type": "date"
+          },
+          {
+            "label": "To date",
+            "type": "date"
+          },
+          {
+            "label": "Reply by",
+            "type": "date"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Send invitation",
+          "Save notes",
+          "Save result",
+          "Send offer"
+        ]
+      },
+      {
+        "tab": "Staff directory",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Employee",
+          "Department",
+          "Position",
+          "Type",
+          "Today",
+          "Documents"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Leave and timesheets",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Employee",
+          "Request",
+          "Dates",
+          "Status",
+          "Effect"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Documents and training",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Item",
+          "Who",
+          "Due",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Volunteers and substitute pool",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Person",
+          "Type",
+          "Checks on file",
+          "Available",
+          "Last here"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "setup",
+    "title": "Basic setup",
+    "states": [
+      {
+        "tab": "Basic setup",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Copy from 2025-26",
+          "Manage sessions3Add academic years or edit existing ones.",
+          "Manage departments5Add departments or edit existing ones, e.g. Sports, Academics.",
+          "Manage designations9Add designations or edit existing ones, e.g. Principal, Sports Coordinator.",
+          "Manage roles13Add roles and set what a user with this role can use in the portal.",
+          "Manage staff4Add staff members or edit existing ones.",
+          "Manage classesSections, capacity and class teachers.",
+          "Manage subjects7Subject codes, classes and exam rules.",
+          "Configuration manager5 onSet the portal to the school's rules, e.g. show marks to parents, show attendance in report card.",
+          "Medical module setup4 onSet what medical information is recorded for students.",
+          "Message inbox setup5Set which users each role can message through the application.",
+          "Appointment setup4Control who appears in the list for parents to fix an appointment.",
+          "Teacher–subject mapping4Who teaches each subject, per class.",
+          "Leave setup3Set which employees can apply for leave and who approves it.",
+          "Student leave setup4Set who approves online student leave applications.",
+          "Manage tax3Add tax slabs or edit existing ones.",
+          "Manage dashboard permissions6Choose which roles can see each dashboard."
+        ]
+      },
+      {
+        "tab": "Setup checklist",
+        "headings": [
+          "Session 2026-27"
+        ],
+        "fields": [
+          {
+            "label": "Session and terms · 2026-27 · 3 terms · holidays enteredDone",
+            "type": "checkbox"
+          },
+          {
+            "label": "Campuses · L1 Holmes Rd · L2 King EdwardDone",
+            "type": "checkbox"
+          },
+          {
+            "label": "Classes and sections · 38 classesDone",
+            "type": "checkbox"
+          },
+          {
+            "label": "Subjects and courses · Linked to curriculumDone",
+            "type": "checkbox"
+          },
+          {
+            "label": "Departments and positions · 7 departmentsDone",
+            "type": "checkbox"
+          },
+          {
+            "label": "Roles and permissions · 9 roles · per tab and sub-tabDone",
+            "type": "checkbox"
+          },
+          {
+            "label": "Shifts · Office, teaching, driver split, custodialDone",
+            "type": "checkbox"
+          },
+          {
+            "label": "Fee heads and amounts · Tuition, transportation, uniform, booklet, miscDone",
+            "type": "checkbox"
+          },
+          {
+            "label": "Request types and approvers · 7 student types · 5 employee typesTo do",
+            "type": "checkbox"
+          },
+          {
+            "label": "Admission stages · 7 stages with tasks and target timesDone",
+            "type": "checkbox"
+          },
+          {
+            "label": "Message templates · 18 standard messages · 2 languagesTo do",
+            "type": "checkbox"
+          },
+          {
+            "label": "Dashboards by role · Default layout for 9 rolesTo do",
+            "type": "checkbox"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Copy from 2025-26"
+        ]
+      },
+      {
+        "tab": "Classes and sections",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Grade",
+            "type": "text"
+          },
+          {
+            "label": "Section",
+            "type": "text"
+          },
+          {
+            "label": "Class teacherTeacher ATeacher BTeacher FTeacher GTeacher HNot assigned",
+            "type": "select-one",
+            "options": [
+              "Teacher A",
+              "Teacher B",
+              "Teacher F",
+              "Teacher G",
+              "Teacher H",
+              "Not assigned"
+            ]
+          },
+          {
+            "label": "Room",
+            "type": "text"
+          },
+          {
+            "label": "Capacity",
+            "type": "number"
+          }
+        ],
+        "columns": [
+          "Grade",
+          "Section",
+          "Class teacher",
+          "Room",
+          "Capacity",
+          ""
+        ],
+        "actions": [
+          "Copy from 2025-26",
+          "Remove",
+          "Remove",
+          "Remove",
+          "Remove",
+          "Add class"
+        ]
+      },
+      {
+        "tab": "Roles and permissions",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Area",
+          "Parent",
+          "Teacher",
+          "Driver",
+          "Office",
+          "Office admin",
+          "Coordinator",
+          "HR"
+        ],
+        "actions": [
+          "Copy from 2025-26"
+        ]
+      },
+      {
+        "tab": "Misc setup",
+        "headings": [
+          "Lists used across the system"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Copy from 2025-26"
+        ]
+      },
+      {
+        "tab": "Lists and approvals",
+        "headings": [
+          "Lists",
+          "Approval chains"
+        ],
+        "fields": [],
+        "columns": [
+          "List",
+          "What it holds",
+          "Entries",
+          "Approval",
+          "Who approves",
+          "Then"
+        ],
+        "actions": [
+          "Copy from 2025-26"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "requests",
+    "title": "Requests",
+    "states": [
+      {
+        "tab": "",
+        "headings": [
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": [
+          "New request for a parent",
+          "All",
+          "Address & contact",
+          "Pickup & leave",
+          "Transportation",
+          "Fees & uniform",
+          "Concerns",
+          "Approve",
+          "Decline",
+          "Approve",
+          "Decline",
+          "Approve",
+          "Decline",
+          "Approve",
+          "Decline",
+          "Approve",
+          "Decline",
+          "Approve",
+          "Decline",
+          "Approve",
+          "Decline"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inbox",
+    "title": "Messages and calls",
+    "states": [
+      {
+        "tab": "Messages",
+        "headings": [
+          "Mother of Maya P."
+        ],
+        "fields": [
+          {
+            "label": "Reply",
+            "type": "textarea"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "WhatsApp · Mother of Maya P.Good morning, Maya has a dentist appointment…Attendance",
+          "App · Father of Owen M.Can I get the January tuition receipt again?…Fees",
+          "Email · Admission inquiry · new familyWe would like a Grade 1 seat for September. …Admissions",
+          "App · Mother of Arjun S.Yes. Please send it with Arjun and we will e…Uniform",
+          "Contact history",
+          "Create late drop-off form",
+          "Draft with AI",
+          "Translate to Punjabi",
+          "Call instead",
+          "Send reply"
+        ]
+      },
+      {
+        "tab": "Calls",
+        "headings": [
+          "Log a call"
+        ],
+        "fields": [
+          {
+            "label": "Phone number",
+            "type": "text"
+          },
+          {
+            "label": "CallInOutMissed",
+            "type": "select-one",
+            "options": [
+              "In",
+              "Out",
+              "Missed"
+            ]
+          },
+          {
+            "label": "Parent and studentNot linked yetMother of Maya P. · Maya P. · Grade 2-BFather of Owen M. · Owen M. · Grade 4-AFather of Liam T. · Liam T. · Grade 5-A, Ella T. · Grade 1-AMother of Arjun S. · Arjun S. · Grade 3-BMother of Noor A. · Noor A. · Grade 3-B",
+            "type": "select-one",
+            "options": [
+              "Not linked yet",
+              "Mother of Maya P. · Maya P. · Grade 2-B",
+              "Father of Owen M. · Owen M. · Grade 4-A",
+              "Father of Liam T. · Liam T. · Grade 5-A, Ella T. · Grade 1-A",
+              "Mother of Arjun S. · Arjun S. · Grade 3-B",
+              "Mother of Noor A. · Noor A. · Grade 3-B"
+            ]
+          },
+          {
+            "label": "AboutAttendanceEarly pickupFeesTransportationMeeting requestHealthAdmission inquiryOther",
+            "type": "select-one",
+            "options": [
+              "Attendance",
+              "Early pickup",
+              "Fees",
+              "Transportation",
+              "Meeting request",
+              "Health",
+              "Admission inquiry",
+              "Other"
+            ]
+          },
+          {
+            "label": "What was said",
+            "type": "textarea"
+          },
+          {
+            "label": "Send the parent a message with this note",
+            "type": "checkbox"
+          },
+          {
+            "label": "Parent is coming to school · add to expected visitors",
+            "type": "checkbox"
+          }
+        ],
+        "columns": [
+          "Time",
+          "Call",
+          "Caller",
+          "Parent and student",
+          "About",
+          "Note",
+          "Follow-up"
+        ],
+        "actions": [
+          "Print call log",
+          "Father of Owen M.Owen M. · Grade 4-A",
+          "Father of Liam T.Liam T. · Grade 5-A",
+          "Link to parent",
+          "Call back",
+          "Mother of Noor A.Noor A. · Grade 3-B",
+          "Save call"
+        ]
+      },
+      {
+        "tab": "New message",
+        "headings": [],
+        "fields": [
+          {
+            "label": "ToMother of Maya P. · Maya P. · Grade 2-BFather of Owen M. · Owen M. · Grade 4-AFather of Liam T. · Liam T. · Grade 5-A, Ella T. · Grade 1-AMother of Arjun S. · Arjun S. · Grade 3-BMother of Noor A. · Noor A. · Grade 3-B",
+            "type": "select-one",
+            "options": [
+              "Mother of Maya P. · Maya P. · Grade 2-B",
+              "Father of Owen M. · Owen M. · Grade 4-A",
+              "Father of Liam T. · Liam T. · Grade 5-A, Ella T. · Grade 1-A",
+              "Mother of Arjun S. · Arjun S. · Grade 3-B",
+              "Mother of Noor A. · Noor A. · Grade 3-B"
+            ]
+          },
+          {
+            "label": "Send byAppWhatsAppSMSEmail",
+            "type": "select-one",
+            "options": [
+              "App",
+              "WhatsApp",
+              "SMS",
+              "Email"
+            ]
+          },
+          {
+            "label": "Standard messageNonePlease call the officeChild unwell · pick upMeeting reminder",
+            "type": "select-one",
+            "options": [
+              "None",
+              "Please call the office",
+              "Child unwell · pick up",
+              "Meeting reminder"
+            ]
+          },
+          {
+            "label": "Message",
+            "type": "textarea"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Send"
+        ]
+      },
+      {
+        "tab": "Contact history",
+        "headings": [
+          "Mother of Maya P."
+        ],
+        "fields": [
+          {
+            "label": "Parent and student",
+            "type": "select-one",
+            "options": [
+              "Mother of Maya P. · Maya P. · Grade 2-B",
+              "Father of Owen M. · Owen M. · Grade 4-A",
+              "Father of Liam T. · Liam T. · Grade 5-A, Ella T. · Grade 1-A",
+              "Mother of Arjun S. · Arjun S. · Grade 3-B",
+              "Mother of Noor A. · Noor A. · Grade 3-B"
+            ]
+          }
+        ],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "fees",
+    "title": "Accounts",
+    "states": [
+      {
+        "tab": "Setup",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Create fee cycles5How often fees are collected in a session (academic year).",
+          "Create fee heads5Create fee heads before collecting fees, e.g. Tuition Fee, Bus Fee.",
+          "Assign fee head valuesAssign amounts to the fee heads, by grade.",
+          "Fee reminder setup4Set up fee reminders.",
+          "Manage ledgers6Create ledgers."
+        ]
+      },
+      {
+        "tab": "Collection",
+        "headings": [
+          "Collect a payment"
+        ],
+        "fields": [
+          {
+            "label": "FamilyF-0388 · 2 childrenF-0412 · 1 childF-0397 · 3 children",
+            "type": "select-one",
+            "options": [
+              "F-0388 · 2 children",
+              "F-0412 · 1 child",
+              "F-0397 · 3 children"
+            ]
+          },
+          {
+            "label": "Paid byDebit at officeCashChequee-TransferPre-authorized debit",
+            "type": "select-one",
+            "options": [
+              "Debit at office",
+              "Cash",
+              "Cheque",
+              "e-Transfer",
+              "Pre-authorized debit"
+            ]
+          },
+          {
+            "label": "Reference",
+            "type": "text"
+          },
+          {
+            "label": "Tuition, January$520.00",
+            "type": "checkbox"
+          },
+          {
+            "label": "Transportation, January$120.00",
+            "type": "checkbox"
+          }
+        ],
+        "columns": [
+          "Time",
+          "Receipt",
+          "Family",
+          "For",
+          "Amount",
+          "Paid by"
+        ],
+        "actions": [
+          "Day-end summary",
+          "Collect and print receipt"
+        ]
+      },
+      {
+        "tab": "Concessions and fines",
+        "headings": [
+          "Concessions"
+        ],
+        "fields": [
+          {
+            "label": "Concession",
+            "type": "text"
+          },
+          {
+            "label": "Amount",
+            "type": "text"
+          },
+          {
+            "label": "Applies to",
+            "type": "text"
+          },
+          {
+            "label": "Approved by",
+            "type": "text"
+          }
+        ],
+        "columns": [
+          "Concession",
+          "Amount",
+          "Applies to",
+          "Approved by"
+        ],
+        "actions": [
+          "Concessions4Discounts a family can be given. Each one needs approval.",
+          "Fines4Charges added automatically by rule.",
+          "Open adjustments and refunds",
+          "Close",
+          "Add"
+        ]
+      },
+      {
+        "tab": "Family account",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Date",
+          "Item",
+          "From",
+          "Amount",
+          "Status"
+        ],
+        "actions": [
+          "Send statement",
+          "Fee adjustment form",
+          "Tuition receipt"
+        ]
+      },
+      {
+        "tab": "All fees",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Fee",
+          "Applies to",
+          "Amount",
+          "How often",
+          "Collected this session",
+          "Outstanding"
+        ],
+        "actions": [
+          "Collect a payment",
+          "RBC pre-authorized debit file",
+          "Fee due report",
+          "Tax receipts"
+        ]
+      },
+      {
+        "tab": "Adjustments and refunds",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Request",
+          "Family",
+          "Type",
+          "Amount",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Staff accounts",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Item",
+          "Employee",
+          "Amount or detail",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Reports",
+        "headings": [
+          "Accounts reports"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Receipts and other payments",
+        "headings": [
+          "Recent activity"
+        ],
+        "fields": [],
+        "columns": [
+          "Screen",
+          "What it does",
+          "Receipt",
+          "Family",
+          "Amount",
+          "Action",
+          "By",
+          "Reason"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Expenses and budget",
+        "headings": [
+          "Vendor bills",
+          "Budget against actual"
+        ],
+        "fields": [],
+        "columns": [
+          "Bill",
+          "Vendor",
+          "For",
+          "Matched to",
+          "Amount",
+          "Status",
+          "Budget line",
+          "Budget used",
+          "Note"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "buses",
+    "title": "Transportation",
+    "states": [
+      {
+        "tab": "Overview",
+        "headings": [
+          "Live buses",
+          "Fleet",
+          "One-tap messages"
+        ],
+        "fields": [],
+        "columns": [
+          "Bus",
+          "Driver",
+          "Status",
+          "Next due"
+        ],
+        "actions": [
+          "Add a route",
+          "Assign spare bus to Route 7",
+          "Bus is late",
+          "Bus cancelled",
+          "Spare bus coming",
+          "Pickup time changed"
+        ]
+      },
+      {
+        "tab": "Routes",
+        "headings": [
+          "Create a route",
+          "Routes",
+          "Route 4 · morning · Bus 4"
+        ],
+        "fields": [
+          {
+            "label": "Route name",
+            "type": "text"
+          },
+          {
+            "label": "RunMorning and afternoonMorningAfternoon",
+            "type": "select-one",
+            "options": [
+              "Morning and afternoon",
+              "Morning",
+              "Afternoon"
+            ]
+          },
+          {
+            "label": "BusBus 14 (spare)Bus 15 (spare)",
+            "type": "select-one",
+            "options": [
+              "Bus 14 (spare)",
+              "Bus 15 (spare)"
+            ]
+          },
+          {
+            "label": "DriverSpare driver ASpare driver BNot assigned",
+            "type": "select-one",
+            "options": [
+              "Spare driver A",
+              "Spare driver B",
+              "Not assigned"
+            ]
+          },
+          {
+            "label": "Arrive at school",
+            "type": "time"
+          },
+          {
+            "label": "Student to add",
+            "type": "select-one",
+            "options": [
+              "Simran K. (new rider)",
+              "New student, Grade 1",
+              "New student, Grade 6"
+            ]
+          }
+        ],
+        "columns": [
+          "Route",
+          "Run",
+          "Bus",
+          "Driver",
+          "Stops and riders",
+          "Arrives"
+        ],
+        "actions": [
+          "Add a route",
+          "Assign spare bus to Route 7",
+          "Create route",
+          "Remove",
+          "Remove",
+          "Remove",
+          "Remove",
+          "Remove",
+          "Remove",
+          "Remove",
+          "Remove",
+          "Add to route"
+        ]
+      },
+      {
+        "tab": "Attendance",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Add a route",
+          "Assign spare bus to Route 7",
+          "Morning pick-up",
+          "Evening drop-off",
+          "Print list",
+          "Close run",
+          "Arjun S.",
+          "Boarded",
+          "No-show",
+          "Jasleen B.",
+          "Boarded",
+          "No-show",
+          "Liam T.",
+          "Boarded",
+          "No-show",
+          "Owen M.",
+          "Boarded",
+          "No-show",
+          "Noor A.",
+          "Boarded",
+          "No-show",
+          "Ethan R.",
+          "Maya P."
+        ]
+      },
+      {
+        "tab": "Fleet, GPS and radios",
+        "headings": [
+          "Radios and numbers (sample)"
+        ],
+        "fields": [],
+        "columns": [
+          "Bus",
+          "Plate",
+          "Seats",
+          "Driver",
+          "Route",
+          "GPS tracker",
+          "Radio",
+          "Status",
+          "Who",
+          "Radio call sign",
+          "Phone"
+        ],
+        "actions": [
+          "Add a route",
+          "Assign spare bus to Route 7",
+          "Add a bus",
+          "Add a GPS tracker",
+          "Add a radio or number",
+          "Add other equipment"
+        ]
+      },
+      {
+        "tab": "Drivers",
+        "headings": [
+          "Regular drivers",
+          "Spare drivers"
+        ],
+        "fields": [],
+        "columns": [
+          "Driver",
+          "Bus · route",
+          "Licence class",
+          "Licence expiry",
+          "Driver abstract",
+          "First Aid",
+          "Today",
+          "Spare driver",
+          "Licence class",
+          "Available",
+          "Last drove",
+          "Routes known"
+        ],
+        "actions": [
+          "Add a route",
+          "Assign spare bus to Route 7",
+          "Add a driver"
+        ]
+      },
+      {
+        "tab": "Logs and repairs",
+        "headings": [
+          "Bus repairs log",
+          "Spare bus log",
+          "Spare driver log",
+          "Fuel log"
+        ],
+        "fields": [
+          {
+            "label": "BusBus 1Bus 4Bus 7Bus 9Bus 11Bus 14",
+            "type": "select-one",
+            "options": [
+              "Bus 1",
+              "Bus 4",
+              "Bus 7",
+              "Bus 9",
+              "Bus 11",
+              "Bus 14"
+            ]
+          },
+          {
+            "label": "Problem",
+            "type": "text"
+          },
+          {
+            "label": "What needs to be done",
+            "type": "text"
+          },
+          {
+            "label": "Due date",
+            "type": "date"
+          },
+          {
+            "label": "Safety item?NoYes: bus cannot run",
+            "type": "select-one",
+            "options": [
+              "No",
+              "Yes: bus cannot run"
+            ]
+          }
+        ],
+        "columns": [
+          "Bus",
+          "Reported",
+          "Problem",
+          "What needs to be done",
+          "By",
+          "Due",
+          "Status",
+          "",
+          "Date",
+          "Spare bus",
+          "Replaced",
+          "Route",
+          "Reason",
+          "Parents told",
+          "Returned",
+          "Date",
+          "Spare driver",
+          "Covering for",
+          "Route",
+          "Reason",
+          "Hours",
+          "Date",
+          "Bus",
+          "Litres",
+          "Odometer",
+          "Filled by",
+          "Receipt"
+        ],
+        "actions": [
+          "Add a route",
+          "Assign spare bus to Route 7",
+          "Mark done",
+          "Mark done",
+          "Add repair"
+        ]
+      },
+      {
+        "tab": "Forms",
+        "headings": [
+          "Post-trip inspection · Bus 4",
+          "Fuel form"
+        ],
+        "fields": [
+          {
+            "label": "Walked to the back: no child on board",
+            "type": "checkbox"
+          },
+          {
+            "label": "No lost items",
+            "type": "checkbox"
+          },
+          {
+            "label": "No new damage",
+            "type": "checkbox"
+          },
+          {
+            "label": "Windows and doors closed",
+            "type": "checkbox"
+          },
+          {
+            "label": "Bus cleaned",
+            "type": "checkbox"
+          },
+          {
+            "label": "Fuel above half",
+            "type": "checkbox"
+          },
+          {
+            "label": "Notes",
+            "type": "textarea"
+          },
+          {
+            "label": "BusBus 4Bus 7Bus 9",
+            "type": "select-one",
+            "options": [
+              "Bus 4",
+              "Bus 7",
+              "Bus 9"
+            ]
+          },
+          {
+            "label": "Litres",
+            "type": "number"
+          },
+          {
+            "label": "Odometer",
+            "type": "number"
+          },
+          {
+            "label": "Cost ($)",
+            "type": "number"
+          },
+          {
+            "label": "Receipt",
+            "type": "file"
+          }
+        ],
+        "columns": [
+          "Form",
+          "Filled by",
+          "When",
+          "Goes to",
+          "Connected to"
+        ],
+        "actions": [
+          "Add a route",
+          "Assign spare bus to Route 7",
+          "Submit",
+          "Submit"
+        ]
+      },
+      {
+        "tab": "Safety and date alerts",
+        "headings": [
+          "Alert rules"
+        ],
+        "fields": [],
+        "columns": [
+          "Item",
+          "Bus or driver",
+          "Date",
+          "Days left",
+          "Alert sent to"
+        ],
+        "actions": [
+          "Add a route",
+          "Assign spare bus to Route 7"
+        ]
+      },
+      {
+        "tab": "Driver training",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Module",
+          "Drivers completed",
+          "Overdue",
+          "Document"
+        ],
+        "actions": [
+          "Add a route",
+          "Assign spare bus to Route 7"
+        ]
+      },
+      {
+        "tab": "Stops and fees",
+        "headings": [
+          "Stop master",
+          "Transportation fee by zone",
+          "Riders by fee cycle"
+        ],
+        "fields": [],
+        "columns": [
+          "Stop",
+          "Locality",
+          "Zone",
+          "Routes using it",
+          "Riders",
+          "Zone",
+          "Distance from school",
+          "Fee each month",
+          "Student",
+          "Sep–Dec",
+          "Jan–Mar",
+          "Apr–Jun"
+        ],
+        "actions": [
+          "Add a route",
+          "Assign spare bus to Route 7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "front-desk",
+    "title": "Visitors and outsiders",
+    "states": [
+      {
+        "tab": "Visitor log",
+        "headings": [],
+        "fields": [
+          {
+            "label": "ShowTodayLast 7 days",
+            "type": "select-one",
+            "options": [
+              "Today",
+              "Last 7 days"
+            ]
+          },
+          {
+            "label": "Visitor typeAll typesParentCalled by schoolAdmission visitOutsiderContractorCourier",
+            "type": "select-one",
+            "options": [
+              "All types",
+              "Parent",
+              "Called by school",
+              "Admission visit",
+              "Outsider",
+              "Contractor",
+              "Courier"
+            ]
+          },
+          {
+            "label": "Keyword",
+            "type": "text"
+          }
+        ],
+        "columns": [
+          "Pass",
+          "Visitor",
+          "Type",
+          "Parent and student",
+          "Purpose",
+          "To meet",
+          "In",
+          "Out"
+        ],
+        "actions": [
+          "Sign out",
+          "Sign out",
+          "Add visitor",
+          "Print log"
+        ]
+      },
+      {
+        "tab": "Add visitor",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Visitor type *ParentCalled by schoolAdmission visitOutsiderContractorCourier",
+            "type": "select-one",
+            "options": [
+              "Parent",
+              "Called by school",
+              "Admission visit",
+              "Outsider",
+              "Contractor",
+              "Courier"
+            ]
+          },
+          {
+            "label": "Search by mobile no.",
+            "type": "text"
+          },
+          {
+            "label": "Pass number *",
+            "type": "text"
+          },
+          {
+            "label": "Full name *",
+            "type": "text"
+          },
+          {
+            "label": "Mobile no. *",
+            "type": "text"
+          },
+          {
+            "label": "Email",
+            "type": "email"
+          },
+          {
+            "label": "Vehicle number",
+            "type": "text"
+          },
+          {
+            "label": "Linked studentNone",
+            "type": "select-one",
+            "options": [
+              "None"
+            ]
+          },
+          {
+            "label": "Purpose *SelectMeetingEarly pickupLate drop-offFees or accountsAdmission visitDeliveryRepair or maintenanceOther",
+            "type": "select-one",
+            "options": [
+              "Select",
+              "Meeting",
+              "Early pickup",
+              "Late drop-off",
+              "Fees or accounts",
+              "Admission visit",
+              "Delivery",
+              "Repair or maintenance",
+              "Other"
+            ]
+          },
+          {
+            "label": "To meet *SelectClass teacherPrincipalOfficeAccountsAdmission coordinatorTransportation officeMaintenance",
+            "type": "select-one",
+            "options": [
+              "Select",
+              "Class teacher",
+              "Principal",
+              "Office",
+              "Accounts",
+              "Admission coordinator",
+              "Transportation office",
+              "Maintenance"
+            ]
+          },
+          {
+            "label": "Name of the person to meet",
+            "type": "text"
+          },
+          {
+            "label": "Photo ID checked",
+            "type": "checkbox"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Take photo",
+          "Sign in and print pass"
+        ]
+      },
+      {
+        "tab": "Scheduled appointments (2)",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Father of Liam T.Liam T. · Grade 5-A",
+          "Sign in",
+          "Father of Owen M.Owen M. · Grade 4-A",
+          "Sign in"
+        ]
+      },
+      {
+        "tab": "Parcels",
+        "headings": [],
+        "fields": [
+          {
+            "label": "From",
+            "type": "text"
+          },
+          {
+            "label": "For",
+            "type": "text"
+          },
+          {
+            "label": "What",
+            "type": "text"
+          }
+        ],
+        "columns": [
+          "When",
+          "From",
+          "For",
+          "What",
+          "Status"
+        ],
+        "actions": [
+          "Notify recipient",
+          "Log parcel"
+        ]
+      },
+      {
+        "tab": "Gate passes",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Pass",
+          "Student",
+          "Leaving with",
+          "Time out",
+          "Reason",
+          "Checks",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Lost and found",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Item",
+          "Found",
+          "Where",
+          "Name on item",
+          "Status"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "maintenance",
+    "title": "Maintenance & keys",
+    "states": [
+      {
+        "tab": "",
+        "headings": [
+          "Work orders",
+          "Vendor directory",
+          "Key register",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Trade",
+          "Vendor",
+          "Phone",
+          "Key",
+          "Opens",
+          "Held by",
+          "Issued",
+          "Status",
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": [
+          "Report a problem"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exams",
+    "title": "Examinations",
+    "states": [
+      {
+        "tab": "Exam schedule",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Exam",
+          "Classes",
+          "Dates",
+          "Rooms",
+          "Invigilators",
+          "Status"
+        ],
+        "actions": [
+          "New exam",
+          "Seating plan",
+          "Send schedule to parents"
+        ]
+      },
+      {
+        "tab": "Marks entry",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Class",
+          "Subject",
+          "Entered",
+          "Missing",
+          "Deadline"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Results and publishing",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Publish to parents"
+        ]
+      },
+      {
+        "tab": "Accommodations",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Student",
+          "Class",
+          "Accommodation",
+          "Applies to",
+          "Approved by"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Test setup",
+        "headings": [
+          "Other test settings"
+        ],
+        "fields": [],
+        "columns": [
+          "Level",
+          "Example",
+          "Weight in the term",
+          "Linked to",
+          "Setting",
+          "Value"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Report card setup",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Item",
+          "What it is",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Marks change history",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "When",
+          "Student",
+          "Test",
+          "From",
+          "To",
+          "Changed by",
+          "Reason"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "broadcast",
+    "title": "Circulars, polls and groups",
+    "states": [
+      {
+        "tab": "Compose",
+        "headings": [
+          "Preview"
+        ],
+        "fields": [
+          {
+            "label": "TypeMessageCircular (to be initialled)PollWeb page (HTML)Fillable formPolicy to sign",
+            "type": "select-one",
+            "options": [
+              "Message",
+              "Circular (to be initialled)",
+              "Poll",
+              "Web page (HTML)",
+              "Fillable form",
+              "Policy to sign"
+            ]
+          },
+          {
+            "label": "Send toParentsStudentsStaffParents and staff",
+            "type": "select-one",
+            "options": [
+              "Parents",
+              "Students",
+              "Staff",
+              "Parents and staff"
+            ]
+          },
+          {
+            "label": "TemplateBlankCircular: event noticeMessage: bus changePoll: yes or noForm: permission slip",
+            "type": "select-one",
+            "options": [
+              "Blank",
+              "Circular: event notice",
+              "Message: bus change",
+              "Poll: yes or no",
+              "Form: permission slip"
+            ]
+          },
+          {
+            "label": "Kindergarten",
+            "type": "checkbox"
+          },
+          {
+            "label": "Grades 1–3",
+            "type": "checkbox"
+          },
+          {
+            "label": "Grades 4–6",
+            "type": "checkbox"
+          },
+          {
+            "label": "Grades 7–9",
+            "type": "checkbox"
+          },
+          {
+            "label": "Basketball",
+            "type": "checkbox"
+          },
+          {
+            "label": "Soccer",
+            "type": "checkbox"
+          },
+          {
+            "label": "Dance",
+            "type": "checkbox"
+          },
+          {
+            "label": "Music",
+            "type": "checkbox"
+          },
+          {
+            "label": "Homework club",
+            "type": "checkbox"
+          },
+          {
+            "label": "After-school program",
+            "type": "checkbox"
+          },
+          {
+            "label": "Bus 4 riders",
+            "type": "checkbox"
+          },
+          {
+            "label": "App",
+            "type": "checkbox"
+          },
+          {
+            "label": "Email",
+            "type": "checkbox"
+          },
+          {
+            "label": "SMS",
+            "type": "checkbox"
+          },
+          {
+            "label": "WhatsApp",
+            "type": "checkbox"
+          },
+          {
+            "label": "Content",
+            "type": "textarea"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Attach file",
+          "Send"
+        ]
+      },
+      {
+        "tab": "Sent and tracking",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Title",
+          "Type",
+          "Sent to",
+          "Date",
+          "Seen by",
+          "Initialled by",
+          "Signed or answered"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Groups and tags",
+        "headings": [
+          "Student tags",
+          "Tagged students (sample)"
+        ],
+        "fields": [
+          {
+            "label": "New tag",
+            "type": "text"
+          }
+        ],
+        "columns": [
+          "Student",
+          "Class",
+          "Tags"
+        ],
+        "actions": [
+          "Add tag"
+        ]
+      },
+      {
+        "tab": "Templates",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Template",
+          "Type",
+          "Languages",
+          "Last used"
+        ],
+        "actions": [
+          "New template",
+          "Upload HTML template"
+        ]
+      },
+      {
+        "tab": "Polls",
+        "headings": [
+          "Will your child attend the winter concert? · 812 families · closes Dec 11"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Remind families with no answer"
+        ]
+      },
+      {
+        "tab": "Schedule and approval",
+        "headings": [
+          "Rules"
+        ],
+        "fields": [],
+        "columns": [
+          "Message",
+          "From",
+          "To",
+          "Send time",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Greetings",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Greeting",
+          "Shown",
+          "To",
+          "Status"
+        ],
+        "actions": [
+          "New greeting"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "forms",
+    "title": "Forms and request setup",
+    "states": [
+      {
+        "tab": "Requests by sender",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "From",
+          "To",
+          "Request",
+          "Received",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Form builder",
+        "headings": [
+          "Concern form"
+        ],
+        "fields": [
+          {
+            "label": "Form name",
+            "type": "text"
+          },
+          {
+            "label": "Who can submitParentsStudentsStaffOutsiders (public link)Anyone",
+            "type": "select-one",
+            "options": [
+              "Parents",
+              "Students",
+              "Staff",
+              "Outsiders (public link)",
+              "Anyone"
+            ]
+          },
+          {
+            "label": "Goes toOfficeClass teacherCoordinatorAccountsTransportation officeHRPrincipal",
+            "type": "select-one",
+            "options": [
+              "Office",
+              "Class teacher",
+              "Coordinator",
+              "Accounts",
+              "Transportation office",
+              "HR",
+              "Principal"
+            ]
+          },
+          {
+            "label": "StepsReceived → Review → Approve → CompleteReceived → Complete",
+            "type": "select-one",
+            "options": [
+              "Received → Review → Approve → Complete",
+              "Received → Complete"
+            ]
+          },
+          {
+            "label": "New field",
+            "type": "text"
+          },
+          {
+            "label": "TypeRoomDateTimeForBooked byMultipurpose hallDec 189:00–12:00Winter concertOffice adminGymDec 103:30–5:00Basketball practiceTeacher ELibraryDec 91:00–2:00Grade 3 reading buddiesTeacher A",
+            "type": "select-one",
+            "options": []
+          },
+          {
+            "label": "Student name",
+            "type": "text"
+          },
+          {
+            "label": "ClassChoose",
+            "type": "select-one",
+            "options": [
+              "Choose"
+            ]
+          },
+          {
+            "label": "What is your concern about?Choose",
+            "type": "select-one",
+            "options": [
+              "Choose"
+            ]
+          },
+          {
+            "label": "Details",
+            "type": "textarea"
+          },
+          {
+            "label": "Attach a file",
+            "type": "file"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Remove",
+          "Remove",
+          "Remove",
+          "Remove",
+          "Remove",
+          "Add field",
+          "Publish form",
+          "Submit"
+        ]
+      },
+      {
+        "tab": "Form library",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Form",
+          "Submitted by",
+          "Approved by",
+          "On Complete, updates",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Request rules",
+        "headings": [
+          "Rules for every request type"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "calendars",
+    "title": "Calendars",
+    "states": [
+      {
+        "tab": "",
+        "headings": [
+          "December 2026",
+          "Alerts for this calendar",
+          "Coming up",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [
+          {
+            "label": "CalendarOffice calendarTeacher calendarDriver calendarParent calendarStudent calendarCoordinator calendarAdmin calendarEducation office calendar",
+            "type": "select-one",
+            "options": [
+              "Office calendar",
+              "Teacher calendar",
+              "Driver calendar",
+              "Parent calendar",
+              "Student calendar",
+              "Coordinator calendar",
+              "Admin calendar",
+              "Education office calendar"
+            ]
+          },
+          {
+            "label": "1 week before",
+            "type": "checkbox"
+          },
+          {
+            "label": "1 day before",
+            "type": "checkbox"
+          },
+          {
+            "label": "Morning of the event",
+            "type": "checkbox"
+          },
+          {
+            "label": "Deadline missed: tell the administrator",
+            "type": "checkbox"
+          }
+        ],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": [
+          "Add event"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "social",
+    "title": "Social media",
+    "states": [
+      {
+        "tab": "Post calendar",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Date",
+          "Where",
+          "Post",
+          "Status",
+          "Check",
+          ""
+        ],
+        "actions": [
+          "Remove flagged photos",
+          "Approve",
+          "New post"
+        ]
+      },
+      {
+        "tab": "Photo consent check",
+        "headings": [
+          "Before a photo or video is posted"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Accounts and results",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Account",
+          "Followers",
+          "Posts this month",
+          "Reach this month"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Rules",
+        "headings": [
+          "Posting rules"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "training",
+    "title": "Training",
+    "states": [
+      {
+        "tab": "Modules by department",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Department",
+          "Modules",
+          "Documents",
+          "Assigned to",
+          "Example modules"
+        ],
+        "actions": [
+          "New module",
+          "Upload document"
+        ]
+      },
+      {
+        "tab": "Progress report",
+        "headings": [
+          "By staff group",
+          "By employee"
+        ],
+        "fields": [],
+        "columns": [
+          "Group",
+          "Staff",
+          "Modules completed",
+          "Overdue",
+          "Questions open",
+          "Employee",
+          "Department",
+          "Module",
+          "Due",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Documents",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Document",
+          "Department",
+          "Version",
+          "Used in module"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Policies and duties",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Item",
+          "For",
+          "Seen by",
+          "Initialled or signed",
+          "Not done"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Ask how to do something",
+        "headings": [
+          "The AI answers from the training modules"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "logs",
+    "title": "Daily logs",
+    "states": [
+      {
+        "tab": "Today's logs",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Remind now",
+          "Remind now",
+          "Remind now"
+        ]
+      },
+      {
+        "tab": "Fill a log",
+        "headings": [
+          "Bus daily log · Route 4 · today"
+        ],
+        "fields": [
+          {
+            "label": "Odometer start",
+            "type": "number"
+          },
+          {
+            "label": "Odometer end",
+            "type": "number"
+          },
+          {
+            "label": "Fuel added (L)",
+            "type": "number"
+          },
+          {
+            "label": "Lights",
+            "type": "checkbox"
+          },
+          {
+            "label": "Tires",
+            "type": "checkbox"
+          },
+          {
+            "label": "Brakes",
+            "type": "checkbox"
+          },
+          {
+            "label": "Mirrors",
+            "type": "checkbox"
+          },
+          {
+            "label": "First aid kit",
+            "type": "checkbox"
+          },
+          {
+            "label": "Emergency exit",
+            "type": "checkbox"
+          },
+          {
+            "label": "Incidents or repairs needed",
+            "type": "textarea"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Submit log"
+        ]
+      },
+      {
+        "tab": "Create a log",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Log name",
+            "type": "text"
+          },
+          {
+            "label": "Filled byOffice staffClass teachersEach driverCustodiansTeacher assistantsCoordinators",
+            "type": "select-one",
+            "options": [
+              "Office staff",
+              "Class teachers",
+              "Each driver",
+              "Custodians",
+              "Teacher assistants",
+              "Coordinators"
+            ]
+          },
+          {
+            "label": "How oftenEvery school dayEvery runWeekly",
+            "type": "select-one",
+            "options": [
+              "Every school day",
+              "Every run",
+              "Weekly"
+            ]
+          }
+        ],
+        "columns": [
+          "Log",
+          "Filled by",
+          "What it records"
+        ],
+        "actions": [
+          "Create log"
+        ]
+      },
+      {
+        "tab": "Review",
+        "headings": [
+          "What the AI noticed in the logs"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "payroll",
+    "title": "Timesheets and payroll",
+    "states": [
+      {
+        "tab": "Pay run",
+        "headings": [
+          "Pay period 7 · Nov 21 – Dec 4"
+        ],
+        "fields": [],
+        "columns": [
+          "Employee",
+          "Working hours",
+          "Sick hours",
+          "Overtime",
+          "Timesheet"
+        ],
+        "actions": [
+          "Approve all waiting",
+          "Export to payroll"
+        ]
+      },
+      {
+        "tab": "Timesheets",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Employee",
+          "Submitted",
+          "Late punches",
+          "Missed punches",
+          "Differs from punch log",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Pay periods",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Pay period",
+          "Dates",
+          "Timesheets due",
+          "Pay date",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Reports",
+        "headings": [
+          "Payroll reports"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "bulk-upload",
+    "title": "Bulk upload",
+    "states": [
+      {
+        "tab": "",
+        "headings": [
+          "Column matching",
+          "Checks before import",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [
+          {
+            "label": "What are you uploading?Calendar eventsStudent recordsTransportationAccounts recordsCurriculumStudent tagsEmployeesTraining modules",
+            "type": "select-one",
+            "options": [
+              "Calendar events",
+              "Student records",
+              "Transportation",
+              "Accounts records",
+              "Curriculum",
+              "Student tags",
+              "Employees",
+              "Training modules"
+            ]
+          },
+          {
+            "label": "File (CSV)",
+            "type": "file"
+          },
+          {
+            "label": "Field for column 1",
+            "type": "select-one",
+            "options": [
+              "Event date",
+              "Event title",
+              "Calendars",
+              "Alert days before",
+              "Do not import"
+            ]
+          },
+          {
+            "label": "Field for column 2",
+            "type": "select-one",
+            "options": [
+              "Event title",
+              "Event date",
+              "Calendars",
+              "Alert days before",
+              "Do not import"
+            ]
+          },
+          {
+            "label": "Field for column 3",
+            "type": "select-one",
+            "options": [
+              "Calendars",
+              "Event date",
+              "Event title",
+              "Alert days before",
+              "Do not import"
+            ]
+          },
+          {
+            "label": "Field for column 4",
+            "type": "select-one",
+            "options": [
+              "Alert days before",
+              "Event date",
+              "Event title",
+              "Calendars",
+              "Do not import"
+            ]
+          }
+        ],
+        "columns": [
+          "Column in your file",
+          "Goes to",
+          "Match",
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": [
+          "Use a sample file",
+          "Import"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "assistant",
+    "title": "AI oversight",
+    "states": [
+      {
+        "tab": "",
+        "headings": [
+          "Workflow tracker",
+          "Record discrepancies · 13 open",
+          "Ask the assistant",
+          "What the AI may and may not do",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Workflow",
+          "Department",
+          "Open",
+          "On time / stuck",
+          "Oldest stuck item",
+          "Owner",
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": [
+          "All",
+          "Employee",
+          "Student",
+          "Parent",
+          "Outside school",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Assign to owner",
+          "Mark resolved",
+          "Who is leaving early today?",
+          "Draft a late-bus message for Route 7",
+          "Which classes are behind in Science?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "health",
+    "title": "Health and safety",
+    "states": [
+      {
+        "tab": "Incidents and injuries",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Who",
+            "type": "text"
+          },
+          {
+            "label": "TypeInjuryIncidentIllnessNear miss",
+            "type": "select-one",
+            "options": [
+              "Injury",
+              "Incident",
+              "Illness",
+              "Near miss"
+            ]
+          },
+          {
+            "label": "What happened",
+            "type": "text"
+          },
+          {
+            "label": "First aid given",
+            "type": "text"
+          },
+          {
+            "label": "Parent told?YesNot yetNot applicable",
+            "type": "select-one",
+            "options": [
+              "Yes",
+              "Not yet",
+              "Not applicable"
+            ]
+          }
+        ],
+        "columns": [
+          "When",
+          "Who",
+          "Type",
+          "What happened",
+          "First aid",
+          "Parent told",
+          "Follow-up"
+        ],
+        "actions": [
+          "Report"
+        ]
+      },
+      {
+        "tab": "Medication given",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Time",
+          "Student",
+          "Medication",
+          "Dose",
+          "Given by",
+          "Witness",
+          "Parent told"
+        ],
+        "actions": [
+          "Record a dose",
+          "Care plans (14)"
+        ]
+      },
+      {
+        "tab": "Drills",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Drill",
+          "Date",
+          "Result",
+          "Notes"
+        ],
+        "actions": [
+          "Log today's planned drill as done"
+        ]
+      },
+      {
+        "tab": "Emergency plans",
+        "headings": [
+          "Ready for an emergency"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Safety checks",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Check",
+          "Area",
+          "Last done",
+          "Next due",
+          "Status"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "daycare",
+    "title": "Before and after day care",
+    "states": [
+      {
+        "tab": "Today",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "−",
+          "+",
+          "Print attendance sheet",
+          "Sign out",
+          "Sign out",
+          "Sign in",
+          "Sign in",
+          "Sign in",
+          "Sign in"
+        ]
+      },
+      {
+        "tab": "Daily notes to parents",
+        "headings": [],
+        "fields": [
+          {
+            "label": "ChildChild C1Child C2Child C3Child C4Child C5Child C6",
+            "type": "select-one",
+            "options": [
+              "Child C1",
+              "Child C2",
+              "Child C3",
+              "Child C4",
+              "Child C5",
+              "Child C6"
+            ]
+          },
+          {
+            "label": "SnackAte allAte someDid not eat",
+            "type": "select-one",
+            "options": [
+              "Ate all",
+              "Ate some",
+              "Did not eat"
+            ]
+          },
+          {
+            "label": "Activity",
+            "type": "text"
+          },
+          {
+            "label": "HomeworkFinishedStartedNone today",
+            "type": "select-one",
+            "options": [
+              "Finished",
+              "Started",
+              "None today"
+            ]
+          },
+          {
+            "label": "Note",
+            "type": "textarea"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Send note"
+        ]
+      },
+      {
+        "tab": "Enrolment and billing",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Child",
+          "Program",
+          "Days",
+          "Monthly fee",
+          "Account"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Late pickup log",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Date",
+          "Child",
+          "Picked up",
+          "By",
+          "Minutes late",
+          "Fee",
+          "Parent told"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "galleries",
+    "title": "Photo galleries",
+    "states": [
+      {
+        "tab": "Galleries",
+        "headings": [
+          "Winter concert rehearsal",
+          "Basketball tournament",
+          "Grade 3 science projects",
+          "Gurpurab celebration"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Remove flagged and publish"
+        ]
+      },
+      {
+        "tab": "New gallery",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "label": "Share withAll parentsOne classA tag or groupStaff only",
+            "type": "select-one",
+            "options": [
+              "All parents",
+              "One class",
+              "A tag or group",
+              "Staff only"
+            ]
+          },
+          {
+            "label": "Photos",
+            "type": "file"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Create gallery"
+        ]
+      },
+      {
+        "tab": "Rules",
+        "headings": [
+          "Gallery rules"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "library",
+    "title": "Library and inventory",
+    "states": [
+      {
+        "tab": "Books",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Book",
+            "type": "text"
+          },
+          {
+            "label": "Issue to",
+            "type": "text"
+          },
+          {
+            "label": "Due",
+            "type": "date"
+          }
+        ],
+        "columns": [
+          "Book",
+          "Issued to",
+          "Issued",
+          "Due",
+          "",
+          ""
+        ],
+        "actions": [
+          "Return",
+          "Return",
+          "Return",
+          "Issue book"
+        ]
+      },
+      {
+        "tab": "Devices",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Device",
+          "Serial",
+          "Issued to",
+          "Since",
+          "Return by",
+          "Condition"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Uniform stock",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Item",
+          "Sizes in stock",
+          "Low stock",
+          "On order"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Supplies",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Item",
+          "Where",
+          "In stock",
+          "Reorder at",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Purchase orders",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Approve"
+        ]
+      },
+      {
+        "tab": "Catalogue and fines",
+        "headings": [
+          "Book categories",
+          "Late and lost books",
+          "Library rules"
+        ],
+        "fields": [],
+        "columns": [
+          "Category",
+          "Titles",
+          "Copies",
+          "Out now",
+          "Borrower",
+          "Book",
+          "Days late",
+          "Fine",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Stores and receiving",
+        "headings": [
+          "Stores",
+          "Goods received",
+          "Items issued"
+        ],
+        "fields": [],
+        "columns": [
+          "Store",
+          "Kept by",
+          "Categories",
+          "PO",
+          "Vendor",
+          "Ordered",
+          "Received",
+          "Checked by",
+          "Status",
+          "Item",
+          "Issued to",
+          "Quantity",
+          "Date",
+          "By"
+        ],
+        "actions": [
+          "Item report",
+          "Issue report",
+          "Vendors"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "events",
+    "title": "Events, field trips and facility booking",
+    "states": [
+      {
+        "tab": "Events and trips",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Event",
+          "Date",
+          "For",
+          "Permission forms",
+          "Bus",
+          "Status"
+        ],
+        "actions": [
+          "New event"
+        ]
+      },
+      {
+        "tab": "Trip checklist",
+        "headings": [
+          "Grade 5 museum trip · Dec 16"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Facility booking",
+        "headings": [],
+        "fields": [
+          {
+            "label": "RoomMultipurpose hallGymLibraryMeeting room",
+            "type": "select-one",
+            "options": [
+              "Multipurpose hall",
+              "Gym",
+              "Library",
+              "Meeting room"
+            ]
+          },
+          {
+            "label": "DateDec 9Dec 10Dec 18",
+            "type": "select-one",
+            "options": [
+              "Dec 9",
+              "Dec 10",
+              "Dec 18"
+            ]
+          },
+          {
+            "label": "Time9:00–12:001:00–2:003:30–5:00",
+            "type": "select-one",
+            "options": [
+              "9:00–12:00",
+              "1:00–2:00",
+              "3:30–5:00"
+            ]
+          },
+          {
+            "label": "For",
+            "type": "text"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Book"
+        ]
+      },
+      {
+        "tab": "Event passes",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Event",
+          "Passes issued",
+          "Scanned at the door",
+          "Not arrived"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "reports",
+    "title": "Reports hub",
+    "states": [
+      {
+        "tab": "",
+        "headings": [
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Department",
+          "Report",
+          "For",
+          "Schedule",
+          "",
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": [
+          "All",
+          "Provincial",
+          "Students",
+          "Attendance",
+          "Academics",
+          "Accounts",
+          "Human resources",
+          "Transportation",
+          "Communication",
+          "Operations",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel",
+          "Run",
+          "Excel"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "my-account",
+    "title": "Notifications and my settings",
+    "states": [
+      {
+        "tab": "Notifications",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Mark all as read",
+          "Mark read",
+          "Mark read",
+          "Mark read"
+        ]
+      },
+      {
+        "tab": "Alert preferences",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Attendance and absences by app",
+            "type": "checkbox"
+          },
+          {
+            "label": "Attendance and absences by email",
+            "type": "checkbox"
+          },
+          {
+            "label": "Attendance and absences by SMS",
+            "type": "checkbox"
+          },
+          {
+            "label": "Bus late, cancelled or changed by app",
+            "type": "checkbox"
+          },
+          {
+            "label": "Bus late, cancelled or changed by email",
+            "type": "checkbox"
+          },
+          {
+            "label": "Bus late, cancelled or changed by SMS",
+            "type": "checkbox"
+          },
+          {
+            "label": "Requests waiting for me by app",
+            "type": "checkbox"
+          },
+          {
+            "label": "Requests waiting for me by email",
+            "type": "checkbox"
+          },
+          {
+            "label": "Requests waiting for me by SMS",
+            "type": "checkbox"
+          },
+          {
+            "label": "Circulars, polls and forms by app",
+            "type": "checkbox"
+          },
+          {
+            "label": "Circulars, polls and forms by email",
+            "type": "checkbox"
+          },
+          {
+            "label": "Circulars, polls and forms by SMS",
+            "type": "checkbox"
+          },
+          {
+            "label": "Fees and receipts by app",
+            "type": "checkbox"
+          },
+          {
+            "label": "Fees and receipts by email",
+            "type": "checkbox"
+          },
+          {
+            "label": "Fees and receipts by SMS",
+            "type": "checkbox"
+          },
+          {
+            "label": "Training and policies due by app",
+            "type": "checkbox"
+          },
+          {
+            "label": "Training and policies due by email",
+            "type": "checkbox"
+          },
+          {
+            "label": "Training and policies due by SMS",
+            "type": "checkbox"
+          },
+          {
+            "label": "Calendar events by app",
+            "type": "checkbox"
+          },
+          {
+            "label": "Calendar events by email",
+            "type": "checkbox"
+          },
+          {
+            "label": "Calendar events by SMS",
+            "type": "checkbox"
+          }
+        ],
+        "columns": [
+          "Tell me about",
+          "App",
+          "Email",
+          "SMS"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "My settings",
+        "headings": [],
+        "fields": [
+          {
+            "label": "LanguageEnglishਪੰਜਾਬੀ (Punjabi)Françaisहिन्दी (Hindi)",
+            "type": "select-one",
+            "options": [
+              "English",
+              "ਪੰਜਾਬੀ (Punjabi)",
+              "Français",
+              "हिन्दी (Hindi)"
+            ]
+          },
+          {
+            "label": "Start screenTodayMy calendarRequests",
+            "type": "select-one",
+            "options": [
+              "Today",
+              "My calendar",
+              "Requests"
+            ]
+          },
+          {
+            "label": "Text sizeNormalLarge",
+            "type": "select-one",
+            "options": [
+              "Normal",
+              "Large"
+            ]
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Send me a reset link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "help",
+    "title": "Help and support",
+    "states": [
+      {
+        "tab": "Ask for help",
+        "headings": [],
+        "fields": [
+          {
+            "label": "TypeSomething is not workingHow do I…Suggest a changeI cannot sign in",
+            "type": "select-one",
+            "options": [
+              "Something is not working",
+              "How do I…",
+              "Suggest a change",
+              "I cannot sign in"
+            ]
+          },
+          {
+            "label": "Screen",
+            "type": "text"
+          },
+          {
+            "label": "How urgentCan waitTodayStops my work now",
+            "type": "select-one",
+            "options": [
+              "Can wait",
+              "Today",
+              "Stops my work now"
+            ]
+          },
+          {
+            "label": "What happened",
+            "type": "textarea"
+          },
+          {
+            "label": "Attach a screenshot of this screen",
+            "type": "checkbox"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Send"
+        ]
+      },
+      {
+        "tab": "Support requests",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "No.",
+          "Subject",
+          "From",
+          "Opened",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Guides",
+        "headings": [
+          "Find the answer yourself"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "System status",
+        "headings": [
+          "Status"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "homework",
+    "title": "Homework and planner",
+    "states": [
+      {
+        "tab": "Daily planner",
+        "headings": [],
+        "fields": [
+          {
+            "label": "ClassGrade 3-BGrade 5-AGrade 6-C",
+            "type": "select-one",
+            "options": [
+              "Grade 3-B",
+              "Grade 5-A",
+              "Grade 6-C"
+            ]
+          },
+          {
+            "label": "DayTodayTomorrow",
+            "type": "select-one",
+            "options": [
+              "Today",
+              "Tomorrow"
+            ]
+          },
+          {
+            "label": "WhenSend nowSchedule for 3:00 p.m.",
+            "type": "select-one",
+            "options": [
+              "Send now",
+              "Schedule for 3:00 p.m."
+            ]
+          },
+          {
+            "label": "Planner note",
+            "type": "textarea"
+          }
+        ],
+        "columns": [
+          "Class",
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri"
+        ],
+        "actions": [
+          "Save planner"
+        ]
+      },
+      {
+        "tab": "Homework",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Homework",
+            "type": "text"
+          },
+          {
+            "label": "Class and subject",
+            "type": "text"
+          },
+          {
+            "label": "Due",
+            "type": "date"
+          },
+          {
+            "label": "File",
+            "type": "file"
+          }
+        ],
+        "columns": [
+          "Homework",
+          "Class and subject",
+          "Due",
+          "Handed in",
+          "Set by"
+        ],
+        "actions": [
+          "Assign"
+        ]
+      },
+      {
+        "tab": "Lesson plans",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Approve",
+          "Return",
+          "Approve",
+          "Return"
+        ]
+      },
+      {
+        "tab": "Resource approval",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Approve",
+          "Return",
+          "Approve",
+          "Return"
+        ]
+      },
+      {
+        "tab": "Reports",
+        "headings": [
+          "Planner and homework reports"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "tasks",
+    "title": "Tasks",
+    "states": [
+      {
+        "tab": "All tasks",
+        "headings": [],
+        "fields": [],
+        "columns": [],
+        "actions": [
+          "Mark done",
+          "Mark done",
+          "Mark done"
+        ]
+      },
+      {
+        "tab": "Assign a task",
+        "headings": [],
+        "fields": [
+          {
+            "label": "Task title",
+            "type": "text"
+          },
+          {
+            "label": "Assign toOffice staff ATeacher ACoordinator adminTransportation supervisorCustodian A",
+            "type": "select-one",
+            "options": [
+              "Office staff A",
+              "Teacher A",
+              "Coordinator admin",
+              "Transportation supervisor",
+              "Custodian A"
+            ]
+          },
+          {
+            "label": "Due on",
+            "type": "date"
+          },
+          {
+            "label": "RepeatsOne timeEvery dayEvery weekEvery month",
+            "type": "select-one",
+            "options": [
+              "One time",
+              "Every day",
+              "Every week",
+              "Every month"
+            ]
+          },
+          {
+            "label": "Details",
+            "type": "textarea"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Assign task"
+        ]
+      },
+      {
+        "tab": "Task report",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Staff member",
+          "Open",
+          "Overdue",
+          "Done this month"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "support",
+    "title": "Student services",
+    "states": [
+      {
+        "tab": "Support plans",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Student",
+          "Class",
+          "Plan",
+          "Review date",
+          "Case manager",
+          "Parent signed"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Referrals",
+        "headings": [
+          "Referral steps"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "EAL and adaptations",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Group",
+          "Students",
+          "Support",
+          "Led by",
+          "Next review"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Access rules",
+        "headings": [
+          "Who can see student services records"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "alumni",
+    "title": "Alumni",
+    "states": [
+      {
+        "tab": "Alumni list",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Former student",
+          "Left in",
+          "Last class",
+          "Reason",
+          "Contact allowed"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Message alumni",
+        "headings": [
+          "Send to alumni"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Report",
+        "headings": [
+          "Alumni report"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "emergency",
+    "title": "Emergency alerts",
+    "states": [
+      {
+        "tab": "Send an alert",
+        "headings": [
+          "Choose the alert",
+          "Preview"
+        ],
+        "fields": [
+          {
+            "label": "emX",
+            "type": "textarea"
+          },
+          {
+            "label": "App",
+            "type": "checkbox"
+          },
+          {
+            "label": "SMS",
+            "type": "checkbox"
+          },
+          {
+            "label": "Email",
+            "type": "checkbox"
+          },
+          {
+            "label": "WhatsApp",
+            "type": "checkbox"
+          },
+          {
+            "label": "Website banner",
+            "type": "checkbox"
+          },
+          {
+            "label": "I am authorised to send this (principal or office admin)",
+            "type": "checkbox"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "School closed today (weather)",
+          "All buses cancelled · school open",
+          "Early dismissal",
+          "Lockdown or hold and secure",
+          "All clear",
+          "Send to everyone"
+        ]
+      },
+      {
+        "tab": "Roll call",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Class",
+          "Students today",
+          "Accounted for",
+          "Missing",
+          "Marked by"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Alert log",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "When",
+          "Alert",
+          "Sent by",
+          "Reached",
+          "Failed"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Rules",
+        "headings": [
+          "Emergency alert rules"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "sysadmin",
+    "title": "Users, security and data",
+    "states": [
+      {
+        "tab": "Users and sign-ins",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "User",
+          "Sign-in name",
+          "Role",
+          "Last sign-in",
+          "Sign-in",
+          ""
+        ],
+        "actions": [
+          "Turn off",
+          "Send reset link",
+          "Turn off",
+          "Send reset link",
+          "Turn off",
+          "Send reset link",
+          "Turn off",
+          "Send reset link",
+          "Turn on",
+          "Send reset link"
+        ]
+      },
+      {
+        "tab": "Sign-in report",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Group",
+          "Accounts",
+          "Signed in this week",
+          "Never signed in"
+        ],
+        "actions": [
+          "Send the app invitation again to parents who never signed in"
+        ]
+      },
+      {
+        "tab": "Audit log",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "When",
+          "Who",
+          "What",
+          "Where"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Privacy and retention",
+        "headings": [
+          "Privacy rules"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Move from SchoolPad",
+        "headings": [
+          "Moving the data"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Connected services",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Service",
+          "Used for",
+          "Status"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "coverage",
+    "title": "SchoolPad coverage check",
+    "states": [
+      {
+        "tab": "",
+        "headings": [
+          "Not in SchoolPad, but needed for a smooth school day",
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "SchoolPad menu",
+          "SchoolPad screen",
+          "In this system",
+          "Status",
+          "Added beyond SchoolPad",
+          "Where",
+          "Why",
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": [
+          "All",
+          "Basic Setup",
+          "Academics",
+          "Fees",
+          "Communication",
+          "Reports",
+          "More",
+          "Top bar",
+          "Any status",
+          "Added now",
+          "Already there",
+          "Not carried over"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flows",
+    "title": "Workflows and connections",
+    "states": [
+      {
+        "tab": "Across departments",
+        "headings": [
+          "New admission to first day",
+          "A normal school morning",
+          "Early pickup",
+          "Change of address",
+          "Fee cycle",
+          "Hiring to first pay",
+          "Staff leave",
+          "Bus breakdown",
+          "Injury or incident",
+          "Field trip",
+          "Report card",
+          "Withdrawal",
+          "School closed for weather"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "By screen",
+        "headings": [
+          "Top of the page",
+          "Today",
+          "Student record",
+          "Employee record",
+          "Notifications",
+          "Help",
+          "Communication",
+          "Messages and calls",
+          "Emergency alerts",
+          "Circulars, polls & groups",
+          "Requests",
+          "Forms & request setup",
+          "Visitors and outsiders",
+          "Daily logs",
+          "Basic setup",
+          "Basic setup",
+          "Bulk upload",
+          "Users, security and data",
+          "Admissions and withdrawals",
+          "Admissions & withdrawals",
+          "Alumni",
+          "Accounts",
+          "Fees & accounts",
+          "Human resources",
+          "Hiring & staff",
+          "Training",
+          "Timesheets & payroll",
+          "Academics",
+          "Academics",
+          "Classroom planning",
+          "Timetable & duties",
+          "Curriculum",
+          "Homework and planner",
+          "Attendance",
+          "Calendars",
+          "Examinations",
+          "Student services",
+          "Transportation",
+          "Overview and live map",
+          "Operations",
+          "Maintenance & keys",
+          "Health and safety",
+          "Before and after day care",
+          "Library and inventory",
+          "Events, trips and bookings",
+          "Tasks",
+          "Social media and gallery",
+          "Social media",
+          "Photo galleries",
+          "AI and reports",
+          "AI oversight",
+          "Reports hub",
+          "SchoolPad coverage check",
+          "Workflows and connections"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Connection table",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Screen",
+          "Sends information to",
+          "Receives information from"
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "appointments",
+    "title": "Appointments and meetings",
+    "states": [
+      {
+        "tab": "Parent-teacher meetings",
+        "headings": [
+          "1 · Choose the grade and the dates, then the times",
+          "2 · Slots and bookings"
+        ],
+        "fields": [
+          {
+            "label": "First meeting day",
+            "type": "date"
+          },
+          {
+            "label": "Last meeting day",
+            "type": "date"
+          },
+          {
+            "label": "New meeting day",
+            "type": "date"
+          },
+          {
+            "label": "GradeKindergartenGrade 1Grade 2Grade 3Grade 4Grade 5Grade 6Grade 7Grade 8Grade 9",
+            "type": "select-one",
+            "options": [
+              "Kindergarten",
+              "Grade 1",
+              "Grade 2",
+              "Grade 3",
+              "Grade 4",
+              "Grade 5",
+              "Grade 6",
+              "Grade 7",
+              "Grade 8",
+              "Grade 9"
+            ]
+          },
+          {
+            "label": "Selected day",
+            "type": "date"
+          },
+          {
+            "label": "From",
+            "type": "time"
+          },
+          {
+            "label": "To",
+            "type": "time"
+          },
+          {
+            "label": "Each meeting15 minutes",
+            "type": "select-one",
+            "options": [
+              "15 minutes"
+            ]
+          },
+          {
+            "label": "Break from",
+            "type": "time"
+          },
+          {
+            "label": "Break to",
+            "type": "time"
+          },
+          {
+            "label": "Meeting typeIn personPhoneVideoParent chooses",
+            "type": "select-one",
+            "options": [
+              "In person",
+              "Phone",
+              "Video",
+              "Parent chooses"
+            ]
+          }
+        ],
+        "columns": [
+          "Time",
+          "3-A · class teacher",
+          "3-B · class teacher",
+          "3-C · class teacher"
+        ],
+        "actions": [
+          "Set these days",
+          "Thu, Feb 25 · 0 booked",
+          "×",
+          "Fri, Feb 26 · 0 booked",
+          "×",
+          "Add a day",
+          "Fix the dates and open booking"
+        ]
+      },
+      {
+        "tab": "Coordinator meetings",
+        "headings": [
+          "1 · Choose the dates, then the times",
+          "2 · Slots and bookings"
+        ],
+        "fields": [
+          {
+            "label": "First meeting day",
+            "type": "date"
+          },
+          {
+            "label": "Last meeting day",
+            "type": "date"
+          },
+          {
+            "label": "New meeting day",
+            "type": "date"
+          },
+          {
+            "label": "CoordinatorAcademic coordinator · K–4Academic coordinator · 5–9Vice principalPrincipal",
+            "type": "select-one",
+            "options": [
+              "Academic coordinator · K–4",
+              "Academic coordinator · 5–9",
+              "Vice principal",
+              "Principal"
+            ]
+          },
+          {
+            "label": "Selected day",
+            "type": "date"
+          },
+          {
+            "label": "From",
+            "type": "time"
+          },
+          {
+            "label": "To",
+            "type": "time"
+          },
+          {
+            "label": "Each meeting10 minutes15 minutes20 minutes30 minutes45 minutes60 minutes",
+            "type": "select-one",
+            "options": [
+              "10 minutes",
+              "15 minutes",
+              "20 minutes",
+              "30 minutes",
+              "45 minutes",
+              "60 minutes"
+            ]
+          },
+          {
+            "label": "Break from",
+            "type": "time"
+          },
+          {
+            "label": "Break to",
+            "type": "time"
+          },
+          {
+            "label": "Meeting typeIn personPhoneVideoParent chooses",
+            "type": "select-one",
+            "options": [
+              "In person",
+              "Phone",
+              "Video",
+              "Parent chooses"
+            ]
+          }
+        ],
+        "columns": [
+          "Time",
+          "Academic coordinator · K–4"
+        ],
+        "actions": [
+          "Set these days",
+          "Thu, Mar 4 · 0 booked",
+          "Add a day",
+          "Fix the dates and open booking"
+        ]
+      },
+      {
+        "tab": "Teacher appointments",
+        "headings": [
+          "When staff can be booked",
+          "Requests"
+        ],
+        "fields": [
+          {
+            "label": "Slot length for Teacher A · Grade 3-B",
+            "type": "select-one",
+            "options": [
+              "10 minutes",
+              "15 minutes",
+              "20 minutes",
+              "30 minutes"
+            ]
+          },
+          {
+            "label": "Slot length for Teacher G · Grade 5-A",
+            "type": "select-one",
+            "options": [
+              "10 minutes",
+              "15 minutes",
+              "20 minutes",
+              "30 minutes"
+            ]
+          },
+          {
+            "label": "Slot length for Teacher H · Grade 6-C",
+            "type": "select-one",
+            "options": [
+              "10 minutes",
+              "15 minutes",
+              "20 minutes",
+              "30 minutes"
+            ]
+          },
+          {
+            "label": "Slot length for Accounts",
+            "type": "select-one",
+            "options": [
+              "10 minutes",
+              "15 minutes",
+              "20 minutes",
+              "30 minutes"
+            ]
+          },
+          {
+            "label": "Slot length for Principal",
+            "type": "select-one",
+            "options": [
+              "10 minutes",
+              "15 minutes",
+              "20 minutes",
+              "30 minutes"
+            ]
+          }
+        ],
+        "columns": [
+          "Staff",
+          "Days",
+          "Times",
+          "Each appointment"
+        ],
+        "actions": [
+          "Confirm",
+          "Offer another time",
+          "Confirm",
+          "Offer another time"
+        ]
+      },
+      {
+        "tab": "All bookings",
+        "headings": [],
+        "fields": [],
+        "columns": [
+          "Date",
+          "Time",
+          "Length",
+          "Type",
+          "With",
+          "Student or parent",
+          "How",
+          "Status"
+        ],
+        "actions": []
+      },
+      {
+        "tab": "Rules",
+        "headings": [
+          "Booking rules"
+        ],
+        "fields": [],
+        "columns": [],
+        "actions": []
+      },
+      {
+        "tab": "Booking link and code",
+        "headings": [
+          "Parent-teacher meetings · Grade 3",
+          "Meetings with the Academic coordinator · K–4",
+          "Try the parent booking page"
+        ],
+        "fields": [
+          {
+            "label": "Parents can book with the code, without signing in",
+            "type": "checkbox"
+          },
+          {
+            "label": "Signed-in parents see it in their portal too",
+            "type": "checkbox"
+          },
+          {
+            "label": "Parents can book with the code, without signing in",
+            "type": "checkbox"
+          },
+          {
+            "label": "Signed-in parents see it in their portal too",
+            "type": "checkbox"
+          },
+          {
+            "label": "Event code",
+            "type": "text"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "New code",
+          "Print a poster with the code",
+          "New code",
+          "Print a poster with the code",
+          "Go"
+        ]
+      },
+      {
+        "tab": "Change a booking",
+        "headings": [
+          "Change or cancel a booking"
+        ],
+        "fields": [
+          {
+            "label": "Booking reference",
+            "type": "text"
+          }
+        ],
+        "columns": [],
+        "actions": [
+          "Find"
+        ]
+      },
+      {
+        "tab": "Print timetables",
+        "headings": [
+          "3-A · class teacher",
+          "3-B · class teacher",
+          "3-C · class teacher"
+        ],
+        "fields": [
+          {
+            "label": "EventParent-teacher meetingsCoordinator meetingsBoth",
+            "type": "select-one",
+            "options": [
+              "Parent-teacher meetings",
+              "Coordinator meetings",
+              "Both"
+            ]
+          },
+          {
+            "label": "PrintOne page for each teacherOne slip for each familyDoor list: who is expected, in time order",
+            "type": "select-one",
+            "options": [
+              "One page for each teacher",
+              "One slip for each family",
+              "Door list: who is expected, in time order"
+            ]
+          },
+          {
+            "label": "Show free slots",
+            "type": "checkbox"
+          }
+        ],
+        "columns": [
+          "Time",
+          "Student",
+          "Attended",
+          "Notes",
+          "Time",
+          "Student",
+          "Attended",
+          "Notes",
+          "Time",
+          "Student",
+          "Attended",
+          "Notes"
+        ],
+        "actions": [
+          "Print"
+        ]
+      },
+      {
+        "tab": "Other events",
+        "headings": [
+          "New bookable event"
+        ],
+        "fields": [
+          {
+            "label": "Event name",
+            "type": "text"
+          },
+          {
+            "label": "TypeTimed slotsPlaces (RSVP)Places (sign-up)",
+            "type": "select-one",
+            "options": [
+              "Timed slots",
+              "Places (RSVP)",
+              "Places (sign-up)"
+            ]
+          },
+          {
+            "label": "Date",
+            "type": "date"
+          },
+          {
+            "label": "From",
+            "type": "time"
+          },
+          {
+            "label": "To",
+            "type": "time"
+          },
+          {
+            "label": "Each slot10152030",
+            "type": "select-one",
+            "options": [
+              "10",
+              "15",
+              "20",
+              "30"
+            ]
+          },
+          {
+            "label": "People at the same time, or places",
+            "type": "number"
+          },
+          {
+            "label": "Who can bookAll parentsOne gradeNew families (public link)Staff",
+            "type": "select-one",
+            "options": [
+              "All parents",
+              "One grade",
+              "New families (public link)",
+              "Staff"
+            ]
+          }
+        ],
+        "columns": [
+          "Event",
+          "Type",
+          "When",
+          "Details",
+          "Booked",
+          "Code",
+          ""
+        ],
+        "actions": [
+          "Book one",
+          "Book one",
+          "Book one",
+          "Book one",
+          "Book one",
+          "Create event"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sop",
+    "title": "SOPs and flowcharts",
+    "states": [
+      {
+        "tab": "",
+        "headings": [
+          "Meaning",
+          "Flow chart",
+          "Connected to",
+          "Permissions and access"
+        ],
+        "fields": [],
+        "columns": [
+          "Role",
+          "Can open",
+          "Can edit",
+          "Can approve"
+        ],
+        "actions": [
+          "Open full workbook ↗",
+          "Contents",
+          "1. Messages and calls",
+          "2. Circulars, polls and groups",
+          "3. Requests",
+          "4. Forms and request setup",
+          "5. Visitors and outsiders",
+          "6. Daily logs"
+        ]
+      }
+    ]
+  }
+]

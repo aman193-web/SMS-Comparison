@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="ec423f36-80d4-4bf2-8a48-2a8e8538f28f"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/styles.css">
+  <script src="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/_ds_bundle.js"></script>
+<style>
+:root{--background:#F2F4F5;--foreground:#111827;--card:#FFFFFF;--card-foreground:#111827;--popover:#FFFFFF;--popover-foreground:#111827;--primary:#054431;--primary-foreground:#FFFFFF;--secondary:#F2F4F5;--secondary-foreground:#111827;--muted:#F4F5F7;--muted-foreground:#6B7280;--accent:#F2F4F5;--accent-foreground:#111827;--border:#E3E6EA;--input:#D5D9DF;--ring:#054431;--chart-1:#054431;--chart-2:#00B894;--chart-3:#3B82F6;--chart-4:#9CA3AF;--chart-5:#111827;--sidebar:#FFFFFF;--sidebar-foreground:#111827;--sidebar-primary:#054431;--sidebar-primary-foreground:#FFFFFF;--sidebar-accent:color-mix(in oklab,#054431 9%,#FFFFFF);--sidebar-accent-foreground:#054431;--sidebar-border:#E3E6EA;--sidebar-ring:#054431;--success:#00B894;--success-soft:color-mix(in oklab,#00B894 13%,#FFFFFF);--success-ink:color-mix(in oklab,#00B894 55%,#054431);--info:#3B82F6;--info-soft:color-mix(in oklab,#3B82F6 11%,#FFFFFF);--info-ink:color-mix(in oklab,#3B82F6 75%,#111827)}
+.ui-btn--outline,.ui-input-group,.ui-input,.ui-select-trigger,.ui-native-select,.ui-textarea{background:var(--card)}.ui-btn--outline:hover{background:var(--accent)}
+</style>
+</helmet>
+<div data-screen-label="Admin Dashboard" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h1 style="margin:0;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em">Good morning, Administrator</h1>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:var(--muted-foreground)">
+        <span>Dasmesh School</span><span aria-hidden="true">·</span><span>All Campuses</span><span aria-hidden="true">·</span><span style="font-variant-numeric:tabular-nums">2026–27</span><span aria-hidden="true">·</span><span>Semester 1, week 5</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="ui-btn ui-btn--outline" onClick="{{ goImport }}" style="height:40px">
+        <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="upload" hint-size="16px,16px"></x-import>Bulk Import
+      </button>
+      <button type="button" class="ui-btn ui-btn--default" onClick="{{ goCircular }}" style="height:40px">
+        <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="send" hint-size="16px,16px"></x-import>Create Circular
+      </button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;background:var(--card)">
+    <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+      <button type="button" onClick="{{ s.go }}" style="display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:0;border-right:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 -1px -1px 0;background:transparent;text-align:left;cursor:pointer;color:inherit" style-hover="background:color-mix(in oklab,var(--muted) 50%,transparent)">
+        <span style="font-size:13px;color:var(--muted-foreground)">{{ s.label }}</span>
+        <span style="font-size:28px;line-height:1;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">{{ s.value }}</span>
+        <span style="font-size:12px;color:var(--muted-foreground)">{{ s.meta }}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <div style="flex:2 1 540px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+      <section aria-labelledby="attn-h" style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+          <h2 id="attn-h" style="margin:0;font-size:16px;font-weight:600">Needs attention</h2>
+          <span style="font-size:13px;color:var(--muted-foreground)">{{ attnCount }} items blocking the Teacher Portal</span>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:#FFFFFF">
+          <sc-for list="{{ attention }}" as="a" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+              <span style="width:32px;height:32px;flex-shrink:0;border-radius:var(--radius-md);background:var(--muted);display:flex;align-items:center;justify-content:center;color:{{ a.tone }}">
+                <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="{{ a.icon }}" hint-size="16px,16px"></x-import>
+              </span>
+              <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:14px;font-weight:500">{{ a.title }}</span>
+                <span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">{{ a.detail }}</span>
+              </div>
+              <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ a.go }}" style="height:36px">{{ a.cta }}</button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section aria-labelledby="setup-h" class="ui-card" style="gap:0;padding:0;box-shadow:none">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--border)">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <h2 id="setup-h" style="margin:0;font-size:16px;font-weight:600">Foundation setup</h2>
+            <span style="font-size:13px;color:var(--muted-foreground)">Complete these so teachers can log in to a working portal.</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;min-width:180px">
+            <div class="ui-progress" role="progressbar" aria-valuenow="{{ setupPct }}" aria-valuemin="0" aria-valuemax="100" style="flex:1"><div class="ui-progress-indicator" style="transform:translateX(-{{ setupRemain }}%)"></div></div>
+            <span style="font-size:13px;font-weight:500;font-variant-numeric:tabular-nums">{{ setupDone }}/9</span>
+          </div>
+        </div>
+        <ol style="list-style:none;margin:0;padding:6px 0">
+          <sc-for list="{{ setup }}" as="st" hint-placeholder-count="9">
+            <li style="display:flex;align-items:center;gap:12px;padding:8px 20px;min-height:44px">
+              <span style="display:flex;color:{{ st.color }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="{{ st.icon }}" hint-size="18px,18px"></x-import></span>
+              <span style="flex:1;font-size:14px;color:{{ st.textColor }}">{{ st.label }}</span>
+              <span style="font-size:13px;color:var(--muted-foreground);font-variant-numeric:tabular-nums">{{ st.meta }}</span>
+              <sc-if value="{{ st.todo }}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="ui-btn ui-btn--link ui-btn--sm" onClick="{{ st.go }}" style="padding:0 4px;height:32px">Continue</button>
+              </sc-if>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+    </div>
+
+    <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:24px">
+      <section aria-labelledby="up-h" style="display:flex;flex-direction:column;gap:12px">
+        <h2 id="up-h" style="margin:0;font-size:16px;font-weight:600">Upcoming</h2>
+        <div style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+          <sc-for list="{{ upcoming }}" as="u" hint-placeholder-count="5">
+            <div style="display:flex;gap:14px;padding:12px 16px;border-bottom:1px solid var(--border)">
+              <div style="width:44px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--radius-md);padding:4px 0;line-height:1.1;background:#FFFFFF">
+                <span style="font-size:11px;text-transform:uppercase;color:var(--muted-foreground);letter-spacing:0.04em">{{ u.mon }}</span>
+                <span style="font-size:16px;font-weight:600;font-variant-numeric:tabular-nums">{{ u.day }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:2px;min-width:0;justify-content:center">
+                <span style="font-size:14px;font-weight:500">{{ u.title }}</span>
+                <span style="font-size:13px;color:var(--muted-foreground)">{{ u.meta }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section aria-labelledby="act-h" style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between">
+          <h2 id="act-h" style="margin:0;font-size:16px;font-weight:600">Recent activity</h2>
+          <button type="button" class="ui-btn ui-btn--link ui-btn--sm" onClick="{{ goAudit }}" style="padding:0">Audit log</button>
+        </div>
+        <ol class="ui-timeline" style="list-style:none;margin:0;padding:0 0 0 4px;display:flex;flex-direction:column">
+          <sc-for list="{{ activity }}" as="e" hint-placeholder-count="5">
+            <li style="display:flex;gap:12px;padding-bottom:16px;position:relative">
+              <span style="width:9px;height:9px;margin-top:6px;border-radius:9999px;flex-shrink:0;background:var(--foreground);box-shadow:0 0 0 3px var(--background),0 0 0 4px var(--border)"></span>
+              <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                <span style="font-size:14px"><span style="font-weight:500">{{ e.who }}</span> {{ e.what }}</span>
+                <span style="font-size:12px;color:var(--muted-foreground)">{{ e.when }}</span>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;route&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;go&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;toast&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;mobile&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;empty&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const go = (r, p) => () => this.props.go && this.props.go(r, p);
+    const empty = !!this.props.empty;
+    const OK = 'var(--success)', WARN = 'oklch(0.7 0.15 70)';
+    const steps = [
+      ['School created', 'Dasmesh School', 'schools', true],
+      ['Branches configured', '2 campuses', 'branches', true],
+      ['Academic year configured', '2026–27 · 2 semesters', 'years', true],
+      ['Departments & designations configured', '5 departments · 15 designations', 'departments', true],
+      ['Classes configured', '38 sections', 'classes', true],
+      ['Subjects configured', '46 subjects', 'subjects', true],
+      ['Staff added', '58 employees', 'staff', true],
+      ['Teachers assigned', '4 subjects still unassigned', 'assignments', false],
+      ['Students imported', '17 rows need review', 'import', false],
+    ].map((s, i) => { const done = empty ? i === 0 : s[3]; return { label: s[0], meta: empty && i ? '—' : s[1], icon: done ? 'circle-check' : 'circle', color: done ? OK : 'var(--muted-foreground)', textColor: done ? 'var(--muted-foreground)' : 'var(--foreground)', todo: !done, go: go(s[2]) }; });
+    const setupDone = steps.filter(s => !s.todo).length;
+    const attention = empty ? [
+      { icon: 'map-pin', tone: 'var(--foreground)', title: 'Add your first campus', detail: 'Every class, staff member and student belongs to a campus.', cta: 'Add Branch', go: go('branches') },
+    ] : [
+      { icon: 'users', tone: WARN, title: '3 classes have no class teacher', detail: 'Grade 4-D, Grade 6-C, Kindergarten-BB · attendance cannot be taken', cta: 'Assign', go: go('classes') },
+      { icon: 'book-open', tone: WARN, title: '4 subjects have no teacher assigned', detail: 'French (5-B, 5-C), Music (3-A), Phys. Ed. (9-A)', cta: 'Resolve', go: go('assignments') },
+      { icon: 'upload', tone: 'var(--destructive)', title: '17 imported student rows require review', detail: 'Missing guardian email or invalid postal code', cta: 'Review', go: go('import') },
+      { icon: 'clipboard-check', tone: 'var(--destructive)', title: '2 staff compliance certificates expire soon', detail: 'First Aid · Mark Leblanc (2026-10-14) · Police check · Priya Sharma (2026-10-30)', cta: 'View', go: go('staff') },
+    ];
+    return {
+      goImport: go('import'), goCircular: go('circular-new'), goAudit: go('audit'),
+      stats: [
+        ['Students', empty ? '0' : '612', empty ? 'Import to begin' : '438 Weston · 174 Second', 'students'],
+        ['Staff', empty ? '0' : '58', empty ? 'No staff yet' : '41 teaching · 17 non-teaching', 'staff'],
+        ['Classes', empty ? '0' : '38', empty ? 'No classes yet' : 'K to Grade 10', 'classes'],
+        ['Branches', empty ? '0' : '2', empty ? 'Add a campus' : 'Weston · Second Campus', 'branches'],
+      ].map(s => ({ label: s[0], value: s[1], meta: s[2], go: go(s[3]) })),
+      attention, attnCount: attention.length,
+      setup: steps, setupDone, setupPct: Math.round(setupDone / 9 * 100), setupRemain: 100 - Math.round(setupDone / 9 * 100),
+      upcoming: empty ? [] : [
+        { mon: 'Oct', day: '09', title: 'Thanksgiving — no school', meta: 'Academic calendar · All campuses' },
+        { mon: 'Oct', day: '14', title: 'First Aid expires · Mark Leblanc', meta: 'Driver · Weston Campus' },
+        { mon: 'Oct', day: '17', title: 'Provincial PD Day (Manitoba)', meta: 'No classes · Staff on site' },
+        { mon: 'Oct', day: '30', title: 'Police check renewal · Priya Sharma', meta: 'ECE Teacher · Second Campus' },
+        { mon: 'Jan', day: '30', title: 'Semester 1 ends', meta: '2026–27' },
+      ],
+      activity: empty ? [] : [
+        { who: 'Amrit Kaur', what: 'imported 438 students (Weston Campus)', when: 'Today, 9:14 AM' },
+        { who: 'Amrit Kaur', what: 'added staff member Mark Leblanc', when: 'Today, 8:52 AM' },
+        { who: 'Gurpreet Dhillon', what: 'published circular “Fall Picture Day”', when: 'Yesterday, 3:30 PM' },
+        { who: 'Jas Brar', what: 'updated timetable for Grade 5-A', when: 'Yesterday, 11:02 AM' },
+        { who: 'Amrit Kaur', what: 'created role profile “Class Teacher (LTP)”', when: '2026-09-26' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="ec423f36-80d4-4bf2-8a48-2a8e8538f28f"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/styles.css">
+  <script src="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/_ds_bundle.js"></script>
+<style>
+:root{--background:#F2F4F5;--foreground:#111827;--card:#FFFFFF;--card-foreground:#111827;--popover:#FFFFFF;--popover-foreground:#111827;--primary:#054431;--primary-foreground:#FFFFFF;--secondary:#F2F4F5;--secondary-foreground:#111827;--muted:#F4F5F7;--muted-foreground:#6B7280;--accent:#F2F4F5;--accent-foreground:#111827;--border:#E3E6EA;--input:#D5D9DF;--ring:#054431;--chart-1:#054431;--chart-2:#00B894;--chart-3:#3B82F6;--chart-4:#9CA3AF;--chart-5:#111827;--sidebar:#FFFFFF;--sidebar-foreground:#111827;--sidebar-primary:#054431;--sidebar-primary-foreground:#FFFFFF;--sidebar-accent:color-mix(in oklab,#054431 9%,#FFFFFF);--sidebar-accent-foreground:#054431;--sidebar-border:#E3E6EA;--sidebar-ring:#054431;--success:#00B894;--success-soft:color-mix(in oklab,#00B894 13%,#FFFFFF);--success-ink:color-mix(in oklab,#00B894 55%,#054431);--info:#3B82F6;--info-soft:color-mix(in oklab,#3B82F6 11%,#FFFFFF);--info-ink:color-mix(in oklab,#3B82F6 75%,#111827)}
+.ui-btn--outline,.ui-input-group,.ui-input,.ui-select-trigger,.ui-native-select,.ui-textarea{background:var(--card)}.ui-btn--outline:hover{background:var(--accent)}
+</style>
+<script src="student-photos.js"></script>
+</helmet>
+<div style="display:flex;flex-direction:column;gap:24px">
+
+<sc-if value="{{ r.list }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Student Directory" style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Students</h1>
+        <p style="margin:0;font-size:14px;color:var(--muted-foreground)">{{ total }} students in 2026–27. Registration number is the permanent key across sessions and data imports.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="ui-btn ui-btn--outline" onClick="{{ goImport }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="upload" hint-size="16px,16px"></x-import>Bulk Import Students</button>
+        <button type="button" class="ui-btn ui-btn--default" onClick="{{ goNew }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="user-plus" hint-size="16px,16px"></x-import>Add Student</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <div class="ui-input-group" style="height:36px;flex:1 1 240px;max-width:360px">
+        <span style="display:flex;padding-left:10px;color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="search" hint-size="16px,16px"></x-import></span>
+        <input type="search" aria-label="Filter students" placeholder="Name, reg no, roll no or parent name" value="{{ q }}" onChange="{{ onQ }}" style="flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;padding:0 10px;font-size:14px;color:inherit">
+      </div>
+      <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+          <div class="ui-native-select-wrap" style="width:160px">
+            <select aria-label="{{ f.label }}" class="ui-select-trigger ui-select-trigger--sm ui-native-select" value="{{ f.value }}" onChange="{{ f.set }}" style="height:36px;padding-right:32px;border-style:{{ f.border }}">
+              <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+            </select>
+            <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import>
+          </div>
+        </sc-for>
+      </sc-if>
+      <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ openMore }}" style="height:36px;border-style:dashed"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="filter" hint-size="14px,14px"></x-import>More filters</button>
+      <sc-if value="{{ hasActive }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick="{{ reset }}" style="height:36px">Reset<x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="x" hint-size="14px,14px"></x-import></button>
+      </sc-if>
+      <span style="margin-left:auto;font-size:13px;color:var(--muted-foreground);font-variant-numeric:tabular-nums">{{ shown }} shown</span>
+    </div>
+
+    <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+      <div role="toolbar" aria-label="Bulk actions" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--muted)">
+        <span style="font-size:14px;font-weight:500;margin-right:8px;font-variant-numeric:tabular-nums">{{ selCount }} selected</span>
+        <sc-for list="{{ bulk }}" as="b" hint-placeholder-count="4"><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ b.run }}" style="height:32px">{{ b.label }}</button></sc-for>
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick="{{ clearSel }}" style="height:32px;margin-left:auto">Clear</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showTable }}" hint-placeholder-val="{{ true }}">
+      <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+        <table class="ui-table">
+          <thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)">
+            <th style="width:44px;padding-left:16px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" checked="{{ allSel }}" on-checked-change="{{ toggleAll }}" aria-label="Select all" hint-size="16px,16px"></x-import></th>
+            <th>Student</th><th>Reg No</th><th>Roll</th><th>Grade</th><th>Campus</th><th>Guardians</th><th>Primary contact</th><th>Status</th><th style="width:48px"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Open</span></th>
+          </tr></thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="s" hint-placeholder-count="8">
+              <tr data-state="{{ s.rowState }}" style="height:56px;opacity:{{ s.opacity }}">
+                <td style="padding-left:16px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" checked="{{ s.sel }}" on-checked-change="{{ s.toggle }}" aria-label="Select {{ s.name }}" hint-size="16px,16px"></x-import></td>
+                <td><button type="button" onClick="{{ s.open }}" style="display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:0;cursor:pointer;color:inherit;text-align:left"><span class="ui-avatar" style="width:32px;height:32px"><span class="ui-avatar-fallback" style="font-size:12px">{{ s.initials }}</span></span><span style="display:flex;flex-direction:column"><span style="font-weight:500;display:flex;gap:6px;align-items:center">{{ s.name }}<sc-if value="{{ s.isNew }}" hint-placeholder-val="{{ false }}"><span class="ui-badge ui-badge--secondary" style="font-size:11px">New</span></sc-if></span><span style="font-size:12px;color:var(--muted-foreground)">{{ s.gender }} · {{ s.age }} yrs</span></span></button></td>
+                <td style="font-family:var(--font-mono);font-size:13px">{{ s.id }}</td>
+                <td style="font-variant-numeric:tabular-nums">{{ s.roll }}</td>
+                <td>{{ s.cls }}</td>
+                <td>{{ s.campus }}</td>
+                <td style="font-size:13px">{{ s.guardians }}</td>
+                <td style="font-variant-numeric:tabular-nums">{{ s.phone }}</td>
+                <td><span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ s.dot }}"></span>{{ s.status }}</span></td>
+                <td><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon-sm" aria-label="Open {{ s.name }}" onClick="{{ s.open }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-right" hint-size="16px,16px"></x-import></button></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </sc-if>
+    <sc-if value="{{ showCards }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+        <sc-for list="{{ rows }}" as="s" hint-placeholder-count="6">
+          <button type="button" onClick="{{ s.open }}" style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;min-height:64px;border:0;border-bottom:1px solid var(--border);background:transparent;text-align:left;color:inherit">
+            <span class="ui-avatar" style="width:40px;height:40px;flex-shrink:0"><span class="ui-avatar-fallback" style="font-size:13px">{{ s.initials }}</span></span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+              <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:500;font-size:15px">{{ s.name }}</span><span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ s.dot }}"></span>{{ s.status }}</span></span>
+              <span style="font-size:13px;color:var(--muted-foreground)">{{ s.cls }} · Roll {{ s.roll }} · {{ s.campus }}</span>
+              <span style="font-size:12px;color:var(--muted-foreground);font-family:var(--font-mono)">{{ s.id }}</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+      <div class="ui-empty ui-empty--outline" style="min-height:320px">
+        <div class="ui-empty-header"><div class="ui-empty-media ui-empty-media--icon"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="graduation-cap" hint-size="24px,24px"></x-import></div><div class="ui-empty-title">{{ emptyTitle }}</div><div class="ui-empty-description">{{ emptyDesc }}</div></div>
+        <div class="ui-empty-content" style="flex-direction:row;justify-content:center;flex-wrap:wrap"><button type="button" class="ui-btn ui-btn--outline" onClick="{{ goImport }}" style="height:40px">Import from previous system</button><button type="button" class="ui-btn ui-btn--default" onClick="{{ goNew }}" style="height:40px">Add Student</button></div>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ r.add }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Add Student" style="display:flex;flex-direction:column;gap:20px;max-width:1080px">
+    <nav aria-label="Breadcrumb"><ol style="display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted-foreground)"><li><a href="#students" onClick="{{ goList }}" style="color:var(--muted-foreground)">Students</a></li><li aria-hidden="true">/</li><li aria-current="page" style="color:var(--foreground)">Add Student</li></ol></nav>
+    <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Add Student</h1><p style="margin:0;font-size:14px;color:var(--muted-foreground)">Classes and campuses must exist first. Guardians are linked, not retyped, when they already have a sibling enrolled.</p></div>
+    <div style="overflow-x:auto;padding-bottom:4px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Stepper" steps="{{ stepList }}" current="{{ step }}" on-step-click="{{ goStep }}" hint-size="100%,48px"></x-import></div>
+
+    <div class="ui-card" style="padding:24px;gap:20px">
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:var(--muted-foreground)">Step {{ stepNo }} of 5</span><h2 style="margin:0;font-size:18px;font-weight:600">{{ stepTitle }}</h2></div>
+
+      <sc-if value="{{ st.s0 }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-bottom:4px">
+          <button type="button" onClick="{{ pickNew }}" aria-label="Upload student photo" style="position:relative;width:96px;height:96px;flex:none;border-radius:9999px;border:1px dashed var(--input);background:var(--muted);padding:0;cursor:pointer;overflow:hidden;display:grid;place-items:center;color:var(--muted-foreground)">
+            <sc-if value="{{ newHas }}" hint-placeholder-val="{{ false }}"><img src="{{ newPhoto }}" alt="Student photo" style="width:100%;height:100%;object-fit:cover"></sc-if>
+            <sc-if value="{{ newNone }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="camera" hint-size="24px,24px"></x-import></sc-if>
+          </button>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;flex-direction:column;gap:2px"><span class="ui-label">Student photo</span><span style="font-size:13px;color:var(--muted-foreground)">JPG, PNG or WebP up to 8 MB. You’ll crop it to a square before saving.</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ pickNew }}" style="height:36px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="upload" hint-size="14px,14px"></x-import>{{ newLbl }}</button><sc-if value="{{ newHas }}" hint-placeholder-val="{{ false }}"><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ recropNew }}" style="height:36px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="crop" hint-size="14px,14px"></x-import>Re-crop</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick="{{ removeNew }}" style="height:36px">Remove</button></sc-if></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+          <div class="ui-field"><label class="ui-label">Legal first name *</label><input class="ui-input" value="Simran" style="height:40px"></div>
+          <div class="ui-field"><label class="ui-label">Legal last name *</label><input class="ui-input" value="Gill" style="height:40px"></div>
+          <div class="ui-field"><label class="ui-label">Preferred name</label><input class="ui-input" placeholder="Optional" style="height:40px"></div>
+          <div class="ui-field"><label class="ui-label">Date of birth *</label><input type="date" class="ui-input" value="2019-04-11" style="height:40px"></div>
+          <div class="ui-field"><label class="ui-label">Gender</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Female</option><option>Male</option><option>Another gender</option><option>Prefer not to say</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+          <div class="ui-field"><label class="ui-label">Registration number</label><input class="ui-input" value="STU-26114" readonly style="height:40px;font-family:var(--font-mono);background:var(--muted)"><span class="ui-field-description" style="font-size:12px;color:var(--muted-foreground)">Auto-assigned. Used as the key for data imports.</span></div>
+          <div class="ui-field"><label class="ui-label">Manitoba Education (MET) number</label><input class="ui-input" placeholder="If transferring from a MB school" style="height:40px"></div>
+          <div class="ui-field"><label class="ui-label">Student type</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Active</option><option>Pending admission</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ st.s1 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+          <div class="ui-field"><label class="ui-label">Campus *</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Weston Campus</option><option>Second Campus</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+          <div class="ui-field"><label class="ui-label">Academic year *</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>2026–27</option><option>2027–28 (planning)</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+          <div class="ui-field"><label class="ui-label">Class &amp; section *</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Grade 1-A · 22 of 24 seats</option><option>Grade 1-B · 24 of 24 seats (full)</option><option>Grade 2-A · 19 of 24 seats</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div><span style="font-size:12px;color:var(--muted-foreground)">Seats come from class capacity set in Classes &amp; Sections.</span></div>
+          <div class="ui-field"><label class="ui-label">Admission date *</label><input type="date" class="ui-input" value="2026-10-05" style="height:40px"></div>
+          <div class="ui-field"><label class="ui-label">Student number</label><input class="ui-input" value="23" style="height:40px"><span style="font-size:12px;color:var(--muted-foreground)">Next free roll in class. Editable.</span></div>
+          <div class="ui-field"><label class="ui-label">House</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Assign later (teacher can assign)</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ st.s2 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="ui-alert" style="display:flex;gap:12px;align-items:flex-start"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="16px,16px"></x-import><div><div class="ui-alert-title" style="font-weight:500">Possible sibling found</div><div class="ui-alert-description" style="font-size:14px;color:var(--muted-foreground)">Harjit Gill (204) 555-0177 is already a guardian of Jaskaran Gill, Grade 4-A. Link instead of creating a duplicate?</div><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="ui-btn ui-btn--default ui-btn--sm" onClick="{{ linkSibling }}" style="height:32px">{{ linkLabel }}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" style="height:32px">Not the same person</button></div></div></div>
+          <sc-for list="{{ guardians }}" as="g" hint-placeholder-count="2">
+            <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;background:#FFFFFF">
+              <div class="ui-field"><label class="ui-label">Relationship</label><input class="ui-input" value="{{ g.rel }}" style="height:40px"></div>
+              <div class="ui-field"><label class="ui-label">Full name</label><input class="ui-input" value="{{ g.name }}" style="height:40px"></div>
+              <div class="ui-field"><label class="ui-label">Mobile</label><input class="ui-input" value="{{ g.phone }}" style="height:40px"></div>
+              <div class="ui-field"><label class="ui-label">Email</label><input class="ui-input" value="{{ g.email }}" style="height:40px"></div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:14px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" checked="{{ g.primary }}" hint-size="16px,16px"></x-import>Primary contact</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:14px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" checked="{{ true }}" hint-size="16px,16px"></x-import>Receives SMS &amp; email</label>
+            </div>
+          </sc-for>
+          <button type="button" class="ui-btn ui-btn--outline" style="height:40px;align-self:flex-start;border-style:dashed"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="user-plus" hint-size="16px,16px"></x-import>Add guardian or emergency contact</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ st.s3 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0;font-size:14px;color:var(--muted-foreground)">Health data is encrypted and masked by default. Every view is logged.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+            <div class="ui-field"><label class="ui-label">Manitoba Health card number</label><input class="ui-input" type="password" value="123456789" style="height:40px"></div>
+            <div class="ui-field"><label class="ui-label">Allergies</label><input class="ui-input" placeholder="e.g. Peanuts — carries EpiPen" style="height:40px"></div>
+            <div class="ui-field"><label class="ui-label">Medical conditions</label><input class="ui-input" placeholder="None recorded" style="height:40px"></div>
+          </div>
+          <div style="height:1px;background:var(--border)"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:14px;font-weight:600">Custom fields</span><button type="button" class="ui-btn ui-btn--link ui-btn--xs" onClick="{{ goFields }}" style="padding:0">Manage custom fields</button></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+            <sc-for list="{{ customFields }}" as="c" hint-placeholder-count="4">
+              <div class="ui-field"><label class="ui-label">{{ c.label }}</label><input class="ui-input" placeholder="{{ c.ph }}" style="height:40px"></div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ st.s4 }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+          <sc-for list="{{ review }}" as="rv" hint-placeholder-count="4">
+            <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:10px;background:#FFFFFF">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:600">{{ rv.title }}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--xs" onClick="{{ rv.edit }}">Edit</button></div>
+              <sc-for list="{{ rv.items }}" as="i" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span style="color:var(--muted-foreground)">{{ i.k }}</span><span style="text-align:right">{{ i.v }}</span></div></sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <div style="display:flex;justify-content:space-between;gap:8px;padding-top:16px;border-top:1px solid var(--border)">
+        <button type="button" class="ui-btn ui-btn--ghost" onClick="{{ back }}" disabled="{{ noBack }}" style="height:40px">Back</button>
+        <button type="button" class="ui-btn ui-btn--default" onClick="{{ next }}" style="height:40px">{{ nextLabel }}</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ r.profile }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Student Profile" style="display:flex;flex-direction:column;gap:20px">
+    <nav aria-label="Breadcrumb"><ol style="display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted-foreground)"><li><a href="#students" onClick="{{ goList }}" style="color:var(--muted-foreground)">Students</a></li><li aria-hidden="true">/</li><li aria-current="page" style="color:var(--foreground)">{{ p.name }}</li></ol></nav>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+      <div style="display:flex;gap:16px;align-items:center">
+        <button type="button" onClick="{{ pickP }}" aria-label="Change photo" title="Change photo" style="position:relative;width:72px;height:72px;flex:none;border-radius:9999px;border:0;padding:0;cursor:pointer;background:transparent">
+            <span class="ui-avatar" style="width:72px;height:72px"><sc-if value="{{ pHas }}" hint-placeholder-val="{{ false }}"><img src="{{ pPhoto }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;border-radius:9999px"></sc-if><sc-if value="{{ pNone }}" hint-placeholder-val="{{ true }}"><span class="ui-avatar-fallback" style="font-size:22px">{{ p.initials }}</span></sc-if></span>
+            <span style="position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:9999px;background:var(--card);border:1px solid var(--border);display:grid;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.08)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="camera" hint-size="14px,14px"></x-import></span>
+          </button>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ p.name }}</h1>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted-foreground)"><span style="font-family:var(--font-mono);font-size:13px">{{ p.id }}</span><span>·</span><span>{{ p.cls }}</span><span>·</span><span>Roll {{ p.roll }}</span><span>·</span><span>{{ p.campus }}</span><span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ p.dot }}"></span>{{ p.status }}</span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="ui-btn ui-btn--outline" onClick="{{ msgGuardians }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="send" hint-size="16px,16px"></x-import>Message guardians</button>
+        <button type="button" class="ui-btn ui-btn--default" style="height:40px">Edit profile</button>
+      </div>
+    </div>
+    <div class="ui-tabs-list" role="tablist" style="align-self:flex-start;max-width:100%;overflow-x:auto">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button type="button" role="tab" class="ui-tabs-trigger" data-state="{{ t.state }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
+    </div>
+
+    <sc-if value="{{ tb.overview }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start">
+        <div class="ui-card" style="padding:20px;gap:12px">
+          <span style="font-size:14px;font-weight:600">Student details</span>
+          <sc-for list="{{ details }}" as="d" hint-placeholder-count="8"><div style="display:flex;justify-content:space-between;gap:16px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--border)"><span style="color:var(--muted-foreground)">{{ d.k }}</span><span style="text-align:right">{{ d.v }}</span></div></sc-for>
+          <div style="display:flex;justify-content:space-between;gap:16px;font-size:14px;padding:6px 0;align-items:center"><span style="color:var(--muted-foreground)">Date of birth</span><span style="display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums">{{ dob }}<button type="button" class="ui-btn ui-btn--ghost ui-btn--xs" onClick="{{ revealDob }}">{{ dobCta }}</button></span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="ui-card" style="padding:20px;gap:12px">
+            <span style="font-size:14px;font-weight:600">Attendance · this term</span>
+            <div style="display:flex;gap:24px;flex-wrap:wrap"><sc-for list="{{ att }}" as="a" hint-placeholder-count="4"><div style="display:flex;flex-direction:column"><span style="font-size:24px;font-weight:600;font-variant-numeric:tabular-nums">{{ a.v }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ a.k }}</span></div></sc-for></div>
+            <span style="font-size:12px;color:var(--muted-foreground)">Marked by class teachers in the Teacher Portal.</span>
+          </div>
+          <div class="ui-card" style="padding:20px;gap:12px">
+            <span style="font-size:14px;font-weight:600">Tags &amp; goals</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="ui-badge ui-badge--secondary">Reading support</span><span class="ui-badge ui-badge--secondary">Bus Route 3</span><span class="ui-badge ui-badge--outline">House: Blue</span></div>
+            <span style="font-size:14px;color:var(--muted-foreground);text-wrap:pretty">Goal · Read 20 minutes daily at home (set by Sarah Mitchell, 2026-09-08)</span>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ tb.guardians }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+        <sc-for list="{{ guardians }}" as="g" hint-placeholder-count="2">
+          <div class="ui-card" style="padding:20px;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:600">{{ g.name }}</span><span class="ui-badge ui-badge--secondary">{{ g.rel }}</span></div>
+            <span style="font-size:14px;font-variant-numeric:tabular-nums">{{ g.phone }}</span>
+            <span style="font-size:14px;color:var(--muted-foreground)">{{ g.email }}</span>
+            <span style="font-size:12px;color:var(--muted-foreground)">Parent portal: invite in Phase 2</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ tb.health }}" hint-placeholder-val="{{ false }}">
+      <div class="ui-card" style="padding:20px;gap:12px;max-width:720px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:14px;font-weight:600">Health &amp; medical</span><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ revealHealth }}" style="height:32px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="eye" hint-size="14px,14px"></x-import>{{ healthCta }}</button></div>
+        <sc-for list="{{ health }}" as="h" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--border)"><span style="color:var(--muted-foreground)">{{ h.k }}</span><span style="text-align:right">{{ h.v }}</span></div></sc-for>
+        <span style="font-size:12px;color:var(--muted-foreground)">Revealing is recorded in the Audit Log with your name and time.</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ tb.history }}" hint-placeholder-val="{{ false }}">
+      <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);max-width:880px;background:#FFFFFF"><table class="ui-table"><thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)"><th style="padding-left:16px">Session</th><th>Grade</th><th>Campus</th><th>Class teacher</th><th>Source</th></tr></thead><tbody>
+        <sc-for list="{{ history }}" as="h" hint-placeholder-count="3"><tr style="height:48px"><td style="padding-left:16px;font-variant-numeric:tabular-nums">{{ h.y }}</td><td>{{ h.c }}</td><td>{{ h.b }}</td><td>{{ h.t }}</td><td><span class="ui-badge ui-badge--outline">{{ h.s }}</span></td></tr></sc-for>
+      </tbody></table></div>
+    </sc-if>
+    <sc-if value="{{ tb.activity }}" hint-placeholder-val="{{ false }}">
+      <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-width:720px">
+        <sc-for list="{{ activity }}" as="e" hint-placeholder-count="5">
+          <li style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+            <span style="width:32px;height:32px;border-radius:var(--radius-md);background:var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="{{ e.icon }}" hint-size="14px,14px"></x-import></span>
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px">{{ e.text }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ e.who }} · {{ e.when }}</span></span>
+          </li>
+        </sc-for>
+      </ol>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="ui-overlay" onClick="{{ closeMore }}"></div>
+  <div role="dialog" aria-modal="true" class="ui-sheet ui-sheet--right" style="width:100%;max-width:400px;gap:0">
+    <div class="ui-sheet-header" style="padding:20px 24px;border-bottom:1px solid var(--border)"><h2 class="ui-sheet-title" style="font-size:18px">More filters</h2><p class="ui-dialog-description">All search criteria, grouped so the directory stays calm.</p></div>
+    <div style="flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
+      <div class="ui-field"><label class="ui-label">Gender</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Any</option><option>Female</option><option>Male</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+      <div class="ui-field"><label class="ui-label">Date of birth between</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input type="date" class="ui-input" style="height:40px"><input type="date" class="ui-input" style="height:40px"></div><label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-top:4px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" hint-size="16px,16px"></x-import>Match year too (off = birthdays in range)</label></div>
+      <div class="ui-field"><label class="ui-label">Custom field</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Any field</option><sc-for list="{{ customFields }}" as="c" hint-placeholder-count="4"><option>{{ c.label }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div><input class="ui-input" placeholder="Value" style="height:40px;margin-top:8px"></div>
+      <label style="display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" hint-size="16px,16px"></x-import>Has health alert</label>
+      <label style="display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" hint-size="16px,16px"></x-import>Staff child</label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;padding:16px 24px;border-top:1px solid var(--border)"><button type="button" class="ui-btn ui-btn--ghost" onClick="{{ reset }}" style="height:44px">Reset</button><button type="button" class="ui-btn ui-btn--default" onClick="{{ closeMore }}" style="height:44px">Show {{ shown }} results</button></div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;route&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;students&quot;,&quot;options&quot;:[&quot;students&quot;,&quot;student-new&quot;,&quot;student-profile&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;go&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;toast&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;mobile&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;empty&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const OK = 'var(--success)', WARN = 'oklch(0.75 0.15 75)', MUTED = 'var(--muted-foreground)';
+const TONE = { Enrolled: OK, Pending: WARN, Withdrawn: MUTED, Graduated: MUTED };
+const STU = [
+  ['STU-24018', 'Aarav Sandhu', 'M', 10, 'Grade 5-A', '07', 'Weston Campus', 'Gurpreet & Manpreet Sandhu', '(204) 555-0118', 'Enrolled', false],
+  ['STU-24102', 'Maya Thompson', 'F', 8, 'Grade 3-B', '14', 'Weston Campus', 'Chris Thompson', '(204) 555-0192', 'Enrolled', false],
+  ['STU-23877', 'Liam Nguyen', 'M', 13, 'Grade 8-A', '11', 'Second Campus', 'Minh & Linh Nguyen', '(204) 555-0133', 'Enrolled', false],
+  ['STU-25003', 'Harleen Gill', 'F', 5, 'Kindergarten-A', '03', 'Second Campus', 'Harjit Gill', '(204) 555-0177', 'Pending', true],
+  ['STU-24310', 'Jaskaran Gill', 'M', 9, 'Grade 4-A', '09', 'Weston Campus', 'Harjit Gill', '(204) 555-0177', 'Enrolled', false],
+  ['STU-24441', 'Noor Brar', 'F', 10, 'Grade 5-A', '02', 'Weston Campus', 'Kulwant & Navneet Brar', '(204) 555-0144', 'Enrolled', false],
+  ['STU-25012', 'Ethan Friesen', 'M', 6, 'Grade 1-A', '18', 'Weston Campus', 'Mark & Anna Friesen', '(204) 555-0161', 'Enrolled', true],
+  ['STU-23654', 'Mehar Grewal', 'F', 12, 'Grade 7-A', '05', 'Second Campus', 'Sukhdev Grewal', '(204) 555-0154', 'Enrolled', false],
+  ['STU-24777', 'Sofia Reyes', 'F', 7, 'Grade 2-A', '16', 'Weston Campus', 'Carlos & Maria Reyes', '(204) 555-0199', 'Enrolled', false],
+  ['STU-22451', 'Noah Tremblay', 'M', 15, 'Grade 10-A', '—', 'Weston Campus', 'Luc Tremblay', '(204) 555-0101', 'Withdrawn', false],
+].map(r => ({ id: r[0], name: r[1], gender: r[2] === 'M' ? 'Male' : 'Female', age: r[3], cls: r[4], roll: r[5], campus: r[6], guardians: r[7], phone: r[8], status: r[9], isNew: r[10] }));
+const STEPS = ['Student', 'Class placement', 'Guardians', 'Health & custom fields', 'Review'];
+const CUSTOM = [['Home language', 'e.g. Punjabi'], ['Previous school', 'School name'], ['Bus route', 'Assigned by transport'], ['Photo consent', 'Yes / No']];
+
+class Component extends DCLogic {
+  state = { q: '', campus: '', cls: '', status: '', newF: '', sel: {}, more: false, step: 0, linked: false, tab: 'overview', dob: false, health: false };
+  componentDidMount() { this._ph = () => this.forceUpdate(); window.addEventListener('ds-photos', this._ph); }
+  componentWillUnmount() { window.removeEventListener('ds-photos', this._ph); }
+  componentDidUpdate(pp) { if ((pp.params || {}).id !== (this.props.params || {}).id && (this.state.tab !== 'overview' || this.state.dob || this.state.health)) this.setState({ tab: 'overview', dob: false, health: false }); }
+  renderVals() {
+    const p = this.props, s = this.state, route = p.route || 'students', mobile = !!p.mobile;
+    const go = (r, x) => (e) => { if (e && e.preventDefault) e.preventDefault(); p.go && p.go(r, x); };
+    const toast = (t, d) => p.toast && p.toast(t, d);
+    const q = s.q.toLowerCase();
+    const src = p.empty ? [] : STU;
+    const list = src.filter(x => (!q || (x.name + x.id + x.roll + x.guardians).toLowerCase().includes(q)) && (!s.campus || x.campus === s.campus) && (!s.cls || x.cls.startsWith(s.cls)) && (!s.status || x.status === s.status) && (!s.newF || (s.newF === 'New') === x.isNew));
+    const rows = list.map(x => ({ ...x, initials: x.name.split(' ').map(n => n[0]).join(''), dot: TONE[x.status], sel: !!s.sel[x.id], rowState: s.sel[x.id] ? 'selected' : undefined, opacity: x.status === 'Withdrawn' ? 0.6 : 1, toggle: (v) => this.setState(st => ({ sel: { ...st.sel, [x.id]: v } })), open: go('student-profile', { id: x.id }) }));
+    const selCount = Object.values(s.sel).filter(Boolean).length;
+    const mk = (label, key, all, opts) => ({ label, value: s[key], border: s[key] ? 'solid' : 'dashed', set: (e) => this.setState({ [key]: e.target.value }), options: [{ v: '', l: all }, ...opts.map(o => ({ v: o, l: o }))] });
+    const filters = [mk('Campus', 'campus', 'All campuses', ['Weston Campus', 'Second Campus']), mk('Class', 'cls', 'All classes', ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 7', 'Grade 8', 'Grade 10']), mk('Status', 'status', 'Any status', ['Enrolled', 'Pending', 'Withdrawn']), mk('New student', 'newF', 'New & returning', ['New', 'Returning'])];
+    const active = ['campus', 'cls', 'status', 'newF'].some(k => s[k]) || !!s.q;
+    const person = STU.find(x => x.id === (p.params || {}).id) || STU[0];
+    const tabs = [['overview', 'Overview'], ['guardians', 'Guardians'], ['health', 'Health'], ['history', 'Class history'], ['activity', 'Activity']];
+    const gl = person.guardians.split(' & ');
+    const last = person.name.split(' ')[1];
+    const guardians = (route === 'student-new' ? [['Father', 'Harjit Gill', '(204) 555-0177', 'harjit.gill@example.ca', true], ['Mother', 'Rajvir Gill', '(204) 555-0178', 'rajvir.gill@example.ca', false]] : gl.map((g, i) => [i ? 'Mother' : 'Father', g.includes(' ') ? g : g + ' ' + last, person.phone.replace(/..$/, String(18 + i)), g.split(' ')[0].toLowerCase() + '.' + last.toLowerCase() + '@example.ca', i === 0]))
+      .map(([rel, name, phone, email, primary]) => ({ rel, name, phone, email, primary }));
+    const PH = window.DSPhotos, NEWK = 'Simran Gill', newPhoto = PH ? PH.get(NEWK) : '', pPhoto = PH ? PH.get(person.name) : '';
+    return {
+      newPhoto, newHas: !!newPhoto, newNone: !newPhoto, newLbl: newPhoto ? 'Replace photo' : 'Upload photo', pickNew: () => PH && PH.pick(u => { PH.set(NEWK, u); p.toast && p.toast('Photo added', 'Cropped to a 320 × 320 square'); }), recropNew: () => PH && newPhoto && PH.crop(newPhoto, u => PH.set(NEWK, u)), removeNew: () => PH && PH.set(NEWK, ''),
+      pPhoto, pHas: !!pPhoto, pNone: !pPhoto, pickP: () => PH && PH.pick(u => { PH.set(person.name, u); p.toast && p.toast('Photo updated', person.name); }),
+      r: { list: route === 'students', add: route === 'student-new', profile: route === 'student-profile' },
+      mobile, desk: !mobile, goImport: go('import'), goNew: go('student-new'), goList: go('students'), goFields: go('custom-fields'),
+      total: src.length, q: s.q, onQ: (e) => this.setState({ q: e.target.value }), filters, hasActive: active,
+      reset: () => this.setState({ q: '', campus: '', cls: '', status: '', newF: '' }),
+      openMore: () => this.setState({ more: true }), closeMore: () => this.setState({ more: false }), moreOpen: s.more,
+      rows, shown: rows.length, showTable: !mobile && rows.length > 0, showCards: mobile && rows.length > 0, noRows: rows.length === 0,
+      emptyTitle: src.length ? 'No students match' : 'No students yet', emptyDesc: src.length ? 'Try a registration number or a parent’s name.' : 'Import your student data file to bring in students, guardians and custom fields together.',
+      allSel: rows.length > 0 && rows.every(r => r.sel), toggleAll: (v) => this.setState({ sel: v ? Object.fromEntries(rows.map(r => [r.id, true])) : {} }),
+      hasSel: selCount > 0, selCount, clearSel: () => this.setState({ sel: {} }),
+      bulk: ['Change class', 'Assign house', 'Message guardians', 'Export'].map(l => ({ label: l, run: () => { toast(l + ' · ' + selCount + ' students', l === 'Export' ? 'Exports are logged and restricted by role.' : 'Recorded in the Audit Log.'); this.setState({ sel: {} }); } })),
+      stepList: STEPS.map(t => ({ title: t })), step: s.step, stepNo: s.step + 1, stepTitle: STEPS[s.step], goStep: (i) => this.setState({ step: i }),
+      st: { s0: s.step === 0, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4 },
+      noBack: s.step === 0, back: () => this.setState({ step: Math.max(0, s.step - 1) }),
+      next: () => { if (s.step < 4) { this.setState({ step: s.step + 1 }); window.scrollTo(0, 0); } else { toast('Student admitted', 'Simran Gill · Grade 1-A · STU-26114'); p.go && p.go('student-profile', { id: 'STU-25003' }); } },
+      nextLabel: s.step === 4 ? 'Admit Student' : 'Continue',
+      linkSibling: () => { this.setState({ linked: true }); toast('Guardian linked', 'Harjit Gill now appears on both students.'); }, linkLabel: s.linked ? 'Linked' : 'Link guardian',
+      guardians, customFields: CUSTOM.map(([label, ph]) => ({ label, ph })),
+      review: [
+        { title: 'Student', step: 0, items: [['Name', 'Simran Gill'], ['Reg no', 'STU-26114'], ['Date of birth', '2019-04-11']] },
+        { title: 'Class placement', step: 1, items: [['Campus', 'Weston Campus'], ['Class', 'Grade 1-A'], ['Roll', '23'], ['Admission', '2026-10-05']] },
+        { title: 'Guardians', step: 2, items: [['Primary', 'Harjit Gill' + (s.linked ? ' (linked)' : '')], ['Second', 'Rajvir Gill']] },
+        { title: 'Health & custom fields', step: 3, items: [['Health card', '•••• 6789'], ['Custom fields', '2 of 4 filled']] },
+      ].map(x => ({ title: x.title, items: x.items.map(([k, v]) => ({ k, v })), edit: () => this.setState({ step: x.step }) })),
+      p: { ...person, initials: person.name.split(' ').map(n => n[0]).join(''), dot: TONE[person.status] },
+      msgGuardians: go('circular-new'),
+      tabs: tabs.map(([v, l]) => ({ label: l, state: s.tab === v ? 'active' : 'inactive', pick: () => this.setState({ tab: v }) })),
+      tb: Object.fromEntries(tabs.map(([v]) => [v, s.tab === v])),
+      details: [['Gender', person.gender], ['Class', person.cls], ['Student number', person.roll], ['Campus', person.campus], ['Admission date', '2021-09-03'], ['Student type', person.isNew ? 'New' : 'Returning'], ['Home language', 'Punjabi'], ['Primary contact', person.phone]].map(([k, v]) => ({ k, v })),
+      dob: s.dob ? '2016-03-14' : '••• ••, 20••', dobCta: s.dob ? 'Hide' : 'Reveal',
+      revealDob: () => { if (!s.dob) toast('Access logged', 'Viewing date of birth is recorded in the Audit Log.'); this.setState({ dob: !s.dob }); },
+      att: [['96%', 'Present'], ['2', 'Absent'], ['1', 'Late'], ['0', 'Excused']].map(([v, k]) => ({ v, k })),
+      healthCta: s.health ? 'Hide' : 'Reveal',
+      revealHealth: () => { if (!s.health) toast('Access logged', 'Health data view recorded in the Audit Log.'); this.setState({ health: !s.health }); },
+      health: [['Manitoba Health card', s.health ? '123 456 789' : '•••• 6789'], ['Allergies', s.health ? 'Peanuts — EpiPen in office' : 'Hidden'], ['Conditions', s.health ? 'Mild asthma' : 'Hidden'], ['Family doctor', s.health ? 'Dr. K. Bains · (204) 555-0300' : 'Hidden']].map(([k, v]) => ({ k, v })),
+      history: [['2026–27', person.cls, person.campus, 'Sarah Mitchell', 'New system'], ['2025–26', 'Grade 4-A', person.campus, 'Emily Chen', 'Data import'], ['2024–25', 'Grade 3-A', person.campus, 'Harpreet Grewal', 'Data import']].map(([y, c, b, t, sr]) => ({ y, c, b, t, s: sr })),
+      activity: [['clipboard-check', 'Marked late · 8:52 AM', 'Sarah Mitchell', '2026-09-24'], ['eye', 'Health data revealed', 'Jas Brar', '2026-09-12'], ['upload', 'Imported from previous system (reg no matched)', 'System', '2026-08-30']].map(([icon, text, who, when]) => ({ icon, text, who, when })),
+    };
+  }
+}
+</script>
+</body>
+</html>

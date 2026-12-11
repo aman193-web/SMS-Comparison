@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="vendor/fonts.css"><script src="vendor/react.js"></script><script src="vendor/react-dom.js"></script><script src="./support.js"></script>
+</head>
+<body>
+<template data-ds-template><x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/base.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/components/components.css">
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/styles.css">
+  <script src="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/_ds_bundle.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-sans,Geist,system-ui,sans-serif);-webkit-font-smoothing:antialiased}
+    a{color:var(--foreground);text-underline-offset:4px}
+    a:hover{color:var(--foreground);text-decoration:underline}
+    button{font-family:inherit}
+    input,select,textarea{font-family:inherit}
+  </style>
+<style>
+:root{--background:#F2F4F5;--foreground:#111827;--card:#FFFFFF;--card-foreground:#111827;--popover:#FFFFFF;--popover-foreground:#111827;--primary:#054431;--primary-foreground:#FFFFFF;--secondary:#F2F4F5;--secondary-foreground:#111827;--muted:#F4F5F7;--muted-foreground:#6B7280;--accent:#F2F4F5;--accent-foreground:#111827;--border:#E3E6EA;--input:#D5D9DF;--ring:#054431;--chart-1:#054431;--chart-2:#00B894;--chart-3:#3B82F6;--chart-4:#9CA3AF;--chart-5:#111827;--sidebar:#FFFFFF;--sidebar-foreground:#111827;--sidebar-primary:#054431;--sidebar-primary-foreground:#FFFFFF;--sidebar-accent:color-mix(in oklab,#054431 9%,#FFFFFF);--sidebar-accent-foreground:#054431;--sidebar-border:#E3E6EA;--sidebar-ring:#054431;--success:#00B894;--success-soft:color-mix(in oklab,#00B894 13%,#FFFFFF);--success-ink:color-mix(in oklab,#00B894 55%,#054431);--info:#3B82F6;--info-soft:color-mix(in oklab,#3B82F6 11%,#FFFFFF);--info-ink:color-mix(in oklab,#3B82F6 75%,#111827)}
+.ui-btn--outline,.ui-input-group,.ui-input,.ui-select-trigger,.ui-native-select,.ui-textarea{background:var(--card)}.ui-btn--outline:hover{background:var(--accent)}
+</style>
+<script src="interactions.js"></script>
+<script src="student-photos.js"></script>
+</helmet>
+<div style="display:flex;min-height:100vh;background:var(--background)">
+  <sc-if value="{{ showRail }}" hint-placeholder-val="{{ true }}">
+    <aside aria-label="Primary" style="position:sticky;top:0;height:100vh;width:{{ railW }};flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid var(--sidebar-border);background:var(--sidebar);transition:width 200ms ease">
+      <div style="display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;border-bottom:1px solid var(--sidebar-border)">
+        <div style="width:32px;height:32px;flex-shrink:0;border-radius:var(--radius-md);background:var(--primary);color:var(--primary-foreground);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;letter-spacing:-0.02em">DS</div>
+        <sc-if value="{{ railOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;min-width:0;line-height:1.2">
+            <span style="font-size:14px;font-weight:600;white-space:nowrap">Dasmesh School</span>
+            <span style="font-size:12px;color:var(--muted-foreground)">Admin Foundation</span>
+          </div>
+        </sc-if>
+      </div>
+      <div style="padding:12px 8px 0">
+        <sc-if value="{{ railOpen }}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ openCmd }}" style="width:100%;height:36px;gap:8px;color:var(--muted-foreground);font-weight:400;justify-content:flex-start;padding:0 10px">
+            <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="search" hint-size="14px,14px"></x-import>
+            <span style="flex:1;text-align:left">Search features</span>
+            <span class="ui-kbd-group"><span class="ui-kbd">⌘</span><span class="ui-kbd">K</span></span>
+          </button>
+        </sc-if>
+        <sc-if value="{{ railClosed }}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="ui-sidebar-menu-button" title="Search features (⌘K)" onClick="{{ openCmd }}" style="height:36px;justify-content:center">
+            <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="search" hint-size="16px,16px"></x-import>
+          </button>
+        </sc-if>
+      </div>
+      <nav style="flex:1;overflow-y:auto;padding:8px">
+        <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;gap:2px;padding:4px 0 8px">
+            <sc-if value="{{ railOpen }}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="ui-sidebar-group-label" onClick="{{ g.toggle }}" aria-expanded="{{ g.exp }}" style="height:28px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px;border:0;background:transparent;border-radius:var(--radius-md);cursor:pointer;font-size:12px;font-weight:500;color:var(--muted-foreground);font-family:inherit" style-hover="background:var(--sidebar-accent)"><span>{{ g.label }}</span><span style="display:inline-flex;transform:{{ g.rot }};transition:transform 150ms ease;opacity:.7"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="14px,14px"></x-import></span></button>
+            </sc-if>
+            <sc-if value="{{ railClosed }}" hint-placeholder-val="{{ false }}">
+              <div style="height:1px;background:var(--sidebar-border);margin:4px 6px"></div>
+            </sc-if>
+            <sc-if value="{{ g.show }}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+              <button type="button" class="ui-sidebar-menu-button" data-active="{{ it.active }}" aria-current="{{ it.current }}" title="{{ it.label }}" onClick="{{ it.go }}" style="height:36px;justify-content:{{ railJustify }}">
+                <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="{{ it.icon }}" hint-size="16px,16px"></x-import>
+                <sc-if value="{{ railOpen }}" hint-placeholder-val="{{ true }}"><span style="flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.label }}</span></sc-if>
+                <sc-if value="{{ it.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted-foreground)">{{ it.badge }}</span></sc-if>
+              </button>
+            </sc-for>
+            </sc-if>
+          </div>
+        </sc-for>
+      </nav>
+      <div style="border-top:1px solid var(--sidebar-border);padding:8px;display:flex;flex-direction:column;gap:2px">
+        <a href="Foundation.dc.html" class="ui-sidebar-menu-button" title="Foundation &amp; IA" style="height:36px;text-decoration:none;justify-content:{{ railJustify }}">
+          <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="book-open" hint-size="16px,16px"></x-import>
+          <sc-if value="{{ railOpen }}" hint-placeholder-val="{{ true }}"><span>Foundation &amp; IA</span></sc-if>
+        </a>
+        <button type="button" class="ui-sidebar-menu-button" title="Collapse sidebar" onClick="{{ toggleRail }}" style="height:36px;justify-content:{{ railJustify }}">
+          <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="panel-left" hint-size="16px,16px"></x-import>
+          <sc-if value="{{ railOpen }}" hint-placeholder-val="{{ true }}"><span style="flex:1;text-align:left">Collapse</span><span class="ui-kbd">⌘B</span></sc-if>
+        </button>
+      </div>
+    </aside>
+  </sc-if>
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <header style="position:sticky;top:0;z-index:30;height:56px;min-width:0;display:flex;align-items:center;gap:8px;padding:0 {{ headPad }};border-bottom:1px solid var(--border);background:var(--card);backdrop-filter:saturate(1.2)">
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Open navigation" onClick="{{ openMobileNav }}" style="width:44px;height:44px">
+          <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="panel-left" hint-size="18px,18px"></x-import>
+        </button>
+      </sc-if>
+
+
+      <div style="flex:1;display:flex;justify-content:flex-start;min-width:0">
+        <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
+          <div style="position:relative;width:100%;max-width:440px">
+            <div class="ui-input-group" style="height:36px;background:var(--card)">
+              <span style="display:flex;padding-left:10px;color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="users" hint-size="16px,16px"></x-import></span>
+              <input ref="{{ peopleRef }}" type="search" aria-label="Search students or employees" placeholder="Search students or employees..." value="{{ pq }}" onChange="{{ onPeopleInput }}" onFocus="{{ openPeople }}" style="flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;padding:0 10px;font-size:14px;color:inherit">
+              <span class="ui-kbd" style="margin-right:8px">/</span>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="position:relative">
+        <button type="button" class="ui-btn ui-btn--ghost" onClick="{{ toggleCtx }}" aria-haspopup="menu" style="height:40px;gap:8px;padding:0 10px;max-width:{{ ctxMax }}">
+          <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="building" hint-size="16px,16px"></x-import>
+          <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}"><span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;min-width:0">
+            <span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">Dasmesh School</span>
+            <span style="font-size:12px;color:var(--muted-foreground);white-space:nowrap">{{ campus }}</span>
+          </span></sc-if>
+          <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevrons-up-down" hint-size="14px,14px"></x-import>
+        </button>
+        <sc-if value="{{ ctxOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="ui-popover ui-menu" role="menu" style="position:absolute;top:calc(100% + 6px);right:0;width:280px;padding:4px">
+            <div class="ui-menu-label ui-menu-label--muted" style="padding:6px 8px;font-size:12px;color:var(--muted-foreground)">School</div>
+            <sc-for list="{{ schoolOpts }}" as="o" hint-placeholder-count="2">
+              <button type="button" class="ui-menu-item" onClick="{{ o.pick }}" style="width:100%;border:0;background:transparent;text-align:left;height:36px">
+                <span style="flex:1">{{ o.label }}</span>
+                <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="check" hint-size="14px,14px"></x-import></sc-if>
+              </button>
+            </sc-for>
+            <div class="ui-menu-sep" style="height:1px;background:var(--border);margin:4px -4px"></div>
+            <div class="ui-menu-label ui-menu-label--muted" style="padding:6px 8px;font-size:12px;color:var(--muted-foreground)">Campus scope</div>
+            <sc-for list="{{ campusOpts }}" as="o" hint-placeholder-count="3">
+              <button type="button" class="ui-menu-item" onClick="{{ o.pick }}" style="width:100%;border:0;background:transparent;text-align:left;height:36px">
+                <span style="flex:1">{{ o.label }}</span>
+                <span style="font-size:12px;color:var(--muted-foreground)">{{ o.meta }}</span>
+                <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="check" hint-size="14px,14px"></x-import></sc-if>
+              </button>
+            </sc-for>
+            <div class="ui-menu-sep" style="height:1px;background:var(--border);margin:4px -4px"></div>
+            <button type="button" class="ui-menu-item" onClick="{{ goBranches }}" style="width:100%;border:0;background:transparent;text-align:left;height:36px">
+              <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="settings" hint-size="14px,14px"></x-import>Manage campuses
+            </button>
+          </div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
+        <div style="position:relative">
+          <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ toggleYear }}" aria-haspopup="listbox" style="height:36px;gap:6px">
+            <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="calendar" hint-size="14px,14px"></x-import>
+            <span style="font-variant-numeric:tabular-nums">{{ ay }}</span>
+            <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="14px,14px"></x-import>
+          </button>
+          <sc-if value="{{ yearOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="ui-popover" role="listbox" style="position:absolute;top:calc(100% + 6px);right:0;width:220px;padding:4px">
+              <sc-for list="{{ yearOpts }}" as="o" hint-placeholder-count="3">
+                <button type="button" class="ui-menu-item" onClick="{{ o.pick }}" style="width:100%;border:0;background:transparent;text-align:left;height:36px">
+                  <span style="flex:1;font-variant-numeric:tabular-nums">{{ o.label }}</span>
+                  <span style="font-size:12px;color:var(--muted-foreground)">{{ o.meta }}</span>
+                  <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="check" hint-size="14px,14px"></x-import></sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search students or employees" onClick="{{ openPeople }}" style="width:44px;height:44px">
+          <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="users" hint-size="18px,18px"></x-import>
+        </button>
+      </sc-if>
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search features and actions" onClick="{{ openCmd }}" style="width:44px;height:44px">
+          <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="search" hint-size="18px,18px"></x-import>
+        </button>
+      </sc-if>
+
+      <div style="position:relative">
+        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Notifications, 3 unread" onClick="{{ toggleNotif }}" style="width:40px;height:40px;position:relative">
+          <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="bell" hint-size="18px,18px"></x-import>
+          <span style="position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:9999px;background:var(--destructive);border:2px solid var(--card)"></span>
+        </button>
+        <sc-if value="{{ notifOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="ui-popover" style="position:fixed;top:60px;right:{{ popRight }};width:min(360px,calc(100vw - 24px));padding:0;overflow:hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)">
+              <span style="font-size:14px;font-weight:600">Notifications</span>
+              <button type="button" class="ui-btn ui-btn--ghost ui-btn--xs" onClick="{{ toggleNotif }}">Mark all read</button>
+            </div>
+            <sc-for list="{{ notifications }}" as="n" hint-placeholder-count="4">
+              <button type="button" onClick="{{ n.go }}" style="display:flex;gap:12px;width:100%;text-align:left;padding:12px 16px;border:0;border-bottom:1px solid var(--border);background:transparent;cursor:pointer;color:inherit">
+                <span style="width:8px;height:8px;border-radius:9999px;margin-top:6px;flex-shrink:0;background:{{ n.dot }}"></span>
+                <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                  <span style="font-size:14px;font-weight:500">{{ n.title }}</span>
+                  <span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">{{ n.body }}</span>
+                  <span style="font-size:12px;color:var(--muted-foreground)">{{ n.time }}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="position:relative">
+        <button type="button" onClick="{{ toggleProfile }}" aria-label="Account menu" style="border:0;background:transparent;padding:0;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center">
+          <span class="ui-avatar" style="width:32px;height:32px"><span class="ui-avatar-fallback" style="font-size:12px;font-weight:500">AK</span></span>
+        </button>
+        <sc-if value="{{ profileOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="ui-popover ui-menu" style="position:absolute;top:calc(100% + 6px);right:0;width:240px;padding:4px">
+            <div style="padding:8px;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:14px;font-weight:600">Amrit Kaur</span>
+              <span style="font-size:12px;color:var(--muted-foreground)">admin@dasmesh-demo.ca</span>
+              <span style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap"><span class="ui-badge ui-badge--secondary">Administrator</span><span class="ui-badge ui-badge--outline">All campuses</span></span>
+            </div>
+            <div style="height:1px;background:var(--border);margin:4px -4px"></div>
+            <button type="button" class="ui-menu-item" onClick="{{ goSecurity }}" style="width:100%;border:0;background:transparent;height:36px">
+              <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="eye" hint-size="14px,14px"></x-import>Security &amp; sessions
+            </button>
+            <button type="button" class="ui-menu-item" onClick="{{ goLocal }}" style="width:100%;border:0;background:transparent;height:36px">
+              <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="14px,14px"></x-import>Language: English
+            </button>
+            <div style="height:1px;background:var(--border);margin:4px -4px"></div>
+            <button type="button" class="ui-menu-item" onClick="{{ toggleProfile }}" style="width:100%;border:0;background:transparent;height:36px">
+              <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="log-out" hint-size="14px,14px"></x-import>Log out
+            </button>
+          </div>
+        </sc-if>
+      </div>
+    </header>
+
+    <main id="main" style="flex:1;width:100%;max-width:100%;padding:{{ mainPad }};display:flex;flex-direction:column;gap:16px">
+<sc-if value="{{ crumbShow }}" hint-placeholder-val="{{ true }}"><nav aria-label="Breadcrumb"><ol style="display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted-foreground)"><li>{{ crumbGroup }}</li><li aria-hidden="true" style="opacity:.6">/</li><li aria-current="page" style="color:var(--foreground);font-weight:500">{{ crumbTitle }}</li></ol></nav></sc-if>
+      <sc-if value="{{ is.dash }}" hint-placeholder-val="{{ true }}">
+        <dc-import name="Dashboard" route="{{ route }}" params="{{ params }}" go="{{ go }}" toast="{{ toast }}" mobile="{{ mobile }}" empty="{{ empty }}" hint-size="100%,900px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ is.org }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Organization" route="{{ route }}" params="{{ params }}" go="{{ go }}" toast="{{ toast }}" mobile="{{ mobile }}" empty="{{ empty }}" hint-size="100%,800px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ is.staff }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Staff" route="{{ route }}" params="{{ params }}" go="{{ go }}" toast="{{ toast }}" mobile="{{ mobile }}" empty="{{ empty }}" hint-size="100%,800px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ is.stu }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Students" route="{{ route }}" params="{{ params }}" go="{{ go }}" toast="{{ toast }}" mobile="{{ mobile }}" empty="{{ empty }}" hint-size="100%,800px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ is.access }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Access" route="{{ route }}" params="{{ params }}" go="{{ go }}" toast="{{ toast }}" mobile="{{ mobile }}" empty="{{ empty }}" hint-size="100%,800px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ is.acad }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Academics" route="{{ route }}" params="{{ params }}" go="{{ go }}" toast="{{ toast }}" mobile="{{ mobile }}" empty="{{ empty }}" hint-size="100%,800px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ is.tt }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Timetable" route="{{ route }}" params="{{ params }}" go="{{ go }}" toast="{{ toast }}" mobile="{{ mobile }}" empty="{{ empty }}" hint-size="100%,800px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ is.circ }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Circulars" route="{{ route }}" params="{{ params }}" go="{{ go }}" toast="{{ toast }}" mobile="{{ mobile }}" empty="{{ empty }}" hint-size="100%,800px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ is.imp }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Import Centre" route="{{ route }}" params="{{ params }}" go="{{ go }}" toast="{{ toast }}" mobile="{{ mobile }}" empty="{{ empty }}" hint-size="100%,800px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ is.cfg }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Configuration" route="{{ route }}" params="{{ params }}" go="{{ go }}" toast="{{ toast }}" mobile="{{ mobile }}" empty="{{ empty }}" hint-size="100%,800px"></dc-import>
+      </sc-if>
+    </main>
+  </div>
+</div>
+
+<sc-if value="{{ anyPopover }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeAll }}" style="position:fixed;inset:0;z-index:25"></div>
+</sc-if>
+
+<sc-if value="{{ peopleOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:40;background:{{ peopleScrim }}" onClick="{{ closeAll }}"></div>
+  <div role="dialog" aria-label="People search" class="ui-popover" style="position:fixed;z-index:41;top:{{ peopleTop }};left:50%;transform:translateX(-50%);width:{{ peopleW }};max-height:calc(100vh - 80px);overflow:hidden;display:flex;flex-direction:column;padding:0">
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <div class="ui-command-input-wrap" style="height:52px;padding:0 12px">
+        <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="users" hint-size="16px,16px"></x-import>
+        <input autofocus type="search" class="ui-command-input" placeholder="Search students or employees..." value="{{ pq }}" onChange="{{ onPeopleInput }}" style="font-size:16px">
+      </div>
+    </sc-if>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border)">
+      <div class="ui-tabs-list" role="tablist" aria-label="Search scope" style="height:32px">
+        <sc-for list="{{ scopes }}" as="sc" hint-placeholder-count="3">
+          <button type="button" role="tab" class="ui-tabs-trigger" data-state="{{ sc.state }}" onClick="{{ sc.pick }}" style="height:26px;padding:0 10px;font-size:13px">{{ sc.label }}</button>
+        </sc-for>
+      </div>
+      <span style="font-size:12px;color:var(--muted-foreground)">Records only · no features</span>
+    </div>
+    <div style="overflow-y:auto;padding:4px">
+      <sc-for list="{{ peopleResults }}" as="p" hint-placeholder-count="5">
+        <button type="button" onClick="{{ p.open }}" style="display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px;border:0;border-radius:var(--radius-md);background:transparent;cursor:pointer;text-align:left;color:inherit" style-hover="background:var(--accent)">
+          <span class="ui-avatar" style="width:36px;height:36px;flex-shrink:0"><span class="ui-avatar-fallback" style="font-size:12px;font-weight:500">{{ p.initials }}</span></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+            <span style="display:flex;align-items:center;gap:8px;min-width:0"><span style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-family:var(--font-mono);font-size:12px;color:var(--muted-foreground)">{{ p.id }}</span></span>
+            <span style="font-size:13px;color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.role }} · {{ p.campus }}</span>
+          </span>
+          <span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ p.dot }}"></span>{{ p.status }}</span>
+        </button>
+      </sc-for>
+      <sc-if value="{{ noPeople }}" hint-placeholder-val="{{ false }}">
+        <div class="ui-command-empty" style="padding:28px 12px;color:var(--muted-foreground)">No students or employees match “{{ pq }}”.</div>
+      </sc-if>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted-foreground)">
+      <span>Looking for a page or action? Use <span class="ui-kbd">⌘K</span></span>
+      <button type="button" class="ui-btn ui-btn--link ui-btn--xs" onClick="{{ openStudentsDir }}" style="padding:0">Advanced search</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ cmdOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="ui-overlay" onClick="{{ closeAll }}"></div>
+  <div role="dialog" aria-label="Search features and actions" class="ui-dialog" style="padding:0;gap:0;max-width:min(calc(100% - 2rem),560px);top:{{ cmdTop }};overflow:hidden">
+    <div class="ui-command">
+      <div class="ui-command-input-wrap" style="height:52px">
+        <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="search" hint-size="16px,16px"></x-import>
+        <input autofocus class="ui-command-input" placeholder="Search features &amp; actions..." value="{{ q }}" onChange="{{ onCmdInput }}" onKeyDown="{{ onCmdKey }}" aria-label="Search features and actions" style="font-size:15px">
+        <span class="ui-kbd">Esc</span>
+      </div>
+      <div class="ui-command-list" style="max-height:min(420px,60vh)">
+        <sc-for list="{{ cmdGroups }}" as="cg" hint-placeholder-count="3">
+          <div class="ui-command-group">
+            <div class="ui-command-heading">{{ cg.label }}</div>
+            <sc-for list="{{ cg.items }}" as="ci" hint-placeholder-count="3">
+              <button type="button" class="ui-menu-item" onClick="{{ ci.run }}" onMouseEnter="{{ ci.hover }}" data-state="{{ ci.state }}" style="width:100%;border:0;text-align:left;height:40px;background:{{ ci.bg }}">
+                <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="{{ ci.icon }}" hint-size="16px,16px"></x-import>
+                <span style="flex:1">{{ ci.label }}</span>
+                <sc-if value="{{ ci.hasTag }}" hint-placeholder-val="{{ false }}"><span class="ui-badge ui-badge--outline" style="font-size:11px">{{ ci.tag }}</span></sc-if>
+                <span style="font-size:12px;color:var(--muted-foreground)">{{ ci.hint }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-for>
+        <sc-if value="{{ noCmd }}" hint-placeholder-val="{{ false }}">
+          <div class="ui-command-empty" style="color:var(--muted-foreground)">No features found. Searching for a person? Use the people search.</div>
+        </sc-if>
+      </div>
+      <div style="display:flex;gap:16px;padding:8px 12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted-foreground)">
+        <span style="display:flex;align-items:center;gap:4px"><span class="ui-kbd">↑</span><span class="ui-kbd">↓</span> Navigate</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="ui-kbd">↵</span> Open</span>
+        <span style="margin-left:auto">Features only · never returns student records</span>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ mobileNav }}" hint-placeholder-val="{{ false }}">
+  <div class="ui-overlay" onClick="{{ closeAll }}"></div>
+  <div role="dialog" aria-label="Navigation" class="ui-sheet ui-sheet--left" style="width:86%;max-width:300px;gap:0;background:var(--sidebar)">
+    <div style="display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;border-bottom:1px solid var(--sidebar-border)">
+      <div style="width:32px;height:32px;border-radius:var(--radius-md);background:var(--primary);color:var(--primary-foreground);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px">DS</div>
+      <div style="display:flex;flex-direction:column;line-height:1.2;flex:1">
+        <span style="font-size:14px;font-weight:600">Dasmesh School</span>
+        <span style="font-size:12px;color:var(--muted-foreground)">{{ campus }} · {{ ay }}</span>
+      </div>
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Close navigation" onClick="{{ closeAll }}" style="width:44px;height:44px">
+        <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="x" hint-size="18px,18px"></x-import>
+      </button>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:8px">
+      <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="6">
+        <div style="display:flex;flex-direction:column;gap:2px;padding-bottom:8px">
+          <button type="button" onClick="{{ g.toggle }}" aria-expanded="{{ g.exp }}" style="height:44px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 8px;border:0;background:transparent;cursor:pointer;font-size:12px;font-weight:500;color:var(--muted-foreground);font-family:inherit"><span>{{ g.label }}</span><span style="display:inline-flex;transform:{{ g.rot }};transition:transform 150ms ease;opacity:.7"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="14px,14px"></x-import></span></button>
+          <sc-if value="{{ g.mShow }}" hint-placeholder-val="{{ true }}">
+          <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+            <button type="button" class="ui-sidebar-menu-button" data-active="{{ it.active }}" onClick="{{ it.go }}" style="height:44px">
+              <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="{{ it.icon }}" hint-size="16px,16px"></x-import>
+              <span style="flex:1;text-align:left">{{ it.label }}</span>
+            </button>
+          </sc-for>
+          </sc-if>
+        </div>
+      </sc-for>
+    </nav>
+  </div>
+</sc-if>
+
+<div class="ui-toaster" style="right:{{ toastRight }};bottom:{{ toastBottom }};width:min(356px,calc(100vw - 32px))" aria-live="polite">
+  <sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0">
+    <div class="ui-toast" role="status">
+      <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="circle-check" hint-size="16px,16px"></x-import>
+      <div class="ui-toast-body"><span class="ui-toast-title" style="font-size:14px;font-weight:500">{{ t.title }}</span><sc-if value="{{ t.hasDesc }}" hint-placeholder-val="{{ false }}"><span class="ui-toast-description" style="font-size:13px;color:var(--muted-foreground)">{{ t.desc }}</span></sc-if></div>
+    </div>
+  </sc-for>
+</div>
+
+<sc-if value="{{ aiShow }}" hint-placeholder-val="{{ false }}">
+  <sc-if value="{{ aiClosed }}" hint-placeholder-val="{{ true }}">
+    <button type="button" onClick="{{ aiToggle }}" aria-label="Open AI assistant" title="Ask the assistant" style="position:fixed;right:{{ aiRight }};bottom:{{ aiBottom }};z-index:45;width:56px;height:56px;padding:0;border-radius:999px;border:0;background:var(--primary);color:var(--primary-foreground);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(5,68,49,.28);font-size:14px;font-weight:600"><img src="icons/sparkles.svg" alt="" style="width:20px;height:20px;filter:invert(1)"></button>
+  </sc-if>
+  <sc-if value="{{ aiOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="AI assistant" style="position:fixed;right:{{ aiPR }};bottom:{{ aiPB }};z-index:46;width:{{ aiW }};height:{{ aiH }};max-height:100vh;background:var(--card);border:1px solid var(--border);border-radius:{{ aiRad }};box-shadow:0 24px 60px rgba(17,24,39,.22);display:flex;flex-direction:column;overflow:hidden">
+      <div style="flex:none;display:flex;align-items:center;gap:10px;padding:12px 8px 12px 14px;border-bottom:1px solid var(--border)">
+        <span style="width:32px;height:32px;flex:none;border-radius:10px;background:var(--primary);display:grid;place-items:center"><img src="icons/sparkles.svg" alt="" style="width:16px;height:16px;filter:invert(1)"></span>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-weight:600;font-size:14px;line-height:18px">Assistant</b><span style="font-size:12px;color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Knows you’re on {{ aiCtx }}</span></div>
+        <button type="button" onClick="{{ aiReset }}" aria-label="New chat" title="New chat" class="ui-btn ui-btn--ghost ui-btn--icon" style="width:36px;height:36px"><img src="icons/rotate-ccw.svg" alt="" style="width:16px;height:16px;opacity:.7"></button>
+        <button type="button" onClick="{{ aiToggle }}" aria-label="Close assistant" class="ui-btn ui-btn--ghost ui-btn--icon" style="width:36px;height:36px"><img src="icons/x.svg" alt="" style="width:18px;height:18px;opacity:.8"></button>
+      </div>
+      <div ref="{{ aiScroll }}" style="flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--sidebar)">
+        <sc-if value="{{ aiEmpty }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;flex-direction:column;gap:4px"><b style="font-weight:600;font-size:15px">Hi Amrit — how can I help?</b><span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">I can answer questions about your school setup and take actions for you. I’ll always ask before saving or sending anything.</span></div>
+            <div style="font-size:12px;font-weight:600;color:var(--muted-foreground);margin-top:4px">Suggested for {{ aiCtx }}</div>
+            <sc-for list="{{ aiSugg }}" as="g" hint-placeholder-count="3"><button type="button" onClick="{{ g.ask }}" style="display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:13px;color:var(--foreground)" style-hover="border-color:var(--primary)"><img src="{{ g.icon }}" alt="" style="width:16px;height:16px;opacity:.7;flex:none"><span style="flex:1">{{ g.q }}</span><img src="icons/arrow-up-right.svg" alt="" style="width:14px;height:14px;opacity:.45;flex:none"></button></sc-for>
+          </div>
+        </sc-if>
+        <sc-for list="{{ aiMsgs }}" as="m" hint-placeholder-count="0">
+          <div style="display:flex;flex-direction:column;align-items:{{ m.align }};gap:6px">
+            <div style="max-width:88%;padding:9px 12px;border-radius:{{ m.rad }};background:{{ m.bg }};color:{{ m.fg }};border:1px solid {{ m.bd }};font-size:13px;line-height:19px;white-space:pre-wrap;text-wrap:pretty">{{ m.text }}</div>
+            <sc-if value="{{ m.hasAct }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:6px;max-width:88%"><sc-for list="{{ m.acts }}" as="a" hint-placeholder-count="2"><button type="button" onClick="{{ a.run }}" disabled="{{ a.done }}" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid {{ a.bd }};background:{{ a.bg }};color:{{ a.fg }};font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;gap:6px;align-items:center"><img src="{{ a.icon }}" alt="" style="width:14px;height:14px;filter:{{ a.flt }}">{{ a.label }}</button></sc-for></div></sc-if>
+          </div>
+        </sc-for>
+        <sc-if value="{{ aiBusy }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;padding:9px 12px;border-radius:12px 12px 12px 4px;background:var(--card);border:1px solid var(--border);font-size:13px;color:var(--muted-foreground)">Thinking…</div></sc-if>
+      </div>
+      <div style="flex:none;padding:10px 12px 12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px">
+        <sc-if value="{{ aiHasChips }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none"><sc-for list="{{ aiSugg }}" as="g" hint-placeholder-count="3"><button type="button" onClick="{{ g.ask }}" style="flex:none;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--card);font-size:12px;cursor:pointer;white-space:nowrap">{{ g.short }}</button></sc-for></div></sc-if>
+        <form onSubmit="{{ aiSubmit }}" style="display:flex;gap:8px;align-items:center;margin:0">
+          <input value="{{ aiQ }}" onChange="{{ aiSetQ }}" placeholder="Ask or tell me what to do…" aria-label="Message the assistant" style="flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--border);padding:0 12px;font-size:14px;background:var(--card)">
+          <button type="submit" aria-label="Send" style="width:44px;height:44px;flex:none;border-radius:12px;border:0;background:var(--primary);cursor:pointer;display:grid;place-items:center;opacity:{{ aiSendOp }}"><img src="icons/arrow-up.svg" alt="" style="width:18px;height:18px;filter:invert(1)"></button>
+        </form>
+        <span style="font-size:11px;color:var(--muted-foreground);text-align:center">AI can make mistakes. Check important info before acting.</span>
+      </div>
+    </div>
+  </sc-if>
+</sc-if>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startRoute&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;dashboard&quot;,&quot;options&quot;:[&quot;dashboard&quot;,&quot;schools&quot;,&quot;branches&quot;,&quot;years&quot;,&quot;staff&quot;,&quot;staff-new&quot;,&quot;students&quot;,&quot;student-new&quot;,&quot;roles&quot;,&quot;departments&quot;,&quot;classes&quot;,&quot;subjects&quot;,&quot;assignments&quot;,&quot;timetable&quot;,&quot;circulars&quot;,&quot;circular-new&quot;,&quot;import&quot;,&quot;custom-fields&quot;,&quot;audit&quot;,&quot;settings&quot;,&quot;security&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;sidebarCollapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;emptyStates&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;}}">
+const NAV = [
+  { label: 'Overview', items: [['dashboard', 'Dashboard', 'layout-dashboard']] },
+  { label: 'Organization', items: [['schools', 'Schools', 'building'], ['branches', 'Branches / Campuses', 'map-pin'], ['years', 'Academic Years', 'calendar']] },
+  { label: 'People', items: [['students', 'Students', 'graduation-cap'], ['staff', 'Staff', 'users'], ['roles', 'Roles & Permissions', 'clipboard-check']] },
+  { label: 'Academic Setup', items: [['departments', 'Departments & Designations', 'folder'], ['classes', 'Classes & Sections', 'columns'], ['subjects', 'Subjects', 'book-open'], ['assignments', 'Teacher Assignments', 'user-plus', '7'], ['timetable', 'Timetable', 'clock']] },
+  { label: 'Communication', items: [['circulars', 'Circulars', 'send']] },
+  { label: 'Data & Configuration', items: [['import', 'Bulk Import', 'upload'], ['custom-fields', 'Custom Fields', 'list'], ['audit', 'Audit Log', 'file-text']] },
+  { label: 'Settings', items: [['settings', 'School Settings', 'settings'], ['localization', 'Localization & Language', 'info'], ['security', 'Security', 'eye']] },
+];
+const GROUP = { dashboard: 'dash', schools: 'org', 'school-new': 'org', 'school-detail': 'org', branches: 'org', years: 'org', staff: 'staff', 'staff-new': 'staff', 'staff-detail': 'staff', students: 'stu', 'student-new': 'stu', 'student-profile': 'stu', roles: 'access', departments: 'access', classes: 'acad', subjects: 'acad', assignments: 'acad', timetable: 'tt', circulars: 'circ', 'circular-new': 'circ', 'circular-detail': 'circ', import: 'imp', 'custom-fields': 'cfg', audit: 'cfg', settings: 'cfg', localization: 'cfg', security: 'cfg' };
+const PARENT = { 'school-new': 'schools', 'school-detail': 'schools', 'staff-new': 'staff', 'staff-detail': 'staff', 'student-new': 'students', 'student-profile': 'students', 'circular-new': 'circulars', 'circular-detail': 'circulars' };
+const TONE = { Active: 'var(--success)', Enrolled: 'var(--success)', Pending: 'oklch(0.75 0.15 75)', 'On leave': 'oklch(0.75 0.15 75)', Inactive: 'var(--muted-foreground)', Withdrawn: 'var(--muted-foreground)' };
+const PEOPLE = [
+  { t: 'student', name: 'Aarav Sandhu', id: 'STU-24018', role: 'Grade 5 · 5-A', campus: 'Weston Campus', status: 'Enrolled' },
+  { t: 'student', name: 'Maya Thompson', id: 'STU-24102', role: 'Grade 3 · 3-B', campus: 'Weston Campus', status: 'Enrolled' },
+  { t: 'student', name: 'Liam Nguyen', id: 'STU-23877', role: 'Grade 8 · 8-A', campus: 'Second Campus', status: 'Enrolled' },
+  { t: 'student', name: 'Harleen Gill', id: 'STU-25003', role: 'Kindergarten · K-A', campus: 'Second Campus', status: 'Pending' },
+  { t: 'student', name: 'Noah Tremblay', id: 'STU-22451', role: 'Grade 10 · 10-A', campus: 'Weston Campus', status: 'Withdrawn' },
+  { t: 'staff', name: 'Sarah Mitchell', id: 'EMP-1042', role: 'Class Teacher · 5-A', campus: 'Weston Campus', status: 'Active' },
+  { t: 'staff', name: 'Gurpreet Dhillon', id: 'EMP-1007', role: 'Principal', campus: 'All campuses', status: 'Active' },
+  { t: 'staff', name: 'Daniel Okafor', id: 'EMP-1088', role: 'Teacher · Mathematics', campus: 'Weston Campus', status: 'Active' },
+  { t: 'staff', name: 'Priya Sharma', id: 'EMP-1121', role: 'ECE Teacher', campus: 'Second Campus', status: 'On leave' },
+  { t: 'staff', name: 'Mark Leblanc', id: 'EMP-1135', role: 'Driver', campus: 'Weston Campus', status: 'Active' },
+];
+const CMD = [
+  { label: 'Actions', items: [['Add Staff', 'user-plus', 'staff-new'], ['Add Student', 'user-plus', 'student-new'], ['Create Circular', 'send', 'circular-new'], ['Bulk Import Students', 'upload', 'import'], ['Bulk Import Staff', 'upload', 'import'], ['Assign Teachers to Subjects', 'user-plus', 'assignments'], ['Create School', 'building', 'school-new'], ['Add Custom Field', 'list', 'custom-fields'], ['Take Attendance', 'clipboard-check', null, 'Teacher Portal']] },
+  { label: 'Go to', items: NAV.flatMap(g => g.items.map(i => [i[1], i[2], i[0]])) },
+  { label: 'Settings', items: [['Academic Year Settings', 'calendar', 'years'], ['Period Timings & Breaks', 'clock', 'timetable'], ['Province, Postal Code & Terminology', 'info', 'localization'], ['Active Sessions & MFA', 'eye', 'security'], ['Role Permission Matrix', 'clipboard-check', 'roles']] },
+];
+
+class Component extends DCLogic {
+  state = { navClosed: {}, route: 'dashboard', params: {}, collapsed: false, mobileNav: false, cmd: false, q: '', idx: 0, pq: '', scope: 'all', people: false, notif: false, ctx: false, year: false, profile: false, campus: 'All Campuses', ay: '2026–27', w: typeof window !== 'undefined' ? window.innerWidth : 1440, toasts: [] };
+  peopleRef = React.createRef();
+
+  componentDidMount() {
+    const h = decodeURIComponent((location.hash || '').slice(1));
+    if (h && GROUP[h.split('/')[0]]) { const [r, id] = h.split('/'); this.setState({ route: r, params: id ? { id } : {} }); }
+    else if (this.props.startRoute && GROUP[this.props.startRoute]) this.setState({ route: this.props.startRoute });
+    if (this.props.sidebarCollapsed) this.setState({ collapsed: true });
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onResize);
+    this.onKey = (e) => {
+      const k = (e.key || '').toLowerCase();
+      if ((e.metaKey || e.ctrlKey) && k === 'k') { e.preventDefault(); this.setState(s => ({ cmd: !s.cmd, q: '', idx: 0, people: false })); }
+      else if ((e.metaKey || e.ctrlKey) && k === 'b') { e.preventDefault(); this.setState(s => ({ collapsed: !s.collapsed })); }
+      else if (k === 'escape') this.closeAll();
+      else if (k === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); this.peopleRef.current ? this.peopleRef.current.focus() : this.setState({ people: true }); }
+    };
+    window.addEventListener('keydown', this.onKey);
+    this.onHash = () => { const h2 = decodeURIComponent(location.hash.slice(1)); const [r, id] = h2.split('/'); if (GROUP[r] && r !== this.state.route) this.setState({ route: r, params: id ? { id } : {} }); };
+    window.addEventListener('hashchange', this.onHash);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); window.removeEventListener('hashchange', this.onHash); }
+
+  closeAll = () => this.setState({ mobileNav: false, cmd: false, people: false, notif: false, ctx: false, year: false, profile: false });
+  go = (route, params) => {
+    if (!GROUP[route]) return;
+    this.setState({ route, params: params || {}, mobileNav: false, cmd: false, people: false, notif: false, ctx: false, year: false, profile: false });
+    try { history.replaceState(null, '', '#' + route + (params && params.id ? '/' + params.id : '')); } catch (e) {}
+    window.scrollTo(0, 0);
+  };
+  toast = (title, desc) => {
+    const id = Math.random();
+    this.setState(s => ({ toasts: [...s.toasts, { id, title, desc: desc || '', hasDesc: !!desc }].slice(-3) }));
+    setTimeout(() => this.setState(s => ({ toasts: s.toasts.filter(t => t.id !== id) })), 3600);
+  };
+  cmdFlat() {
+    const q = this.state.q.trim().toLowerCase();
+    const groups = CMD.map(g => ({ label: g.label, items: g.items.filter(i => !q || i[0].toLowerCase().includes(q)) })).filter(g => g.items.length);
+    return groups;
+  }
+  runCmd(i) {
+    if (!i[2]) { this.closeAll(); this.toast(i[0] + ' lives in the Teacher Portal', 'Admins manage the classes and rosters it depends on.'); return; }
+    this.go(i[2]);
+  }
+
+
+  aiScroll = React.createRef();
+  componentDidUpdate() { const el = this.aiScroll.current; const n = (this.state.aiMsgs || []).length + (this.state.aiBusy ? 1 : 0); if (el && this._aiN !== n) { this._aiN = n; el.scrollTop = el.scrollHeight; } }
+  aiActs() { const g = (r, l, i) => ({ label: l, icon: i, run: () => this.go(r) }); return {
+    dash: g('dashboard', 'Open Dashboard', 'layout-dashboard'), staff: g('staff', 'Open Staff', 'users'), addStaff: g('staff', 'Add staff member', 'user-plus'), stu: g('students', 'Open Students', 'graduation-cap'), addStu: g('students', 'Add student', 'user-plus'),
+    roles: g('roles', 'Review roles', 'shield-check'), classes: g('classes', 'Open Classes & Sections', 'columns-3'), assign: g('assignments', 'Assign teachers', 'link'), subj: g('subjects', 'Open Subjects', 'book-open'),
+    tt: g('timetable', 'Open Timetable', 'calendar-days'), circ: g('circulars', 'New circular', 'megaphone'), imp: g('import', 'Bulk import', 'upload'), years: g('years', 'Academic years', 'calendar'), branches: g('branches', 'Campuses', 'map-pin'),
+    remind: { label: 'Send reminder to staff', icon: 'send', run: () => this.toast('Reminder queued', '4 staff will be asked to finish onboarding · you can cancel from Circulars') } }; }
+  aiCanned(q) { q = q.toLowerCase();
+    if (/setup|pending|to.?do|summary|summar|today|attention|overview/.test(q)) return { text: '4 items need attention:\n• 3 classes have no class teacher — Grade 4-D, Grade 6-C, Kindergarten-BB\n• 4 subjects have no teacher — French (5-B, 5-C), Music (3-A), Phys. Ed. (9-A)\n• 17 imported student rows need review', acts: ['assign', 'imp', 'classes'] };
+    if (/import|review rows|17 rows/.test(q) && /review|rows/.test(q)) return { text: '17 imported student rows need review before they’re saved — usually missing guardians or duplicate IDs. Nothing is written until you approve each row.', acts: ['imp'] };
+    if (/unassigned|class teacher|without teacher|assign|no teacher/.test(q)) return { text: 'Classes without a class teacher: Grade 4-D, Grade 6-C and Kindergarten-BB. Subjects with no teacher: French (5-B, 5-C), Music (3-A) and Phys. Ed. (9-A).', acts: ['assign', 'classes'] };
+    if (/clash|conflict|timetable/.test(q)) return { text: 'The Timetable page checks for teacher and room clashes as you place periods and flags them at the top of the grid. Open it to review the class you’re building.', acts: ['tt'] };
+    if (/login|activate|onboard|invite/.test(q)) return { text: 'Staff activate their own account from an emailed link — there are no default passwords. You can check each person’s status and resend the link from Staff.', acts: ['staff'] };
+    if (/role|permission|access/.test(q)) return { text: 'Roles & Permissions controls which modules each role can view, create, edit, approve or export, and which records they reach. You can create a role or adjust an existing one there.', acts: ['roles'] };
+    if (/import|bulk|csv|excel/.test(q)) return { text: 'You can bulk import students, staff or guardians from Excel/CSV. I’ll validate each row and show errors before anything is saved.', acts: ['imp'] };
+    if (/add (a )?student|admission|enrol/.test(q)) return { text: 'I can open the Add student form. Required: legal name, date of birth, grade, campus and one guardian.', acts: ['addStu', 'imp'] };
+    if (/add (a )?staff|hire|new teacher/.test(q)) return { text: 'I can open the Add staff form. You’ll set their role and campus; they get a login invite once saved.', acts: ['addStaff', 'roles'] };
+    if (/circular|notice|announce/.test(q)) return { text: 'I can start a circular for you. Choose audience (staff, guardians or both), campus and whether acknowledgement is required.', acts: ['circ'] };
+    if (/how many|count|enrol|students|staff/.test(q)) return { text: 'All campuses, 2026–27: 612 students in 38 classes, and 58 staff (41 teaching · 17 non-teaching) across 2 branches — Weston and Second Campus.', acts: ['stu', 'staff'] };
+    if (/year|term|rollover/.test(q)) return { text: '2026–27 is active (2026-09-02 – 2027-06-26). Term 1 ends 2026-12-18. Next year’s rollover can be prepared from Academic Years.', acts: ['years'] };
+    return { text: 'I can help with staff, students, roles, classes, teacher assignments, timetables, circulars and imports. Try a suggestion below or tell me what to do.', acts: ['dash', 'staff', 'assign'] }; }
+  aiSend = async (q) => { q = (q || '').trim(); if (!q || this.state.aiBusy) return; this.setState(s => ({ aiMsgs: [...(s.aiMsgs || []), { role: 'u', text: q }], aiQ: '', aiBusy: true }));
+    const c = this.aiCanned(q); let text = c.text;
+    try { if (window.claude && window.claude.complete) { const ctx = 'You are a concise assistant inside a school admin portal (Dasmesh School, 2026–27). The user is Amrit Kaur, school administrator, viewing all campuses (Weston, Second Campus). Current page: ' + this._aiCtx + '. Facts: ' + c.text.replace(/\n/g, ' ') + ' Reply in under 70 words. Plain text only: no markdown, no asterisks, no headings; use • for lists. Never claim to have saved or changed anything.'; const r = await Promise.race([window.claude.complete(ctx + '\n\nAdmin: ' + q), new Promise((_, j) => setTimeout(() => j('t'), 9000))]); if (r && typeof r === 'string') text = r.trim().replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(.+?)\*/g, '$1').replace(/(^|\n)#+\s*/g, '$1').replace(/(^|\n)\s*[-*]\s+/g, '$1• ').replace(/`([^`]+)`/g, '$1'); } } catch (e) {}
+    this.setState(s => ({ aiBusy: false, aiMsgs: [...(s.aiMsgs || []), { role: 'a', text, acts: c.acts || [], done: {} }] })); };
+  renderVals() {
+    const s = this.state, w = s.w;
+    const mobile = w < 768, tablet = w >= 768 && w < 1120;
+    const railOpen = !mobile && !tablet && !s.collapsed ? true : (tablet && !s.collapsed ? false : !s.collapsed && !tablet);
+    const open = !mobile && (tablet ? s.collapsed : !s.collapsed);
+    const active = PARENT[s.route] || s.route;
+    const navGroups = NAV.map(g => ({ label: g.label, exp: s.navClosed[g.label] ? 'false' : 'true', rot: s.navClosed[g.label] ? 'rotate(-90deg)' : 'none', show: !open || !s.navClosed[g.label], mShow: !s.navClosed[g.label], toggle: () => this.setState(x => ({ navClosed: { ...x.navClosed, [g.label]: !x.navClosed[g.label] } })), items: g.items.map(([id, label, icon, badge]) => ({ id, label, icon, badge: badge || '', hasBadge: !!badge && open, active: id === active ? 'true' : undefined, current: id === active ? 'page' : undefined, go: () => this.go(id) })) }));
+    const grp = GROUP[s.route] || 'dash';
+    const crumbG = NAV.find(g => g.items.some(i => i[0] === s.route));
+    const crumbI = crumbG && crumbG.items.find(i => i[0] === s.route);
+    const is = { dash: grp === 'dash', org: grp === 'org', staff: grp === 'staff', stu: grp === 'stu', access: grp === 'access', acad: grp === 'acad', tt: grp === 'tt', circ: grp === 'circ', imp: grp === 'imp', cfg: grp === 'cfg' };
+
+    const q = s.pq.trim().toLowerCase();
+    const peopleResults = PEOPLE.filter(p => (s.scope === 'all' || (s.scope === 'students' ? p.t === 'student' : p.t === 'staff')) && (!q || (p.name + ' ' + p.id + ' ' + p.role).toLowerCase().includes(q)))
+      .map(p => ({ ...p, initials: p.name.split(' ').map(x => x[0]).join(''), dot: TONE[p.status] || 'var(--muted-foreground)', open: () => this.go(p.t === 'student' ? 'student-profile' : 'staff-detail', { id: p.id }) }));
+
+    let n = 0;
+    const cg = this.cmdFlat();
+    const cmdGroups = cg.map(g => ({ label: g.label, items: g.items.map(i => { const k = n++; const on = k === s.idx; return { label: i[0], icon: i[1], tag: i[3] || '', hasTag: !!i[3], hint: on ? '↵' : '', state: on ? 'open' : '', bg: on ? 'var(--accent)' : 'transparent', run: () => this.runCmd(i), hover: () => this.setState({ idx: k }) }; }) }));
+    const flat = cg.flatMap(g => g.items);
+
+    const pick = (k, v) => () => this.setState({ [k]: v, ctx: false, year: false });
+    return { ...(() => { const ctx = crumbI ? crumbI[1] : (s.route === 'dashboard' ? 'Dashboard' : 'this page'); this._aiCtx = ctx; const I = n => 'icons/' + n + '.svg';
+      const SG = { dashboard: [['What needs my attention?', 'Needs attention', 'list-todo'], ['Which sections have no class teacher?', 'Unassigned', 'user-x'], ['Which subjects have no teacher?', 'No teacher', 'triangle-alert']], staff: [['How many staff do we have?', 'Staff count', 'chart-column'], ['Add a staff member', 'Add staff', 'user-plus'], ['Bulk import staff', 'Import', 'upload']], students: [['Add a student', 'Add student', 'user-plus'], ['How many students are enrolled?', 'Enrolment', 'chart-column'], ['Bulk import students', 'Import', 'upload']], roles: [['Summarise role permissions', 'Roles', 'shield-check'], ['Create a new role', 'New role', 'user-plus'], ['What needs my attention?', 'Needs attention', 'list-todo']], classes: [['Which sections have no class teacher?', 'Unassigned', 'user-x'], ['Assign teachers', 'Assign', 'link'], ['Which subjects have no teacher?', 'No teacher', 'triangle-alert']], assignments: [['Which sections have no class teacher?', 'Unassigned', 'user-x'], ['Which subjects have no teacher?', 'No teacher', 'triangle-alert'], ['What needs my attention?', 'Needs attention', 'list-todo']], timetable: [['Which subjects have no teacher?', 'No teacher', 'triangle-alert'], ['Which sections have no class teacher?', 'Unassigned', 'user-x'], ['What needs my attention?', 'Needs attention', 'list-todo']], circulars: [['Start a circular to guardians', 'New circular', 'megaphone'], ['What needs my attention?', 'Needs attention', 'list-todo'], ['Review imported student rows', 'Import review', 'upload']], years: [['When does Term 1 end?', 'Term dates', 'calendar'], ['Prepare next year’s rollover', 'Rollover', 'refresh-cw'], ['What needs my attention?', 'Needs attention', 'list-todo']] };
+      const sg = (SG[s.route] || [['What needs my attention?', 'Needs attention', 'list-todo'], ['Add a staff member', 'Add staff', 'user-plus'], ['Bulk import students', 'Import', 'upload']]).map(([q, sh, ic]) => ({ q, short: sh, icon: I(ic), ask: () => this.aiSend(q) }));
+      const A = this.aiActs(); const open = !!s.aiOn;
+      const msgs = (s.aiMsgs || []).map((m, mi) => { const u = m.role === 'u'; return { text: m.text, align: u ? 'flex-end' : 'flex-start', rad: u ? '12px 12px 4px 12px' : '12px 12px 12px 4px', bg: u ? 'var(--primary)' : 'var(--card)', fg: u ? 'var(--primary-foreground)' : 'var(--foreground)', bd: u ? 'var(--primary)' : 'var(--border)', hasAct: !u && (m.acts || []).length > 0, acts: (m.acts || []).map((k, ai) => { const a = A[k]; const done = !!(m.done && m.done[k]); const pri = ai === 0; return { label: done ? 'Done · ' + a.label : a.label, icon: I(done ? 'check' : a.icon), done, bg: pri ? 'var(--primary)' : 'var(--card)', fg: pri ? 'var(--primary-foreground)' : 'var(--foreground)', bd: pri ? 'var(--primary)' : 'var(--border)', flt: pri ? 'invert(1)' : 'none', run: () => { if (done) return; a.run(); this.setState(st => ({ aiMsgs: st.aiMsgs.map((x, xi) => xi === mi ? { ...x, done: { ...(x.done || {}), [k]: true } } : x) })); } }; }) }; });
+      return { aiShow: true, aiOpen: open, aiClosed: !open, aiToggle: () => this.setState({ aiOn: !open }), aiReset: () => this.setState({ aiMsgs: [], aiQ: '' }), aiCtx: ctx, aiSugg: sg, aiEmpty: !msgs.length, aiHasChips: msgs.length > 0 && !s.aiBusy, aiMsgs: msgs, aiBusy: !!s.aiBusy, aiQ: s.aiQ || '', aiSetQ: e => this.setState({ aiQ: e.target.value }), aiSubmit: e => { e.preventDefault(); this.aiSend(this.state.aiQ); }, aiSendOp: (s.aiQ || '').trim() ? '1' : '.5',
+        aiRight: mobile ? '16px' : '24px', aiBottom: mobile ? '16px' : '24px', aiPR: mobile ? '0' : '24px', aiPB: mobile ? '0' : '24px', aiW: mobile ? '100vw' : '392px', aiH: mobile ? '100vh' : 'min(600px,calc(100vh - 48px))', aiRad: mobile ? '0' : '16px' }; })(), crumbShow: !!crumbI, crumbGroup: crumbG ? crumbG.label : '', crumbTitle: crumbI ? crumbI[1] : '',
+      route: s.route, params: s.params, go: this.go, toast: this.toast, empty: !!this.props.emptyStates,
+      mobile, notMobile: !mobile, wide: w >= 1280, narrow: w < 1280,
+      showRail: !mobile, railOpen: open, railClosed: !open, railW: open ? '256px' : '56px', railJustify: open ? 'flex-start' : 'center',
+      toggleRail: () => this.setState(x => ({ collapsed: !x.collapsed })),
+      navGroups, is,
+      headPad: mobile ? '4px' : '24px', mainPad: mobile ? '16px 16px 96px' : '24px 24px 48px',
+      ctxMax: mobile ? '180px' : '260px', campus: s.campus, ay: s.ay,
+      ctxOpen: s.ctx, toggleCtx: () => this.setState(x => ({ ctx: !x.ctx, year: false, notif: false, profile: false })),
+      schoolOpts: [{ label: 'Dasmesh School', on: true, pick: pick('ctx', false) }, { label: 'Create or switch school…', on: false, pick: () => this.go('schools') }],
+      campusOpts: [['All Campuses', '612'], ['Weston Campus', '438'], ['Second Campus', '174']].map(([l, m]) => ({ label: l, meta: m + ' students', on: s.campus === l, pick: pick('campus', l) })),
+      goBranches: () => this.go('branches'),
+      yearOpen: s.year, toggleYear: () => this.setState(x => ({ year: !x.year, ctx: false, notif: false, profile: false })),
+      yearOpts: [['2026–27', 'Current'], ['2027–28', 'Planning'], ['2025–26', 'Archived']].map(([l, m]) => ({ label: l, meta: m, on: s.ay === l, pick: pick('ay', l) })),
+      notifOpen: s.notif, toggleNotif: () => this.setState(x => ({ notif: !x.notif, ctx: false, year: false, profile: false })), popRight: mobile ? '12px' : '64px',
+      notifications: [
+        { title: '17 import rows need review', body: 'Students · Weston Campus import from 2026-09-28', time: '2h ago', dot: 'oklch(0.75 0.15 75)', go: () => this.go('import') },
+        { title: 'First Aid certificate expiring', body: 'Mark Leblanc — expires 2026-10-14', time: 'Yesterday', dot: 'var(--destructive)', go: () => this.go('staff-detail', { id: 'EMP-1135' }) },
+        { title: 'Circular acknowledged by 82%', body: 'Fall Picture Day — 402 of 490 guardians', time: 'Yesterday', dot: 'var(--blue-600)', go: () => this.go('circular-detail') },
+        { title: 'Timetable conflict detected', body: 'Daniel Okafor double-booked Tue P3', time: '2 days ago', dot: 'var(--destructive)', go: () => this.go('timetable') },
+      ],
+      profileOpen: s.profile, toggleProfile: () => this.setState(x => ({ profile: !x.profile, ctx: false, year: false, notif: false })),
+      goSecurity: () => this.go('security'), goLocal: () => this.go('localization'),
+      anyPopover: s.ctx || s.year || s.notif || s.profile,
+      peopleRef: this.peopleRef, pq: s.pq,
+      onPeopleInput: (e) => this.setState({ pq: e.target.value, people: true }),
+      openPeople: () => this.setState({ people: true, cmd: false, ctx: false, year: false, notif: false, profile: false }),
+      peopleOpen: s.people, peopleTop: mobile ? '8px' : '52px', peopleW: mobile ? 'calc(100vw - 16px)' : 'min(560px, calc(100vw - 32px))', peopleScrim: mobile ? 'var(--overlay, rgba(0,0,0,.5))' : 'transparent',
+      scopes: [['all', 'All'], ['students', 'Students'], ['staff', 'Employees']].map(([v, l]) => ({ label: l, state: s.scope === v ? 'active' : 'inactive', pick: () => this.setState({ scope: v }) })),
+      peopleResults, noPeople: peopleResults.length === 0,
+      openStudentsDir: () => this.go(s.scope === 'staff' ? 'staff' : 'students'),
+      cmdOpen: s.cmd, openCmd: () => this.setState({ cmd: true, q: '', idx: 0, people: false }), cmdTop: mobile ? '40%' : '38%',
+      q: s.q, onCmdInput: (e) => this.setState({ q: e.target.value, idx: 0 }),
+      onCmdKey: (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ idx: Math.min(flat.length - 1, s.idx + 1) }); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); this.setState({ idx: Math.max(0, s.idx - 1) }); }
+        else if (e.key === 'Enter' && flat[s.idx]) { e.preventDefault(); this.runCmd(flat[s.idx]); }
+      },
+      cmdGroups, noCmd: flat.length === 0,
+      mobileNav: s.mobileNav, openMobileNav: () => this.setState({ mobileNav: true }),
+      toasts: s.toasts, toastRight: mobile ? '16px' : '24px', toastBottom: mobile ? '88px' : '24px',
+    };
+  }
+}
+</script>
+</body>
+</html>

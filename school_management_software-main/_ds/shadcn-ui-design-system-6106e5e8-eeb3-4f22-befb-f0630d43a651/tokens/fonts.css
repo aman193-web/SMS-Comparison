@@ -1,0 +1,7 @@
+/* Geist + Geist Mono — the codebase loads these via next/font/google (apps/v4/lib/fonts.ts). No binaries in repo; served from Google Fonts. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&display=swap");
+:root{
+  --font-sans:"Geist",ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+  --font-heading:var(--font-sans);
+  --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+}

@@ -1,0 +1,759 @@
+{
+  "MORE": [
+    [
+      "moReqSetup",
+      "Request Setup",
+      "settings",
+      "Give permissions to various roles to apply or approve request",
+      "Online Request(s)"
+    ],
+    [
+      "moReqApply",
+      "Apply For A New Request",
+      "file-plus",
+      "Apply online request",
+      "Online Request(s)"
+    ],
+    [
+      "moReqApprove",
+      "Approve Request(s)",
+      "circle-check",
+      "Approve or reject new request applications",
+      "Online Request(s)"
+    ],
+    [
+      "moReqDone",
+      "Mark Request As Completed",
+      "list-checks",
+      "Complete new request applications",
+      "Online Request(s)"
+    ],
+    [
+      "moReqReport",
+      "Request Report",
+      "file-text",
+      "Give permissions to various roles to view request report",
+      "Online Request(s)"
+    ],
+    [
+      "moStores",
+      "Manage Stores",
+      "store",
+      "Create new stores or edit an existing one. Eg: Books & Copies, Hardware etc",
+      "Inventory"
+    ],
+    [
+      "moCats",
+      "Manage Categories",
+      "tag",
+      "Create and manage categories under stores. Eg: Diaries, Books, Printers etc",
+      "Inventory"
+    ],
+    [
+      "moVendors",
+      "Manage Vendors",
+      "user-plus",
+      "Create and manage vendors from which items are purchased",
+      "Inventory"
+    ],
+    [
+      "moItems",
+      "Add Item(s)",
+      "package-plus",
+      "Add items to inventory which can then be ordered, received and issued",
+      "Inventory"
+    ],
+    [
+      "moPO",
+      "Add PO",
+      "shopping-cart",
+      "Add PO: Order new or exhausted items by raising a purchase order",
+      "Inventory"
+    ],
+    [
+      "moGRN",
+      "Receive Items/GRN",
+      "package-check",
+      "Mark received items and close POs to add items to your stores",
+      "Inventory"
+    ],
+    [
+      "moIssue",
+      "Issue Item",
+      "arrow-right-left",
+      "Generate and print receipts of items already issued to students or staff members",
+      "Inventory"
+    ],
+    [
+      "moItemRep",
+      "Item Report",
+      "search",
+      "Get a complete report of items and their status specifically the amount and quantity left",
+      "Inventory"
+    ],
+    [
+      "moIssueRep",
+      "Issue Report",
+      "file-text",
+      "Get a complete report of items issued with details of employees to whom these items were issued.",
+      "Inventory"
+    ],
+    [
+      "moVisitors",
+      "Track Visitor(s)",
+      "users",
+      "Track and manage a complete record of all visitors visiting",
+      "Visitor Tracking"
+    ],
+    [
+      "moVisBook",
+      "Visitor Book",
+      "book-open",
+      "Full-screen feedback book for a front-desk tablet or screen.",
+      "Visitor Tracking"
+    ],
+    [
+      "moVisRep",
+      "Visitor(s) Report",
+      "file-text",
+      "Check a complete record of all visitors visiting",
+      "Visitor Tracking"
+    ],
+    [
+      "moLeave",
+      "Apply Leave",
+      "calendar-plus",
+      "Apply leave applications.",
+      "Staff"
+    ],
+    [
+      "moShift",
+      "Shift Master",
+      "clock",
+      "Manages shifts of employees.",
+      "Staff"
+    ],
+    [
+      "moAtt",
+      "Take Attendance Employee",
+      "user-check",
+      "Take attendance of employees by marking them present, absent, half day etc",
+      "Staff"
+    ],
+    [
+      "moTask",
+      "Manage Task",
+      "clipboard-list",
+      "Manages Forms/Workflows of employees",
+      "Staff"
+    ],
+    [
+      "moTaskRep",
+      "Task Report",
+      "file-text",
+      "Generate report for the task",
+      "Staff"
+    ],
+    [
+      "moTsSetup",
+      "Timesheet Approval Setup",
+      "settings",
+      "Define who approves the timesheets submitted by each set of employees",
+      "Timesheet"
+    ],
+    [
+      "moTsSubmit",
+      "Timesheet Submission",
+      "file-pen",
+      "Fill in and submit your weekly timesheet",
+      "Timesheet"
+    ],
+    [
+      "moTsApprove",
+      "Approve Timesheet Submission",
+      "circle-check",
+      "Approve or reject the timesheets submitted by employees",
+      "Timesheet"
+    ],
+    [
+      "moTsReport",
+      "Timesheet Report",
+      "printer",
+      "Print weekly timesheets for one or more employees",
+      "Timesheet"
+    ]
+  ],
+  "FEES": [
+    [
+      "feCycles",
+      "Create Fee Cycles",
+      "calendar-cog",
+      "Create fee cycles (frequency) of collecting fees for a session (academic year).",
+      "Setup"
+    ],
+    [
+      "feHeads",
+      "Create Fee Heads",
+      "list-plus",
+      "Create fee heads before collecting fee, e.g. Tuition Fee, Bus Fee.",
+      "Setup"
+    ],
+    [
+      "feValues",
+      "Assign Fee Head Values",
+      "file-pen-line",
+      "Assign values to the fee heads created.",
+      "Setup"
+    ],
+    [
+      "feReminder",
+      "Fee Reminder Setup",
+      "bell-ring",
+      "Set up fee reminders.",
+      "Setup"
+    ],
+    [
+      "feLedgers",
+      "Manage Ledgers",
+      "book-open-check",
+      "Create ledgers.",
+      "Setup"
+    ],
+    [
+      "feCollect",
+      "Collect Fees",
+      "wallet",
+      "Collect fee from students.",
+      "Collection"
+    ],
+    [
+      "feBulk",
+      "Collect Fee (Bulk)",
+      "wallet-cards",
+      "Collect fees for multiple users in one go.",
+      "Collection"
+    ],
+    [
+      "feReceipt",
+      "Print Student Receipt",
+      "printer",
+      "Print a duplicate receipt of fees already paid by the student.",
+      "Collection"
+    ],
+    [
+      "feCancelled",
+      "Cancelled Receipts",
+      "receipt-text",
+      "View information about receipts which have been cancelled.",
+      "Collection"
+    ],
+    [
+      "feAdhoc",
+      "Adhoc Payments",
+      "hand-coins",
+      "Collect adhoc payments from employees or outsiders.",
+      "Collection"
+    ],
+    [
+      "feConc",
+      "Apply Concession",
+      "badge-percent",
+      "Give concessions/discounts on various fees.",
+      "Concessions & fines"
+    ],
+    [
+      "feConcNew",
+      "Apply Concession New",
+      "badge-percent",
+      "Give concessions/discounts on various fees.",
+      "Concessions & fines"
+    ],
+    [
+      "feConcRm",
+      "Remove Concessions",
+      "badge-minus",
+      "Remove a concession on an individual student which is no longer relevant.",
+      "Concessions & fines"
+    ],
+    [
+      "feFine",
+      "Apply Fine",
+      "gavel",
+      "Create and apply fine on students using existing fee heads.",
+      "Concessions & fines"
+    ],
+    [
+      "feWaiver",
+      "Fee Waiver",
+      "circle-slash",
+      "Waive off fee of a child for 1 or more fee cycles.",
+      "Concessions & fines"
+    ],
+    [
+      "feDailyAdhoc",
+      "Daily Adhoc Report",
+      "calendar-days",
+      "View details of adhoc fee collected on a daily basis.",
+      "Reports"
+    ],
+    [
+      "feAdhocRep",
+      "Adhoc Payments Report",
+      "file-text",
+      "Print or cancel adhoc payment receipts.",
+      "Reports"
+    ],
+    [
+      "feSecReg",
+      "Security Refund Register",
+      "notebook-tabs",
+      "Security refund register.",
+      "Reports"
+    ],
+    [
+      "feSecRep",
+      "Security Refund Report",
+      "file-chart-column",
+      "Display refund report.",
+      "Reports"
+    ]
+  ],
+  "COMM": [
+    [
+      "cm01",
+      "Parent Communication",
+      "users",
+      "Find students using various filters and send sms/email/inbox message to these students",
+      "Messages & Outreach"
+    ],
+    [
+      "cm02",
+      "Teacher Communication",
+      "mail",
+      "Send SMS/Email/Inbox message to teachers",
+      "Messages & Outreach"
+    ],
+    [
+      "cm03",
+      "Message Inbox",
+      "inbox",
+      "A comprehensive message inbox to send and recieve messages from and within the portal",
+      "Messages & Outreach"
+    ],
+    [
+      "cm04",
+      "Send SMS(xls)",
+      "message-square-text",
+      "Send SMS directly to parents or employees via excel upload using placeholders for column values as in excel file",
+      "Messages & Outreach"
+    ],
+    [
+      "cm05",
+      "Send Email(xls)",
+      "mail-plus",
+      "Send Email directly to parents or employees via excel upload using placeholders for column values as in excel file",
+      "Messages & Outreach"
+    ],
+    [
+      "cm06",
+      "Alumni Communication",
+      "graduation-cap",
+      "Alumni Communication",
+      "Messages & Outreach"
+    ],
+    [
+      "cm07",
+      "Manage Email Templates",
+      "file-pen-line",
+      "Create/Edit Email Templates for any module",
+      "Messages & Outreach"
+    ],
+    [
+      "cm08",
+      "Manage Resources",
+      "folder-plus",
+      "Add resources and assign to students",
+      "Circulars & Resources"
+    ],
+    [
+      "cm09",
+      "Manage Circulars",
+      "file-text",
+      "Add new circulars or update existing ones",
+      "Circulars & Resources"
+    ],
+    [
+      "cm10",
+      "Manage Planner",
+      "notebook-pen",
+      "Create and share planners with students",
+      "Circulars & Resources"
+    ],
+    [
+      "cm11",
+      "View Circulars",
+      "scroll-text",
+      "View circulars or notices uploaded for you",
+      "Circulars & Resources"
+    ],
+    [
+      "cm12",
+      "View Planners",
+      "book-open",
+      "View and download the planners uploaded for you",
+      "Circulars & Resources"
+    ],
+    [
+      "cm13",
+      "View Resources",
+      "folder-open",
+      "View and download resources uploaded for you",
+      "Circulars & Resources"
+    ],
+    [
+      "cm14",
+      "Resource Planner",
+      "calendar-check",
+      "Create schedule daily tasks setups",
+      "Circulars & Resources"
+    ],
+    [
+      "cm15",
+      "Resource Planner Report",
+      "file-chart-column",
+      "Schedule daily tasks view to check the report",
+      "Circulars & Resources"
+    ],
+    [
+      "cm16",
+      "Resource Approval Setup",
+      "shield-check",
+      "Configure approval rules for resources",
+      "Circulars & Resources"
+    ],
+    [
+      "cm17",
+      "Approve Resources",
+      "check-check",
+      "Approve or reject pending resources",
+      "Circulars & Resources"
+    ],
+    [
+      "cm18",
+      "Fix Appointment",
+      "calendar-plus",
+      "Fix appointment with school staff before meeting them personally",
+      "Events and Meetings"
+    ],
+    [
+      "cm19",
+      "Event Pass Attendance",
+      "scan-line",
+      "Scan the attendance pass parents receive for a calendar event to mark the student present.",
+      "Events and Meetings"
+    ],
+    [
+      "cm20",
+      "My Calendar",
+      "calendar",
+      "View your school calendar and events.",
+      "Events and Meetings"
+    ],
+    [
+      "cm21",
+      "My Appointment",
+      "calendar-clock",
+      "Appointment fixed with school staff or parents before meeting them personally",
+      "Events and Meetings"
+    ],
+    [
+      "cm22",
+      "Manage Custom Pages",
+      "layout-template",
+      "Add any kind of parent/student/teacher engagement activity",
+      "Forms & Engagement"
+    ],
+    [
+      "cm23",
+      "Manage Polls",
+      "vote",
+      "Add polls and get feedback from the users",
+      "Forms & Engagement"
+    ],
+    [
+      "cm24",
+      "View Custom Pages",
+      "eye",
+      "View/Participate in the ongoing activities open for you.",
+      "Forms & Engagement"
+    ],
+    [
+      "cm25",
+      "Custom Pages Results",
+      "chart-column",
+      "View or delete entries of the various engagement activities.",
+      "Forms & Engagement"
+    ],
+    [
+      "cm26",
+      "Manage Greetings",
+      "party-popper",
+      "Add Greeting Manager is used to greet users for any events, festivals etc.",
+      "Forms & Engagement"
+    ],
+    [
+      "cm27",
+      "Create Image Gallery",
+      "images",
+      "Create and manage albums or add photos into selected albums",
+      "Forms & Engagement"
+    ],
+    [
+      "cm28",
+      "Image Gallery Display",
+      "gallery-horizontal",
+      "View image galleries and images shared on the portal directly from this menu option",
+      "Forms & Engagement"
+    ],
+    [
+      "cm29",
+      "Form Submission",
+      "clipboard-check",
+      "Using this option you can view all submissions of various forms and further evaluate these",
+      "Forms & Engagement"
+    ],
+    [
+      "cm30",
+      "Create Form",
+      "file-plus",
+      "Using this option you can setup and design a form/survey at runtime as per your requirement",
+      "Forms & Engagement"
+    ]
+  ],
+  "REP": [
+    [
+      "rp01",
+      "Student List Report",
+      "users",
+      "Report to get selected student details which the user can select",
+      "Reports"
+    ],
+    [
+      "rp02",
+      "Employee List Report",
+      "users",
+      "Report to get selected employee details which the user can select",
+      "Reports"
+    ],
+    [
+      "rp03",
+      "Student Absent Report",
+      "clipboard-list",
+      "Get a consolidated report of students absent on particular date with filter options",
+      "Reports"
+    ],
+    [
+      "rp04",
+      "Poll Report",
+      "chart-column",
+      "Report displaying details of various polls and participants",
+      "Reports"
+    ],
+    [
+      "rp05",
+      "Message Inbox Report",
+      "mail",
+      "Report to display message inbox report",
+      "Reports"
+    ],
+    [
+      "rp06",
+      "Employee Leave Report",
+      "calendar-days",
+      "Report to display complete leave details between a date range with lots of filters",
+      "Reports"
+    ],
+    [
+      "rp07",
+      "Fee Due Report",
+      "wallet",
+      "Generate fee due reports to check fee due amounts",
+      "Reports"
+    ],
+    [
+      "rp08",
+      "Daily Fee Collection",
+      "wallet",
+      "View details of fee collected on daily basis.",
+      "Reports"
+    ],
+    [
+      "rp09",
+      "Transport Report",
+      "bus",
+      "Generate transport reports to keep a track of the stops, routes and transport zones",
+      "Reports"
+    ],
+    [
+      "rp10",
+      "Appointment Report",
+      "calendar-days",
+      "Appointment report is a filtered report for checking appointment details between a specified date range",
+      "Reports"
+    ],
+    [
+      "rp11",
+      "Employee Attendance Report",
+      "clipboard-list",
+      "Get a consolidated report of employees absent on particular date with filter options",
+      "Reports"
+    ],
+    [
+      "rp12",
+      "Student Attendance Register",
+      "notebook-tabs",
+      "View a detailed register style view of attendance taken",
+      "Reports"
+    ],
+    [
+      "rp13",
+      "Communication Report",
+      "mail",
+      "View the status of mails and SMS sent from the portal",
+      "Reports"
+    ],
+    [
+      "rp14",
+      "Marks Analysis Report",
+      "chart-column",
+      "Generate list of students with their overall percentages to filter out toppers and poor performances",
+      "Reports"
+    ],
+    [
+      "rp15",
+      "Pre-Admission Report",
+      "file-text",
+      "Analyse your pre-admission data using filters like class, city, province etc.",
+      "Reports"
+    ],
+    [
+      "rp16",
+      "Marks Report",
+      "file-chart-column",
+      "View and print marks for one or multiple tests subjectwise and classwise",
+      "Reports"
+    ],
+    [
+      "rp17",
+      "Fee Concession Report",
+      "wallet",
+      "Generate a student wise report of all concessions applied",
+      "Reports"
+    ],
+    [
+      "rp18",
+      "Fee Defaulter Report",
+      "wallet",
+      "Generate fee defaulters and send them SMS and Email notifications directly.",
+      "Reports"
+    ],
+    [
+      "rp19",
+      "Lesson Plan Report",
+      "notebook-tabs",
+      "Keep a track of the lesson plan and topics being completed",
+      "Reports"
+    ],
+    [
+      "rp20",
+      "Observation Report",
+      "clipboard-list",
+      "Keep track of student observations date wise and category wise",
+      "Reports"
+    ],
+    [
+      "rp21",
+      "Marks Status Report",
+      "clipboard-list",
+      "Check whether teachers have entered their marks class wise for all subjects in one shot",
+      "Reports"
+    ],
+    [
+      "rp22",
+      "Additional Details Report",
+      "file-text",
+      "View and print additional details for one or multiple columns classwise",
+      "Reports"
+    ],
+    [
+      "rp23",
+      "Resource Submission Report",
+      "file-text",
+      "Get resource submission report",
+      "Reports"
+    ],
+    [
+      "rp24",
+      "Login Report",
+      "shield-check",
+      "Login Report",
+      "Reports"
+    ],
+    [
+      "rp25",
+      "Transport Attendance Report",
+      "bus",
+      "Generate transport attendance reports to keep a track of the students onboard",
+      "Reports"
+    ],
+    [
+      "rp26",
+      "Student Leave Report",
+      "calendar-days",
+      "Report to display complete leave details between a date range with lots of filters",
+      "Reports"
+    ],
+    [
+      "rp27",
+      "Student Withdrawal Register",
+      "users",
+      "Gets a list of all the students withdrawn across all sessions based on dates.",
+      "Reports"
+    ],
+    [
+      "rp28",
+      "Student Attendance Analysis",
+      "chart-column",
+      "View attendance trends by class and date range.",
+      "Reports"
+    ],
+    [
+      "rp29",
+      "Student Gate Pass Report",
+      "file-text",
+      "Student Gate Pass Report",
+      "Reports"
+    ],
+    [
+      "rp30",
+      "Alumni Report",
+      "graduation-cap",
+      "Alumni Report",
+      "Reports"
+    ],
+    [
+      "rp31",
+      "Profile Change Request Report",
+      "users",
+      "Edit Profile Report",
+      "Reports"
+    ],
+    [
+      "rp32",
+      "Teacher Substitution Report",
+      "users",
+      "This module provides a date-wise and consolidated view of teacher substitutions. Users can review substitution details for a selected date or generate a consolidated report.",
+      "Reports"
+    ]
+  ]
+}

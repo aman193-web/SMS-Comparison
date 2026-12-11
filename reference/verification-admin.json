@@ -1,0 +1,1071 @@
+[
+  {
+    "id": "adDash",
+    "actual": "adDash",
+    "heading": "Good morning, Admin.",
+    "text": "Admin portal\n/\nHome\nOA\nTuesday, September 29\nGood morning, Admin.\nNew event\nSend"
+  },
+  {
+    "id": "curriculum",
+    "actual": "curriculum",
+    "heading": "Curriculum",
+    "text": "Curriculum home \u00b7 Courses \u00b7 Assign & Review \u00b7 Grade 5 Mathematics \u00b7 Equivalent Fractions",
+    "recheckedAfterImport": true
+  },
+  {
+    "id": "findStu",
+    "actual": "findStu",
+    "heading": "Find Student",
+    "text": "Academics\n/\nFind Student\nFind Student\nSearch by name, Reg No, email, phone, fath"
+  },
+  {
+    "id": "stuRec",
+    "actual": "stuRec",
+    "heading": "AGAMBIR S CHAHAL",
+    "text": "Academics\n\u203a\nFind Student\n/\nStudent Detail\nBack to Find Student\nAS\nAGAMBIR S CHAH"
+  },
+  {
+    "id": "stuEdit",
+    "actual": "stuEdit",
+    "heading": "Edit student \u00b7 AGAMBIR S CHAHAL",
+    "text": "Academics\n\u203a\nFind Student\n\u203a\nStudent Detail\n/\nEdit student\nEdit student \u00b7 AGAMBIR "
+  },
+  {
+    "id": "srecPerm",
+    "actual": "srecPerm",
+    "heading": "Access Permissions \u2013 Student Record",
+    "text": "Academics\n\u203a\nFind Student\n/\nAccess Permissions\nAccess Permissions \u2013 Student Recor"
+  },
+  {
+    "id": "bsConfig",
+    "actual": "bsConfig",
+    "heading": "Configuration manager",
+    "text": "Basic setup\n/\nConfiguration manager\nConfiguration manager\nConfigure the portal b"
+  },
+  {
+    "id": "bsMedical",
+    "actual": "bsMedical",
+    "heading": "Medical module setup",
+    "text": "Basic setup\n/\nMedical module setup\nMedical module setup\nSet what medical informa"
+  },
+  {
+    "id": "bsInbox",
+    "actual": "bsInbox",
+    "heading": "Message inbox setup",
+    "text": "Basic setup\n/\nMessage inbox setup\nMessage inbox setup\nSet which users each role "
+  },
+  {
+    "id": "bsAppt",
+    "actual": "bsAppt",
+    "heading": "Appointment setup",
+    "text": "Basic setup\n/\nAppointment setup\nAppointment setup\nSet which roles can book appoi"
+  },
+  {
+    "id": "bsLeave",
+    "actual": "bsLeave",
+    "heading": "Leave setup",
+    "text": "Basic setup\n/\nLeave setup\nLeave setup\nChoose who can approve leave, apply on beh"
+  },
+  {
+    "id": "bsStuLeave",
+    "actual": "bsStuLeave",
+    "heading": "Student leave setup",
+    "text": "Basic setup\n/\nStudent leave setup\nStudent leave setup\nChoose which staff, beside"
+  },
+  {
+    "id": "bsTax",
+    "actual": "bsTax",
+    "heading": "Manage tax",
+    "text": "Basic setup\n/\nManage tax\nManage tax\nAdd taxes or edit existing ones, e.g. GST, P"
+  },
+  {
+    "id": "bsDash",
+    "actual": "bsDash",
+    "heading": "Manage dashboard permissions",
+    "text": "Basic setup\n/\nManage dashboard permissions\nManage dashboard permissions\nChoose w"
+  },
+  {
+    "id": "msCountry",
+    "actual": "msCountry",
+    "heading": "Manage countries",
+    "text": "Basic setup\n\u203a\nMisc setup\n/\nManage countries\nManage countries\nAdd countries or ed"
+  },
+  {
+    "id": "msState",
+    "actual": "msState",
+    "heading": "Manage provinces and territories",
+    "text": "Basic setup\n\u203a\nMisc setup\n/\nManage provinces and territories\nManage provinces and"
+  },
+  {
+    "id": "msCity",
+    "actual": "msCity",
+    "heading": "Manage cities",
+    "text": "Basic setup\n\u203a\nMisc setup\n/\nManage cities\nManage cities\nAdd cities or edit existi"
+  },
+  {
+    "id": "msStuCat",
+    "actual": "msStuCat",
+    "heading": "Manage student categories",
+    "text": "Basic setup\n\u203a\nMisc setup\n/\nManage student categories\nManage student categories\nA"
+  },
+  {
+    "id": "msLocal",
+    "actual": "msLocal",
+    "heading": "Manage localities",
+    "text": "Basic setup\n\u203a\nMisc setup\n/\nManage localities\nManage localities\nAdd localities, n"
+  },
+  {
+    "id": "bookReport",
+    "actual": "bookReport",
+    "heading": "Books Report",
+    "text": "Academics\n/\nBooks Report\nBooks Report\nView a report of books in the library \u2014 ch"
+  },
+  {
+    "id": "apprIssued",
+    "actual": "apprIssued",
+    "heading": "Approve Issued Books",
+    "text": "Academics\n/\nApprove Issued Books\nApprove Issued Books\nApprove or reject books re"
+  },
+  {
+    "id": "fines",
+    "actual": "fines",
+    "heading": "Track Library Fines",
+    "text": "Academics\n/\nTrack Library Fines\nTrack Library Fines\nTrack issued books, overdue "
+  },
+  {
+    "id": "issueAppr",
+    "actual": "issueAppr",
+    "heading": "Issue Approval Setup",
+    "text": "Academics\n/\nIssue Approval Setup\nIssue Approval Setup\nChoose who must approve bo"
+  },
+  {
+    "id": "browse",
+    "actual": "browse",
+    "heading": "Browse Books",
+    "text": "Academics\n/\nBrowse Books\nBrowse Books\nBrowse books available in the library and "
+  },
+  {
+    "id": "issue",
+    "actual": "issue",
+    "heading": "Issue/Return Books",
+    "text": "Academics\n/\nIssue/Return Books\nIssue/Return Books\nIssue books to students and st"
+  },
+  {
+    "id": "books",
+    "actual": "books",
+    "heading": "Manage Books",
+    "text": "Academics\n/\nManage Books\nManage Books\nAdd new books or update existing books in "
+  },
+  {
+    "id": "bookCat",
+    "actual": "bookCat",
+    "heading": "Books Category",
+    "text": "Academics\n/\nBooks Category\nBooks Category\nGroup library books into categories so"
+  },
+  {
+    "id": "apMsgs",
+    "actual": "apMsgs",
+    "heading": "Approve Messages",
+    "text": "Academics\n/\nApprove Messages\nApprove Messages\nReview messages held by divert rul"
+  },
+  {
+    "id": "apAppt",
+    "actual": "apAppt",
+    "heading": "Approve Appointments",
+    "text": "Academics\n/\nApprove Appointments\nApprove Appointments\nAct on appointment request"
+  },
+  {
+    "id": "apStuLeave",
+    "actual": "apStuLeave",
+    "heading": "Student Approve Leave",
+    "text": "Academics\n/\nStudent Approve Leave\nStudent Approve Leave\nApprove leave applicatio"
+  },
+  {
+    "id": "apMsgDivert",
+    "actual": "apMsgDivert",
+    "heading": "Message Divert",
+    "text": "Academics\n/\nMessage Divert\nMessage Divert\nRoute messages between roles through a"
+  },
+  {
+    "id": "exHistory",
+    "actual": "exHistory",
+    "heading": "Enter Marks Change History",
+    "text": "Academics\n/\nEnter Marks Change History\nEnter Marks Change History\nSee every chan"
+  },
+  {
+    "id": "exCredits",
+    "actual": "exCredits",
+    "heading": "Subject Credits",
+    "text": "Academics\n/\nSubject Credits\nSubject Credits\nSet the credits a student earns for "
+  },
+  {
+    "id": "exRemarks",
+    "actual": "exRemarks",
+    "heading": "Remarks Setup",
+    "text": "Academics\n/\nRemarks Setup\nRemarks Setup\nCreate the remarks teachers pick from wh"
+  },
+  {
+    "id": "exHPE",
+    "actual": "exHPE",
+    "heading": "HPE Data",
+    "text": "Academics\n/\nHPE Data\nHPE Data\nRecord health and physical education data for Grad"
+  },
+  {
+    "id": "exPrintRC",
+    "actual": "exPrintRC",
+    "heading": "Print Report Card",
+    "text": "Academics\n/\nPrint Report Card\nPrint Report Card\nChoose students and formatting, "
+  },
+  {
+    "id": "exAddData",
+    "actual": "exAddData",
+    "heading": "Additional Data For Report Card",
+    "text": "Academics\n/\nAdditional Data For Report Card\nAdditional Data For Report Card\nEnte"
+  },
+  {
+    "id": "exOptional",
+    "actual": "exOptional",
+    "heading": "Manage Optional Subjects",
+    "text": "Academics\n/\nManage Optional Subjects\nManage Optional Subjects\nMark which student"
+  },
+  {
+    "id": "exPublish",
+    "actual": "exPublish",
+    "heading": "Publish Marks",
+    "text": "Academics\n/\nPublish Marks\nPublish Marks\nPublish marks to display marks and grade"
+  },
+  {
+    "id": "exMarks",
+    "actual": "exMarks",
+    "heading": "Enter Marks",
+    "text": "Academics\n/\nEnter Marks\nEnter Marks\nEnter the marks of the students.\nPrint list\n"
+  },
+  {
+    "id": "exLvl2",
+    "actual": "exLvl2",
+    "heading": "Tests Level II",
+    "text": "Academics\n/\nTests Level II\nTests Level II\nAdd the tests for the different test t"
+  },
+  {
+    "id": "exLink",
+    "actual": "exLink",
+    "heading": "Test Linkage",
+    "text": "Academics\n/\nTest Linkage\nTest Linkage\nLink Level I tests together so they are co"
+  },
+  {
+    "id": "exLvl1",
+    "actual": "exLvl1",
+    "heading": "Tests Level I",
+    "text": "Academics\n/\nTests Level I\nTests Level I\nCreate master tests for different classe"
+  },
+  {
+    "id": "exTestTypes",
+    "actual": "exTestTypes",
+    "heading": "Create Test Types",
+    "text": "Academics\n/\nCreate Test Types\nCreate Test Types\nCreate the test types for differ"
+  },
+  {
+    "id": "exEval",
+    "actual": "exEval",
+    "heading": "Add evaluations",
+    "text": "Academics\n/\nAdd Evaluations\nAdd evaluations\nAdd examinations for non-CCE classes"
+  },
+  {
+    "id": "trCycle",
+    "actual": "trCycle",
+    "heading": "Cycle wise student transport mapping",
+    "text": "Transport\n/\nCycle Wise Student Transport Mapping\nCycle wise student transport ma"
+  },
+  {
+    "id": "trFee",
+    "actual": "trFee",
+    "heading": "Assign transport fee",
+    "text": "Transport\n/\nAssign Transport Fee\nAssign transport fee\nAssign transport fees zone"
+  },
+  {
+    "id": "trRoute",
+    "actual": "trRoute",
+    "heading": "Transport route master",
+    "text": "Transport\n/\nTransport Route Master\nTransport route master\nCreate routes and map "
+  },
+  {
+    "id": "trStop",
+    "actual": "trStop",
+    "heading": "Transport stop master",
+    "text": "Transport\n/\nTransport Stop Master\nTransport stop master\nCreate stops for mapping"
+  },
+  {
+    "id": "home",
+    "actual": "home",
+    "heading": "My Timeline",
+    "text": "Admin portal\n/\nMy Timeline\nTuesday, 2026-09-29\nMy Timeline\nCirculars\n3 unread \u00b7 "
+  },
+  {
+    "id": "basic",
+    "actual": "basic",
+    "heading": "Basic setup",
+    "text": "My Timeline\n/\nBasic setup\nBasic setup\nBasic setup\nMisc setup\nBasic setup\nSession"
+  },
+  {
+    "id": "academics",
+    "actual": "academics",
+    "heading": "Academics",
+    "text": "My Timeline\n/\nAcademics\nAcademics\nStudent\nTimetable\nApprovals\nExamination\nLibrar"
+  },
+  {
+    "id": "fees",
+    "actual": "fees",
+    "heading": "Fees",
+    "text": "My Timeline\n/\nFees\nFees\nSetup\nCollection\nConcessions & fines\nReports\nSetup\nFee c"
+  },
+  {
+    "id": "comm",
+    "actual": "comm",
+    "heading": "Communication",
+    "text": "My Timeline\n/\nCommunication\nCommunication\nMessages & Outreach\nCirculars & Resour"
+  },
+  {
+    "id": "reports",
+    "actual": "reports",
+    "heading": "Reports",
+    "text": "My Timeline\n/\nReports\nReports\nAcademic Performance\nStudent Attendance\nUser & Sta"
+  },
+  {
+    "id": "transport",
+    "actual": "transport",
+    "heading": "Transport",
+    "text": "My Timeline\n/\nTransport\nTransport\nStops, routes, transport fees and student mapp"
+  },
+  {
+    "id": "more",
+    "actual": "more",
+    "heading": "More",
+    "text": "My Timeline\n/\nMore\nMore\nOnline Request(s)\nInventory\nVisitor Tracking\nStaff\nTimes"
+  },
+  {
+    "id": "admit",
+    "actual": "admit",
+    "heading": "Admit student",
+    "text": "Academics\n/\nAdmit Student\nAdmit student\nAdmit a new student into a class. The fo"
+  },
+  {
+    "id": "attAdmin",
+    "actual": "attAdmin",
+    "heading": "Take attendance.",
+    "text": "Academics\n/\nTake Attendance (Admin)\nTake attendance.\nTake student attendance cla"
+  },
+  {
+    "id": "ttTeacher",
+    "actual": "ttTeacher",
+    "heading": "Timetable (teacher-wise)",
+    "text": "Academics\n/\nTimetable (Teacherwise)\nTimetable (teacher-wise)\nSee one teacher\u2019s w"
+  },
+  {
+    "id": "subs",
+    "actual": "subs",
+    "heading": "Manage substitutions",
+    "text": "Academics\n/\nManage Substitutions\nManage substitutions\nFind and assign substitute"
+  },
+  {
+    "id": "leaveAppr",
+    "actual": "leaveAppr",
+    "heading": "Approve leave (staff)",
+    "text": "Academics\n/\nApprove Leave (Staff)\nApprove leave (staff)\nApprove or reject the le"
+  },
+  {
+    "id": "staff",
+    "actual": "staff",
+    "heading": "Manage staff",
+    "text": "Basic setup\n/\nManage staff\nManage staff\nAdd staff members or edit existing ones."
+  },
+  {
+    "id": "roles",
+    "actual": "roles",
+    "heading": "Manage roles",
+    "text": "Basic setup\n/\nManage roles\nManage roles\nAdd roles and assign permissions as to w"
+  },
+  {
+    "id": "classes",
+    "actual": "classes",
+    "heading": "Manage classes",
+    "text": "Basic setup\n/\nManage classes\nManage classes\nSections, capacity and class teacher"
+  },
+  {
+    "id": "subjects",
+    "actual": "subjects",
+    "heading": "Manage subjects",
+    "text": "Basic setup\n/\nManage subjects\nManage subjects\nWhere each subject is taught and h"
+  },
+  {
+    "id": "mapping",
+    "actual": "mapping",
+    "heading": "Teacher\u2013subject mapping",
+    "text": "Basic setup\n/\nTeacher\u2013subject mapping\nTeacher\u2013subject mapping\nPick a class, then"
+  },
+  {
+    "id": "sessions",
+    "actual": "sessions",
+    "heading": "Manage sessions",
+    "text": "Basic setup\n/\nManage sessions\nManage sessions\nAdd academic years or edit existin"
+  },
+  {
+    "id": "depts",
+    "actual": "depts",
+    "heading": "Manage departments",
+    "text": "Basic setup\n/\nManage departments\nManage departments\nAdd departments or edit exis"
+  },
+  {
+    "id": "desigs",
+    "actual": "desigs",
+    "heading": "Manage designations",
+    "text": "Basic setup\n/\nManage designations\nManage designations\nAdd designations or edit e"
+  },
+  {
+    "id": "timetable",
+    "actual": "timetable",
+    "heading": "Timetable (class-wise)",
+    "text": "Academics\n/\nTimetable (Classwise)\nTimetable (class-wise)\nCreate and manage the t"
+  },
+  {
+    "id": "moReqSetup",
+    "actual": "moReqSetup",
+    "heading": "Request Setup",
+    "text": "More\n/\nRequest Setup\nRequest Setup\nGive permissions to various roles to apply or"
+  },
+  {
+    "id": "moReqApply",
+    "actual": "moReqApply",
+    "heading": "Apply for a New Request",
+    "text": "More\n/\nApply For A New Request\nApply for a New Request\nApply online request\nAdd "
+  },
+  {
+    "id": "moReqApprove",
+    "actual": "moReqApprove",
+    "heading": "Approve Request(s)",
+    "text": "More\n/\nApprove Request(s)\nApprove Request(s)\nApprove or reject new request appli"
+  },
+  {
+    "id": "moReqDone",
+    "actual": "moReqDone",
+    "heading": "Mark Request as Completed",
+    "text": "More\n/\nMark Request As Completed\nMark Request as Completed\nComplete new request "
+  },
+  {
+    "id": "moReqReport",
+    "actual": "moReqReport",
+    "heading": "Request Report",
+    "text": "More\n/\nRequest Report\nRequest Report\nGive permissions to various roles to view r"
+  },
+  {
+    "id": "moStores",
+    "actual": "moStores",
+    "heading": "Manage Stores",
+    "text": "More\n/\nManage Stores\nManage Stores\nCreate new stores or edit an existing one. Eg"
+  },
+  {
+    "id": "moCats",
+    "actual": "moCats",
+    "heading": "Manage Categories",
+    "text": "More\n/\nManage Categories\nManage Categories\nCreate and manage categories under st"
+  },
+  {
+    "id": "moVendors",
+    "actual": "moVendors",
+    "heading": "Manage Vendors",
+    "text": "More\n/\nManage Vendors\nManage Vendors\nCreate and manage vendors you buy stock fro"
+  },
+  {
+    "id": "moItems",
+    "actual": "moItems",
+    "heading": "Add Item(s)",
+    "text": "More\n/\nAdd Item(s)\nAdd Item(s)\nAdd items to inventory which can then be ordered,"
+  },
+  {
+    "id": "moPO",
+    "actual": "moPO",
+    "heading": "Add Items/PO",
+    "text": "More\n/\nAdd PO\nAdd Items/PO\nOrder new or exhausted items by raising a purchase or"
+  },
+  {
+    "id": "moGRN",
+    "actual": "moGRN",
+    "heading": "Receive Items/GRN",
+    "text": "More\n/\nReceive Items/GRN\nReceive Items/GRN\nMark received items and close POs to "
+  },
+  {
+    "id": "moIssue",
+    "actual": "moIssue",
+    "heading": "Issue Item(s)",
+    "text": "More\n/\nIssue Item\nIssue Item(s)\nGenerate and print receipts of items issued to s"
+  },
+  {
+    "id": "moItemRep",
+    "actual": "moItemRep",
+    "heading": "Item Report",
+    "text": "More\n/\nItem Report\nItem Report\nGet a complete report of items and their status, "
+  },
+  {
+    "id": "moIssueRep",
+    "actual": "moIssueRep",
+    "heading": "Issue Report",
+    "text": "More\n/\nIssue Report\nIssue Report\nGet a complete report of items issued, with det"
+  },
+  {
+    "id": "moVisitors",
+    "actual": "moVisitors",
+    "heading": "Manage Visitors",
+    "text": "More\n/\nTrack Visitor(s)\nManage Visitors\nTrack and manage a complete record of al"
+  },
+  {
+    "id": "moVisBook",
+    "actual": "moVisBook",
+    "heading": "Visitor Book",
+    "text": "More\n/\nVisitor Book\nVisitor Book\nFull-screen feedback book for a front-desk tabl"
+  },
+  {
+    "id": "moVisRep",
+    "actual": "moVisRep",
+    "heading": "Visitor Report(s)",
+    "text": "More\n/\nVisitor(s) Report\nVisitor Report(s)\nCheck a complete record of all visito"
+  },
+  {
+    "id": "moLeave",
+    "actual": "moLeave",
+    "heading": "Submit Leave Applications",
+    "text": "More\n/\nApply Leave\nSubmit Leave Applications\nApply leave applications.\nAdd New R"
+  },
+  {
+    "id": "moShift",
+    "actual": "moShift",
+    "heading": "Shift Master",
+    "text": "More\n/\nShift Master\nShift Master\nManages shifts of employees.\nPrint\nExcel\nAdd Ne"
+  },
+  {
+    "id": "moAtt",
+    "actual": "moAtt",
+    "heading": "Take Attendance Employee",
+    "text": "More\n/\nTake Attendance Employee\nTake Attendance Employee\nTake attendance of empl"
+  },
+  {
+    "id": "moTask",
+    "actual": "moTask",
+    "heading": "My Tasks",
+    "text": "More\n/\nManage Task\nMy Tasks\nManage tasks and assign them to others\nPrint\nExcel\nA"
+  },
+  {
+    "id": "moTaskRep",
+    "actual": "moTaskRep",
+    "heading": "Task Report",
+    "text": "More\n/\nTask Report\nTask Report\nGenerate report for the task\nPrint\nExcel\nFilter C"
+  },
+  {
+    "id": "moTsSetup",
+    "actual": "moTsSetup",
+    "heading": "Timesheet Approval Setup",
+    "text": "More\n/\nTimesheet Approval Setup\nTimesheet Approval Setup\nDefine who approves the"
+  },
+  {
+    "id": "moTsSubmit",
+    "actual": "moTsSubmit",
+    "heading": "Timesheet Submission",
+    "text": "More\n/\nTimesheet Submission\nTimesheet Submission\nFill in and submit your weekly "
+  },
+  {
+    "id": "moTsApprove",
+    "actual": "moTsApprove",
+    "heading": "Approve Timesheet Submission",
+    "text": "More\n/\nApprove Timesheet Submission\nApprove Timesheet Submission\nApprove or reje"
+  },
+  {
+    "id": "moTsReport",
+    "actual": "moTsReport",
+    "heading": "Timesheet Report",
+    "text": "More\n/\nTimesheet Report\nTimesheet Report\nPrint weekly timesheets for one or more"
+  },
+  {
+    "id": "feCycles",
+    "actual": "feCycles",
+    "heading": "Create fee cycles",
+    "text": "Fees\n/\nCreate Fee Cycles\nCreate fee cycles\nCreate fee cycles (frequency) of coll"
+  },
+  {
+    "id": "feHeads",
+    "actual": "feHeads",
+    "heading": "Create Fee Heads",
+    "text": "Fees\n/\nCreate Fee Heads\nCreate Fee Heads\nCreate fee heads before collecting fee,"
+  },
+  {
+    "id": "feValues",
+    "actual": "feValues",
+    "heading": "Assign Fee Head Values",
+    "text": "Fees\n/\nAssign Fee Head Values\nAssign Fee Head Values\nAssign values to the fee he"
+  },
+  {
+    "id": "feReminder",
+    "actual": "feReminder",
+    "heading": "Fee Reminder Setup",
+    "text": "Fees\n/\nFee Reminder Setup\nFee Reminder Setup\nSchedule fee reminders to parents b"
+  },
+  {
+    "id": "feLedgers",
+    "actual": "feLedgers",
+    "heading": "Manage Ledgers",
+    "text": "Fees\n/\nManage Ledgers\nManage Ledgers\nGroup fee heads into ledgers for accounting"
+  },
+  {
+    "id": "feCollect",
+    "actual": "feCollect",
+    "heading": "Collect Fees",
+    "text": "Fees\n/\nCollect Fees\nCollect Fees\nCollect fee from students and issue receipts.\nN"
+  },
+  {
+    "id": "feBulk",
+    "actual": "feBulk",
+    "heading": "Collect Fee (Bulk)",
+    "text": "Fees\n/\nCollect Fee (Bulk)\nCollect Fee (Bulk)\nTo collect fees in bulk, upload you"
+  },
+  {
+    "id": "feReceipt",
+    "actual": "feReceipt",
+    "heading": "Print Student Receipt",
+    "text": "Fees\n/\nPrint Student Receipt\nPrint Student Receipt\nFind a receipt already issued"
+  },
+  {
+    "id": "feCancelled",
+    "actual": "feCancelled",
+    "heading": "Cancelled Receipts",
+    "text": "Fees\n/\nCancelled Receipts\nCancelled Receipts\nView information about receipts tha"
+  },
+  {
+    "id": "feAdhoc",
+    "actual": "feAdhoc",
+    "heading": "Adhoc Payments",
+    "text": "Fees\n/\nAdhoc Payments\nAdhoc Payments\nCollect adhoc payments from students, enqui"
+  },
+  {
+    "id": "feConc",
+    "actual": "feConc",
+    "heading": "Apply Concession",
+    "text": "Fees\n/\nApply Concession\nApply Concession\nGive concessions or discounts on fee he"
+  },
+  {
+    "id": "feConcNew",
+    "actual": "feConcNew",
+    "heading": "Apply Concessions",
+    "text": "Fees\n/\nApply Concession New\nApply Concessions\nGive concessions or discounts on f"
+  },
+  {
+    "id": "feConcRm",
+    "actual": "feConcRm",
+    "heading": "Remove Concessions",
+    "text": "Fees\n/\nRemove Concessions\nRemove Concessions\nRemove a concession from individual"
+  },
+  {
+    "id": "feFine",
+    "actual": "feFine",
+    "heading": "Apply Fine",
+    "text": "Fees\n/\nApply Fine\nApply Fine\nCreate late-payment fines and collect them through "
+  },
+  {
+    "id": "feWaiver",
+    "actual": "feWaiver",
+    "heading": "Fee Waiver",
+    "text": "Fees\n/\nFee Waiver\nFee Waiver\nWaive off the fee of a child for one or more fee cy"
+  },
+  {
+    "id": "feDailyAdhoc",
+    "actual": "feDailyAdhoc",
+    "heading": "Daily Adhoc Report",
+    "text": "Fees\n/\nDaily Adhoc Report\nDaily Adhoc Report\nView details of adhoc fee collected"
+  },
+  {
+    "id": "feAdhocRep",
+    "actual": "feAdhocRep",
+    "heading": "Adhoc Payments Report",
+    "text": "Fees\n/\nAdhoc Payments Report\nAdhoc Payments Report\nPrint or cancel adhoc payment"
+  },
+  {
+    "id": "feSecReg",
+    "actual": "feSecReg",
+    "heading": "Security Refund Register",
+    "text": "Fees\n/\nSecurity Refund Register\nSecurity Refund Register\nTrack security deposits"
+  },
+  {
+    "id": "feSecRep",
+    "actual": "feSecRep",
+    "heading": "Security Refund Report",
+    "text": "Fees\n/\nSecurity Refund Report\nSecurity Refund Report\nPrint or download security "
+  },
+  {
+    "id": "cm01",
+    "actual": "cm01",
+    "heading": "Student/Parent Communication",
+    "text": "Communication\n/\nParent Communication\nStudent/Parent Communication\nFind students "
+  },
+  {
+    "id": "cm02",
+    "actual": "cm02",
+    "heading": "Teacher Communication",
+    "text": "Communication\n/\nTeacher Communication\nTeacher Communication\nFind teachers and se"
+  },
+  {
+    "id": "cm03",
+    "actual": "cm03",
+    "heading": "Message Inbox",
+    "text": "Communication\n/\nMessage Inbox\nMessage Inbox\nSend and receive messages with staff"
+  },
+  {
+    "id": "cm04",
+    "actual": "cm04",
+    "heading": "Send SMS (XLS)",
+    "text": "Communication\n/\nSend SMS(xls)\nSend SMS (XLS)\nSend SMS directly to parents or emp"
+  },
+  {
+    "id": "cm05",
+    "actual": "cm05",
+    "heading": "Send Email (XLS)",
+    "text": "Communication\n/\nSend Email(xls)\nSend Email (XLS)\nSend email directly to parents "
+  },
+  {
+    "id": "cm06",
+    "actual": "cm06",
+    "heading": "Alumni Communication",
+    "text": "Communication\n/\nAlumni Communication\nAlumni Communication\nFind former students a"
+  },
+  {
+    "id": "cm07",
+    "actual": "cm07",
+    "heading": "Manage Email Templates",
+    "text": "Communication\n/\nManage Email Templates\nManage Email Templates\nCreate or edit ema"
+  },
+  {
+    "id": "cm08",
+    "actual": "cm08",
+    "heading": "Manage Resources",
+    "text": "Communication\n/\nManage Resources\nManage Resources\nAdd resources and assign them "
+  },
+  {
+    "id": "cm09",
+    "actual": "cm09",
+    "heading": "Manage Circulars",
+    "text": "Communication\n/\nManage Circulars\nManage Circulars\nAdd new circulars or update ex"
+  },
+  {
+    "id": "cm10",
+    "actual": "cm10",
+    "heading": "Manage Planner",
+    "text": "Communication\n/\nManage Planner\nManage Planner\nCreate and share planners with stu"
+  },
+  {
+    "id": "cm11",
+    "actual": "cm11",
+    "heading": "View Circulars",
+    "text": "Communication\n/\nView Circulars\nView Circulars\nView circulars or notices uploaded"
+  },
+  {
+    "id": "cm12",
+    "actual": "cm12",
+    "heading": "View Planners",
+    "text": "Communication\n/\nView Planners\nView Planners\nView and download the planners uploa"
+  },
+  {
+    "id": "cm13",
+    "actual": "cm13",
+    "heading": "View Resources",
+    "text": "Communication\n/\nView Resources\nView Resources\nView and download resources upload"
+  },
+  {
+    "id": "cm14",
+    "actual": "cm14",
+    "heading": "Resource Planner",
+    "text": "Communication\n/\nResource Planner\nResource Planner\nCreate schedule daily tasks se"
+  },
+  {
+    "id": "cm15",
+    "actual": "cm15",
+    "heading": "Resource Planner Report",
+    "text": "Communication\n/\nResource Planner Report\nResource Planner Report\nSchedule daily t"
+  },
+  {
+    "id": "cm16",
+    "actual": "cm16",
+    "heading": "Resource Approval Setup",
+    "text": "Communication\n/\nResource Approval Setup\nResource Approval Setup\nConfigure approv"
+  },
+  {
+    "id": "cm17",
+    "actual": "cm17",
+    "heading": "Approve Resources",
+    "text": "Communication\n/\nApprove Resources\nApprove Resources\nApprove or reject pending re"
+  },
+  {
+    "id": "cm18",
+    "actual": "cm18",
+    "heading": "Fix Appointment",
+    "text": "Communication\n/\nFix Appointment\nFix Appointment\nFix appointment with school staf"
+  },
+  {
+    "id": "cm19",
+    "actual": "cm19",
+    "heading": "Event Pass Attendance",
+    "text": "Communication\n/\nEvent Pass Attendance\nEvent Pass Attendance\nScan the attendance "
+  },
+  {
+    "id": "cm20",
+    "actual": "cm20",
+    "heading": "My Calendar",
+    "text": "Communication\n/\nMy Calendar\nMy Calendar\nView your school calendar and events.\nPr"
+  },
+  {
+    "id": "cm21",
+    "actual": "cm21",
+    "heading": "My Appointment",
+    "text": "Communication\n/\nMy Appointment\nMy Appointment\nAppointments you have applied for "
+  },
+  {
+    "id": "cm22",
+    "actual": "cm22",
+    "heading": "Custom Pages",
+    "text": "Communication\n/\nManage Custom Pages\nCustom Pages\nPublish links and notices that "
+  },
+  {
+    "id": "cm23",
+    "actual": "cm23",
+    "heading": "Manage Polls",
+    "text": "Communication\n/\nManage Polls\nManage Polls\nAdd polls and get feedback from parent"
+  },
+  {
+    "id": "cm24",
+    "actual": "cm24",
+    "heading": "View Custom Pages",
+    "text": "Communication\n/\nView Custom Pages\nView Custom Pages\nView and participate in the "
+  },
+  {
+    "id": "cm25",
+    "actual": "cm25",
+    "heading": "Custom Page Results",
+    "text": "Communication\n/\nCustom Pages Results\nCustom Page Results\nView or delete entries "
+  },
+  {
+    "id": "cm26",
+    "actual": "cm26",
+    "heading": "Manage Greetings",
+    "text": "Communication\n/\nManage Greetings\nManage Greetings\nAdd festival and occasion gree"
+  },
+  {
+    "id": "cm27",
+    "actual": "cm27",
+    "heading": "Create Image Gallery",
+    "text": "Communication\n/\nCreate Image Gallery\nCreate Image Gallery\nCreate photo albums an"
+  },
+  {
+    "id": "cm28",
+    "actual": "cm28",
+    "heading": "Image Gallery",
+    "text": "Communication\n/\nImage Gallery Display\nImage Gallery\nBrowse photo albums from sch"
+  },
+  {
+    "id": "cm29",
+    "actual": "cm29",
+    "heading": "Form Submission",
+    "text": "Communication\n/\nForm Submission\nForm Submission\nReview the entries parents, stud"
+  },
+  {
+    "id": "cm30",
+    "actual": "cm30",
+    "heading": "Create Form",
+    "text": "Communication\n/\nCreate Form\nCreate Form\nBuild online forms for parents, students"
+  },
+  {
+    "id": "rp01",
+    "actual": "rp01",
+    "heading": "Student List Report",
+    "text": "Reports\n/\nStudent List Report\nStudent List Report\nReport to get selected student"
+  },
+  {
+    "id": "rp02",
+    "actual": "rp02",
+    "heading": "Employee List Report",
+    "text": "Reports\n/\nEmployee List Report\nEmployee List Report\nReport to get selected emplo"
+  },
+  {
+    "id": "rp03",
+    "actual": "rp03",
+    "heading": "Student Absent Report",
+    "text": "Reports\n/\nStudent Absent Report\nStudent Absent Report\nGet a consolidated report "
+  },
+  {
+    "id": "rp04",
+    "actual": "rp04",
+    "heading": "Poll Reports",
+    "text": "Reports\n/\nPoll Report\nPoll Reports\nReport displaying details of various polls an"
+  },
+  {
+    "id": "rp05",
+    "actual": "rp05",
+    "heading": "Message Inbox Report",
+    "text": "Reports\n/\nMessage Inbox Report\nMessage Inbox Report\nReport to display message in"
+  },
+  {
+    "id": "rp06",
+    "actual": "rp06",
+    "heading": "Leave Report",
+    "text": "Reports\n/\nEmployee Leave Report\nLeave Report\nReport to display complete leave de"
+  },
+  {
+    "id": "rp07",
+    "actual": "rp07",
+    "heading": "Fee Due Report",
+    "text": "Reports\n/\nFee Due Report\nFee Due Report\nGenerate fee due reports to check fee du"
+  },
+  {
+    "id": "rp08",
+    "actual": "rp08",
+    "heading": "Daily Fee Collection",
+    "text": "Reports\n/\nDaily Fee Collection\nDaily Fee Collection\nView details of fee collecte"
+  },
+  {
+    "id": "rp09",
+    "actual": "rp09",
+    "heading": "Transport Report",
+    "text": "Reports\n/\nTransport Report\nTransport Report\nGenerate transport reports to keep a"
+  },
+  {
+    "id": "rp10",
+    "actual": "rp10",
+    "heading": "Appointment Report",
+    "text": "Reports\n/\nAppointment Report\nAppointment Report\nAppointment report is a filtered"
+  },
+  {
+    "id": "rp11",
+    "actual": "rp11",
+    "heading": "Employee Attendance Report",
+    "text": "Reports\n/\nEmployee Attendance Report\nEmployee Attendance Report\nGet a consolidat"
+  },
+  {
+    "id": "rp12",
+    "actual": "rp12",
+    "heading": "Student Attendance Register",
+    "text": "Reports\n/\nStudent Attendance Register\nStudent Attendance Register\nView a detaile"
+  },
+  {
+    "id": "rp13",
+    "actual": "rp13",
+    "heading": "Communication Report",
+    "text": "Reports\n/\nCommunication Report\nCommunication Report\nView the status of mails and"
+  },
+  {
+    "id": "rp14",
+    "actual": "rp14",
+    "heading": "Marks Analysis Report",
+    "text": "Reports\n/\nMarks Analysis Report\nMarks Analysis Report\nGenerate list of students "
+  },
+  {
+    "id": "rp15",
+    "actual": "rp15",
+    "heading": "Pre-Admission Report",
+    "text": "Reports\n/\nPre-Admission Report\nPre-Admission Report\nAnalyse your pre-admission d"
+  },
+  {
+    "id": "rp16",
+    "actual": "rp16",
+    "heading": "Marks Report",
+    "text": "Reports\n/\nMarks Report\nMarks Report\nView and print marks for one or multiple tes"
+  },
+  {
+    "id": "rp17",
+    "actual": "rp17",
+    "heading": "Fee Concession Report",
+    "text": "Reports\n/\nFee Concession Report\nFee Concession Report\nGenerate a student wise re"
+  },
+  {
+    "id": "rp18",
+    "actual": "rp18",
+    "heading": "Fee Defaulter Report",
+    "text": "Reports\n/\nFee Defaulter Report\nFee Defaulter Report\nFind students with outstandi"
+  },
+  {
+    "id": "rp19",
+    "actual": "rp19",
+    "heading": "Lesson Plan Report",
+    "text": "Reports\n/\nLesson Plan Report\nLesson Plan Report\nReport on planned and completed "
+  },
+  {
+    "id": "rp20",
+    "actual": "rp20",
+    "heading": "Observation Report",
+    "text": "Reports\n/\nObservation Report\nObservation Report\nView observations recorded for s"
+  },
+  {
+    "id": "rp21",
+    "actual": "rp21",
+    "heading": "Marks Status Report",
+    "text": "Reports\n/\nMarks Status Report\nMarks Status Report\nSee how many students have mar"
+  },
+  {
+    "id": "rp22",
+    "actual": "rp22",
+    "heading": "Additional Details Report",
+    "text": "Reports\n/\nAdditional Details Report\nAdditional Details Report\nView and print add"
+  },
+  {
+    "id": "rp23",
+    "actual": "rp23",
+    "heading": "Resource Submission Report",
+    "text": "Reports\n/\nResource Submission Report\nResource Submission Report\nSee which resour"
+  },
+  {
+    "id": "rp24",
+    "actual": "rp24",
+    "heading": "Login Report",
+    "text": "Reports\n/\nLogin Report\nLogin Report\nSee who has logged in, and who has not.\nPrin"
+  },
+  {
+    "id": "rp25",
+    "actual": "rp25",
+    "heading": "Transport Attendance Report",
+    "text": "Reports\n/\nTransport Attendance Report\nTransport Attendance Report\nPick-up and dr"
+  },
+  {
+    "id": "rp26",
+    "actual": "rp26",
+    "heading": "Student Leave Report",
+    "text": "Reports\n/\nStudent Leave Report\nStudent Leave Report\nSee student leave applicatio"
+  },
+  {
+    "id": "rp27",
+    "actual": "rp27",
+    "heading": "Student Withdrawal Register",
+    "text": "Reports\n/\nStudent Withdrawal Register\nStudent Withdrawal Register\nPrint or expor"
+  },
+  {
+    "id": "rp28",
+    "actual": "rp28",
+    "heading": "Student Attendance Analysis",
+    "text": "Reports\n/\nStudent Attendance Analysis\nStudent Attendance Analysis\nFind students "
+  },
+  {
+    "id": "rp29",
+    "actual": "rp29",
+    "heading": "Student Gate Pass Report",
+    "text": "Reports\n/\nStudent Gate Pass Report\nStudent Gate Pass Report\nSee who left the sch"
+  },
+  {
+    "id": "rp30",
+    "actual": "rp30",
+    "heading": "Alumni Report",
+    "text": "Reports\n/\nAlumni Report\nAlumni Report\nFind former students by leaving year and l"
+  },
+  {
+    "id": "rp31",
+    "actual": "rp31",
+    "heading": "Profile Change Request Report",
+    "text": "Reports\n/\nProfile Change Request Report\nProfile Change Request Report\nSee profil"
+  },
+  {
+    "id": "rp32",
+    "actual": "rp32",
+    "heading": "Teacher Substitution Report",
+    "text": "Reports\n/\nTeacher Substitution Report\nTeacher Substitution Report\nSee which teac"
+  }
+]

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="ec423f36-80d4-4bf2-8a48-2a8e8538f28f"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/styles.css">
+  <script src="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/_ds_bundle.js"></script>
+<style>
+:root{--background:#F2F4F5;--foreground:#111827;--card:#FFFFFF;--card-foreground:#111827;--popover:#FFFFFF;--popover-foreground:#111827;--primary:#054431;--primary-foreground:#FFFFFF;--secondary:#F2F4F5;--secondary-foreground:#111827;--muted:#F4F5F7;--muted-foreground:#6B7280;--accent:#F2F4F5;--accent-foreground:#111827;--border:#E3E6EA;--input:#D5D9DF;--ring:#054431;--chart-1:#054431;--chart-2:#00B894;--chart-3:#3B82F6;--chart-4:#9CA3AF;--chart-5:#111827;--sidebar:#FFFFFF;--sidebar-foreground:#111827;--sidebar-primary:#054431;--sidebar-primary-foreground:#FFFFFF;--sidebar-accent:color-mix(in oklab,#054431 9%,#FFFFFF);--sidebar-accent-foreground:#054431;--sidebar-border:#E3E6EA;--sidebar-ring:#054431;--success:#00B894;--success-soft:color-mix(in oklab,#00B894 13%,#FFFFFF);--success-ink:color-mix(in oklab,#00B894 55%,#054431);--info:#3B82F6;--info-soft:color-mix(in oklab,#3B82F6 11%,#FFFFFF);--info-ink:color-mix(in oklab,#3B82F6 75%,#111827)}
+.ui-btn--outline,.ui-input-group,.ui-input,.ui-select-trigger,.ui-native-select,.ui-textarea{background:var(--card)}.ui-btn--outline:hover{background:var(--accent)}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;gap:24px">
+
+<sc-if value="{{ r.classes }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Classes & Sections" style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Classes &amp; Sections</h1><p style="margin:0;font-size:14px;color:var(--muted-foreground)">38 classes across 2 campuses. Capacity limits admissions; class teachers take daily attendance.</p></div>
+      <button type="button" class="ui-btn ui-btn--default" onClick="{{ newClass }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="user-plus" hint-size="16px,16px"></x-import>Add Class</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <div class="ui-tabs-list" role="tablist"><sc-for list="{{ campusTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="ui-tabs-trigger" data-state="{{ t.state }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-left:auto"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Switch" checked="{{ onlyGaps }}" on-checked-change="{{ setGaps }}" hint-size="32px,18px"></x-import>Only classes missing a class teacher</label>
+    </div>
+    <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+      <table class="ui-table">
+        <thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)"><th style="padding-left:16px">Class</th><th>Abbr.</th><th>Campus</th><th style="width:200px">Enrolment</th><th>Class teacher</th><th>Co-class teacher</th><th style="width:48px"></th></tr></thead>
+        <tbody>
+          <sc-for list="{{ classes }}" as="c" hint-placeholder-count="10">
+            <tr style="height:52px">
+              <td style="padding-left:16px;font-weight:500">{{ c.name }}</td>
+              <td style="font-family:var(--font-mono);font-size:13px">{{ c.abbr }}</td>
+              <td>{{ c.campus }}</td>
+              <td><div style="display:flex;align-items:center;gap:10px"><div class="ui-progress" style="flex:1;height:6px"><div class="ui-progress-indicator" style="width:{{ c.pct }};background:{{ c.bar }}"></div></div><span style="font-size:13px;font-variant-numeric:tabular-nums;min-width:48px;color:{{ c.capColor }}">{{ c.enrolled }}/{{ c.cap }}</span></div></td>
+              <td><sc-if value="{{ c.hasCT }}" hint-placeholder-val="{{ true }}">{{ c.ct }}</sc-if><sc-if value="{{ c.noCT }}" hint-placeholder-val="{{ false }}"><button type="button" class="ui-btn ui-btn--outline ui-btn--xs" onClick="{{ c.edit }}" style="border-style:dashed">Assign</button></sc-if></td>
+              <td style="color:var(--muted-foreground)">{{ c.co }}</td>
+              <td><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon-sm" aria-label="Edit {{ c.name }}" onClick="{{ c.edit }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-right" hint-size="16px,16px"></x-import></button></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ r.subjects }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Subjects" style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Subjects</h1><p style="margin:0;font-size:14px;color:var(--muted-foreground)">Subjects, the classes they are taught in, and how they appear on report cards.</p></div>
+      <button type="button" class="ui-btn ui-btn--default" onClick="{{ newSubject }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="book-open" hint-size="16px,16px"></x-import>Add Subject</button>
+    </div>
+    <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+      <table class="ui-table">
+        <thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)"><th style="padding-left:16px">Subject</th><th>Code</th><th>Taught in</th><th>In exams</th><th>Final grade</th><th>Split marks table</th><th style="width:48px"></th></tr></thead>
+        <tbody>
+          <sc-for list="{{ subjects }}" as="sb" hint-placeholder-count="8">
+            <tr style="height:52px">
+              <td style="padding-left:16px"><span style="display:flex;flex-direction:column"><span style="font-weight:500">{{ sb.name }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ sb.abbr }}</span></span></td>
+              <td style="font-family:var(--font-mono);font-size:13px">{{ sb.code }}</td>
+              <td style="font-size:13px">{{ sb.taught }}</td>
+              <td>{{ sb.exam }}</td><td>{{ sb.fin }}</td><td>{{ sb.split }}</td>
+              <td><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon-sm" aria-label="Edit {{ sb.name }}" onClick="{{ sb.edit }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-right" hint-size="16px,16px"></x-import></button></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ r.assign }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Teacher Assignments" style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Teacher Assignments</h1><p style="margin:0;font-size:14px;color:var(--muted-foreground)">Who teaches each subject in each class. This drives teacher portals, attendance scope and the timetable.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ui-btn ui-btn--outline" onClick="{{ print }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="file-text" hint-size="16px,16px"></x-import>Print class</button><button type="button" class="ui-btn ui-btn--outline" onClick="{{ exportX }}" style="height:40px">Export Excel</button></div>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ cols }};gap:16px;align-items:start">
+      <div class="ui-card" style="padding:6px;gap:2px;max-height:620px;overflow-y:auto">
+        <sc-for list="{{ classPick }}" as="c" hint-placeholder-count="10">
+          <button type="button" onClick="{{ c.pick }}" style="display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 10px;border:0;border-radius:var(--radius-md);background:{{ c.bg }};cursor:pointer;text-align:left;color:inherit">
+            <span style="flex:1;font-size:14px;font-weight:{{ c.fw }}">{{ c.name }}</span>
+            <sc-if value="{{ c.hasGap }}" hint-placeholder-val="{{ false }}"><span class="ui-badge ui-badge--outline" style="font-size:11px;color:var(--destructive)">{{ c.gap }} open</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:16px;font-weight:600">{{ curClass }}</span><span style="font-size:13px;color:var(--muted-foreground)">Class teacher · {{ curCT }}</span></div>
+        <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+          <table class="ui-table">
+            <thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)"><th style="padding-left:16px">Subject</th><th style="width:280px">Teacher</th><th style="width:120px">Periods / week</th><th>Teacher load</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ mapRows }}" as="m" hint-placeholder-count="8">
+                <tr style="height:56px">
+                  <td style="padding-left:16px;font-weight:500">{{ m.subj }}</td>
+                  <td><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-select-trigger--sm ui-native-select" value="{{ m.t }}" onChange="{{ m.set }}" aria-label="Teacher for {{ m.subj }}" style="width:100%;height:36px;border-style:{{ m.border }};border-color:{{ m.bc }}"><option value="">Not assigned</option><sc-for list="{{ teachers }}" as="o" hint-placeholder-count="6"><option value="{{ o }}">{{ o }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></td>
+                  <td style="font-variant-numeric:tabular-nums">{{ m.ppw }}</td>
+                  <td style="font-size:13px;color:{{ m.loadColor }};font-variant-numeric:tabular-nums">{{ m.load }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:12px;color:var(--muted-foreground)">Load is shown against a 30-period week. Over-allocation is a warning, not a block. <strong>Needs Product Confirmation</strong> on the limit.</span>
+          <button type="button" class="ui-btn ui-btn--default" onClick="{{ saveMap }}" style="height:40px">Save assignments</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+  <div class="ui-overlay" onClick="{{ close }}"></div>
+  <div role="dialog" aria-modal="true" class="ui-sheet ui-sheet--right" style="width:100%;max-width:440px;gap:0">
+    <div class="ui-sheet-header" style="padding:20px 24px;border-bottom:1px solid var(--border)"><h2 class="ui-sheet-title" style="font-size:18px">{{ sheetTitle }}</h2><p class="ui-dialog-description">{{ sheetDesc }}</p></div>
+    <div style="flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
+      <sc-if value="{{ sheetClass }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="ui-field"><label class="ui-label">Class name *</label><input class="ui-input" value="{{ ed.grade }}" style="height:40px"></div>
+          <div class="ui-field"><label class="ui-label">Section *</label><input class="ui-input" value="{{ ed.sec }}" style="height:40px"></div>
+          <div class="ui-field"><label class="ui-label">Abbreviation *</label><input class="ui-input" value="{{ ed.abbr }}" style="height:40px;font-family:var(--font-mono)"></div>
+          <div class="ui-field"><label class="ui-label">Capacity *</label><input class="ui-input" type="number" value="{{ ed.cap }}" style="height:40px"></div>
+        </div>
+        <div class="ui-field"><label class="ui-label">Campus</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Weston Campus</option><option>Second Campus</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+        <div class="ui-field"><label class="ui-label">Class teacher</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" value="{{ ed.ct }}" style="width:100%;height:40px"><option value="">Choose a teaching employee</option><sc-for list="{{ teachers }}" as="o" hint-placeholder-count="6"><option value="{{ o }}">{{ o }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+        <div class="ui-field"><label class="ui-label">Co-class teacher (optional)</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>None</option><sc-for list="{{ teachers }}" as="o" hint-placeholder-count="6"><option>{{ o }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div><span style="font-size:12px;color:var(--muted-foreground)">Whether a co-class teacher can also take attendance: <strong>Needs Product Confirmation</strong>.</span></div>
+      </sc-if>
+      <sc-if value="{{ sheetSubject }}" hint-placeholder-val="{{ false }}">
+        <div class="ui-field"><label class="ui-label">Subject name *</label><input class="ui-input" value="{{ es.name }}" style="height:40px"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="ui-field"><label class="ui-label">Abbreviation</label><input class="ui-input" value="{{ es.abbr }}" style="height:40px"></div><div class="ui-field"><label class="ui-label">Code *</label><input class="ui-input" value="{{ es.code }}" style="height:40px;font-family:var(--font-mono)"></div></div>
+        <div class="ui-field"><label class="ui-label">Taught in</label><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ gradeChips }}" as="g" hint-placeholder-count="8"><button type="button" class="ui-toggle ui-toggle--outline ui-toggle--sm" data-state="{{ g.state }}" onClick="{{ g.toggle }}" style="height:32px">{{ g.label }}</button></sc-for></div></div>
+        <div style="height:1px;background:var(--border)"></div>
+        <span style="font-size:14px;font-weight:600">Exams &amp; report card</span>
+        <sc-for list="{{ subjFlags }}" as="fl" hint-placeholder-count="3">
+          <label style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;min-height:40px"><span style="display:flex;flex-direction:column"><span>{{ fl.label }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ fl.desc }}</span></span><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Switch" checked="{{ fl.on }}" hint-size="32px,18px"></x-import></label>
+        </sc-for>
+      </sc-if>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;padding:16px 24px;border-top:1px solid var(--border)"><button type="button" class="ui-btn ui-btn--ghost" onClick="{{ close }}" style="height:44px">Cancel</button><button type="button" class="ui-btn ui-btn--default" onClick="{{ saveSheet }}" style="height:44px">Save</button></div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;route&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;classes&quot;,&quot;options&quot;:[&quot;classes&quot;,&quot;subjects&quot;,&quot;assignments&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;go&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;toast&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;mobile&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const TEACHERS = ['Sarah Mitchell', 'Emily Chen', 'Daniel Okafor', 'Harpreet Grewal', 'Olivia Bergeron', 'Nicole Fontaine', 'Baljit Singh', 'Claire Martin', 'David Wiebe'];
+const CLASSES = [
+  ['Kindergarten', 'A', 'K-A', 'Second Campus', 20, 18, 'Priya Sharma', 'Aisha Rahman'],
+  ['Grade 1', 'A', 'G1-A', 'Weston Campus', 24, 22, 'Nicole Fontaine', '—'],
+  ['Grade 1', 'B', 'G1-B', 'Weston Campus', 24, 24, '', '—'],
+  ['Grade 2', 'A', 'G2-A', 'Weston Campus', 24, 19, 'Claire Martin', '—'],
+  ['Grade 3', 'A', 'G3-A', 'Weston Campus', 26, 23, 'Harpreet Grewal', '—'],
+  ['Grade 3', 'B', 'G3-B', 'Weston Campus', 26, 25, 'Emily Chen', 'Rachel Moreau'],
+  ['Grade 4', 'A', 'G4-A', 'Weston Campus', 26, 21, '', '—'],
+  ['Grade 5', 'A', 'G5-A', 'Weston Campus', 28, 26, 'Sarah Mitchell', '—'],
+  ['Grade 7', 'A', 'G7-A', 'Second Campus', 28, 20, 'Daniel Okafor', '—'],
+  ['Grade 8', 'A', 'G8-A', 'Second Campus', 28, 17, 'Baljit Singh', '—'],
+  ['Grade 10', 'A', 'G10-A', 'Weston Campus', 30, 14, 'David Wiebe', '—'],
+];
+const SUBJ = [
+  ['English Language Arts', 'ELA', 'ENG101', 'K–10', true, true, false],
+  ['Mathematics', 'MATH', 'MAT101', 'K–10', true, true, true],
+  ['Science', 'SCI', 'SCI101', '1–10', true, true, false],
+  ['Social Studies', 'SS', 'SOC101', '1–10', true, true, false],
+  ['French', 'FR', 'FRE101', '1–10', true, true, false],
+  ['Punjabi', 'PUN', 'PUN101', 'K–10', true, true, false],
+  ['Physical Education / Health', 'PE', 'PHE101', 'K–10', true, true, false],
+  ['Music', 'MUS', 'MUS101', 'K–8', false, false, false],
+  ['Dance', 'DAN', 'DAN101', 'K–5', false, false, false],
+  ['Homeroom', 'HR', 'HOM100', 'K–10', false, false, false],
+];
+const PPW = { 'English Language Arts': 6, Mathematics: 6, Science: 4, 'Social Studies': 3, French: 3, Punjabi: 3, 'Physical Education / Health': 3, Music: 1, Homeroom: 1 };
+const LOAD = { 'Sarah Mitchell': 26, 'Emily Chen': 24, 'Daniel Okafor': 31, 'Harpreet Grewal': 22, 'Olivia Bergeron': 12, 'Nicole Fontaine': 20, 'Baljit Singh': 18, 'Claire Martin': 21, 'David Wiebe': 25 };
+const INIT = { 'Grade 5-A': { 'English Language Arts': 'Sarah Mitchell', Mathematics: 'Daniel Okafor', Science: '', 'Social Studies': 'Sarah Mitchell', French: 'Claire Martin', Punjabi: 'Baljit Singh', 'Physical Education / Health': 'David Wiebe', Music: '', Homeroom: 'Sarah Mitchell' } };
+
+class Component extends DCLogic {
+  state = { campus: 'all', gaps: false, edit: null, kind: null, cls: 'Grade 5-A', map: JSON.parse(JSON.stringify(INIT)), grades: {} };
+  renderVals() {
+    const p = this.props, s = this.state, route = p.route || 'classes', mobile = !!p.mobile;
+    const toast = (t, d) => p.toast && p.toast(t, d);
+    const cls = CLASSES.filter(c => (s.campus === 'all' || c[3] === s.campus) && (!s.gaps || !c[6])).map(c => {
+      const pct = c[5] / c[4]; const full = pct >= 1;
+      return { name: c[0] + '-' + c[1], abbr: c[2], campus: c[3], cap: c[4], enrolled: c[5], pct: Math.round(pct * 100) + '%', bar: full ? 'var(--destructive)' : 'var(--primary)', capColor: full ? 'var(--destructive)' : 'inherit', ct: c[6], hasCT: !!c[6], noCT: !c[6], co: c[7], edit: () => this.setState({ kind: 'class', edit: c }) };
+    });
+    const cur = s.map[s.cls] || {};
+    const classPick = CLASSES.map(c => { const n = c[0] + '-' + c[1]; const m = s.map[n]; const gap = m ? Object.values(m).filter(v => !v).length : Object.keys(PPW).length; return { name: n, gap, hasGap: gap > 0, bg: n === s.cls ? 'var(--accent)' : 'transparent', fw: n === s.cls ? 600 : 400, pick: () => this.setState(st => ({ cls: n, map: st.map[n] ? st.map : { ...st.map, [n]: Object.fromEntries(Object.keys(PPW).map(k => [k, ''])) } })) }; });
+    const ed = s.edit && s.kind === 'class' ? { grade: s.edit[0], sec: s.edit[1], abbr: s.edit[2], cap: s.edit[4], ct: s.edit[6] } : { grade: '', sec: '', abbr: '', cap: 24, ct: '' };
+    const es = s.edit && s.kind === 'subject' ? { name: s.edit[0], abbr: s.edit[1], code: s.edit[2], exam: s.edit[4], fin: s.edit[5], split: s.edit[6] } : { name: '', abbr: '', code: '', exam: true, fin: true, split: false };
+    const yes = (b) => b ? 'Yes' : '—';
+    return {
+      r: { classes: route === 'classes', subjects: route === 'subjects', assign: route === 'assignments' },
+      cols: mobile ? '1fr' : 'minmax(200px,240px) minmax(0,1fr)',
+      campusTabs: [['all', 'All campuses'], ['Weston Campus', 'Weston'], ['Second Campus', 'Second']].map(([v, l]) => ({ label: l, state: s.campus === v ? 'active' : 'inactive', pick: () => this.setState({ campus: v }) })),
+      onlyGaps: s.gaps, setGaps: (v) => this.setState({ gaps: v }), classes: cls,
+      newClass: () => this.setState({ kind: 'class', edit: false }),
+      subjects: SUBJ.map(x => ({ name: x[0], abbr: x[1], code: x[2], taught: 'Grades ' + x[3], exam: yes(x[4]), fin: yes(x[5]), split: yes(x[6]), edit: () => this.setState({ kind: 'subject', edit: x }) })),
+      newSubject: () => this.setState({ kind: 'subject', edit: false }),
+      teachers: TEACHERS, classPick, curClass: s.cls, curCT: (CLASSES.find(c => c[0] + '-' + c[1] === s.cls) || [])[6] || 'Not assigned',
+      mapRows: Object.keys(PPW).map(subj => { const t = cur[subj] || ''; const load = t ? LOAD[t] : 0; const over = load > 30; return { subj, t, ppw: PPW[subj], border: t ? 'solid' : 'dashed', bc: t ? 'var(--input)' : 'var(--destructive)', load: t ? load + ' / 30 periods' + (over ? ' · over' : '') : '—', loadColor: over ? 'var(--destructive)' : 'var(--muted-foreground)', set: (e) => { const v = e.target.value; this.setState(st => ({ map: { ...st.map, [s.cls]: { ...st.map[s.cls], [subj]: v } } })); } }; }),
+      saveMap: () => toast('Assignments saved', s.cls + ' · teacher portals update immediately'),
+      print: () => toast('Print preview ready', s.cls + ' subject mapping'), exportX: () => toast('Export started', 'Exports are logged in the Audit Log.'),
+      sheet: s.kind !== null, sheetClass: s.kind === 'class', sheetSubject: s.kind === 'subject',
+      sheetTitle: s.kind === 'class' ? (s.edit ? 'Edit ' + ed.grade + '-' + ed.sec : 'Add Class') : (s.edit ? 'Edit ' + es.name : 'Add Subject'),
+      sheetDesc: s.kind === 'class' ? 'Capacity is the maximum students the class can hold.' : 'Report card settings apply to all classes using this subject.',
+      ed, es,
+      gradeChips: ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'].map(g => { const on = s.grades[g] !== undefined ? s.grades[g] : true; return { label: g === 'K' ? 'K' : 'Gr ' + g, state: on ? 'on' : 'off', toggle: () => this.setState(st => ({ grades: { ...st.grades, [g]: !on } })) }; }),
+      subjFlags: [['Include in examinations', 'Off = excluded from exams entirely', es.exam], ['Count toward final grade', 'Used in the overall result', es.fin], ['Split marks table on report card', 'Show sub-components separately', es.split]].map(([label, desc, on]) => ({ label, desc, on })),
+      close: () => this.setState({ kind: null, edit: null }),
+      saveSheet: () => { toast('Saved', 'Change recorded in the Audit Log.'); this.setState({ kind: null, edit: null }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

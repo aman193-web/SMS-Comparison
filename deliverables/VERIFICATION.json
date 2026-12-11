@@ -1,0 +1,76 @@
+{
+  "checkedOn": "2026-12-11",
+  "uiPreservation": "Original Today and My Timeline template blocks unchanged after normalizing local icon paths",
+  "inputPreservation": "Original ZIP extraction and client HTML unchanged",
+  "client": {
+    "suppliedViews": 45,
+    "activeRoutesChecked": 52,
+    "topLevelTabsInventoried": 196,
+    "tabAndSubtabStatesInventoried": 263,
+    "missingRouteHeadings": 0
+  },
+  "original": {
+    "teachingScreensChecked": 24,
+    "adminRoutesChecked": 178,
+    "organisationConfigurationEntryPointsChecked": 8
+  },
+  "SOP": {
+    "procedures": 24,
+    "referenceImages": 20,
+    "failedReferenceImages": 0,
+    "drafts": [
+      "2B",
+      "2C",
+      "2D",
+      "2E"
+    ],
+    "missing": [
+      "Contact history",
+      "Greetings",
+      "Scheduled appointments",
+      "Gate passes",
+      "Parcels",
+      "Lost and found"
+    ]
+  },
+  "interactions": [
+    "Correct SOP for active Communication tab and request category",
+    "New log appears in Today\u2019s logs",
+    "Request approval followed by separate completion",
+    "Custom field creation and removal, with preview audit log",
+    "Role navigation changes",
+    "Parent portal loads",
+    "New parent request creates a queue item",
+    "Cancelling the request form clears fields",
+    "Browser Back and refresh preserve the section",
+    "178 administration tools discoverable in search"
+  ],
+  "responsive": "Desktop and 390px mobile inspected; no horizontal overflow on representative workflows",
+  "finalConsoleErrors": 0,
+  "limitations": "UI prototype and sample-state interactions; no production backend or shared record synchronization",
+  "finalPass": {
+    "zipFilesComparedUnchanged": 427,
+    "originalInlineStylesUnchanged": [
+      "Teacher Portal v2",
+      "Admin Setup",
+      "Admin Portal"
+    ],
+    "desktopSideBySide": "1440 x 1000",
+    "clientRoutesRechecked": 52,
+    "teachingScreensRechecked": 24,
+    "adminRoutesRechecked": 178,
+    "searchableAdminRoutes": 178,
+    "newRequestLifecycle": "Create -> Approve -> Complete passed",
+    "cancelClearsFields": true,
+    "refreshScreenTypes": [
+      "native",
+      "client",
+      "admin",
+      "foundation"
+    ],
+    "browserBack": "Passed",
+    "internalAdminNavigation": "Passed",
+    "clientScriptsRetainedWithRoutingAdaptation": true,
+    "javascriptErrors": 0
+  }
+}

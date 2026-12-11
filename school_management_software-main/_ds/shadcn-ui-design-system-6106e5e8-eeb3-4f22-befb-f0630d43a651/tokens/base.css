@@ -1,0 +1,8 @@
+*,*::before,*::after{box-sizing:border-box;border-color:var(--border)}
+html,body{margin:0}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:var(--text-sm);line-height:1.5;font-synthesis-weight:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:var(--selection);color:var(--selection-foreground)}
+a{color:var(--foreground);text-underline-offset:4px}
+a:hover{color:var(--foreground);text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+code,kbd,pre{font-family:var(--font-mono)}

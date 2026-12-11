@@ -1,0 +1,12 @@
+{
+  "created": 1,
+  "approved": "Approved",
+  "completed": "Completed",
+  "mobile": {
+    "left": 17,
+    "right": 349,
+    "width": 366,
+    "bodyOverflow": false,
+    "dialogOpen": true
+  }
+}

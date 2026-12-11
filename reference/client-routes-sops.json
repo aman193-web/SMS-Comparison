@@ -1,0 +1,469 @@
+{
+  "roles": {
+    "home": "*",
+    "students": "office officeadmin coordinator teacher transport parent student",
+    "employees": "office officeadmin coordinator teacher ta transport driver",
+    "hr": "officeadmin",
+    "academics": "office officeadmin coordinator teacher",
+    "attendance": "office officeadmin coordinator teacher ta transport driver",
+    "timetable": "officeadmin coordinator teacher ta",
+    "curriculum": "officeadmin coordinator teacher",
+    "planning": "officeadmin coordinator",
+    "admissions": "office officeadmin",
+    "requests": "office officeadmin transport parent",
+    "inbox": "office officeadmin coordinator teacher parent",
+    "fees": "office officeadmin parent",
+    "buses": "office officeadmin transport driver parent",
+    "bus-routes": "office officeadmin transport driver",
+    "bus-attendance": "office officeadmin transport driver",
+    "bus-fleet": "office officeadmin transport",
+    "bus-drivers": "office officeadmin transport",
+    "bus-logs": "office officeadmin transport driver",
+    "bus-forms": "office officeadmin transport driver",
+    "bus-alerts": "office officeadmin transport",
+    "bus-training": "office officeadmin transport driver",
+    "front-desk": "office officeadmin ta",
+    "maintenance": "office officeadmin ta",
+    "assistant": "office officeadmin coordinator transport",
+    "exams": "officeadmin coordinator teacher",
+    "broadcast": "office officeadmin coordinator teacher",
+    "forms": "office officeadmin coordinator",
+    "calendars": "*",
+    "social": "office officeadmin",
+    "training": "office officeadmin coordinator teacher ta transport driver",
+    "logs": "office officeadmin coordinator teacher ta transport driver",
+    "payroll": "officeadmin",
+    "bulk-upload": "office officeadmin",
+    "setup": "officeadmin",
+    "health": "office officeadmin coordinator teacher ta",
+    "daycare": "office officeadmin ta",
+    "galleries": "*",
+    "library": "office officeadmin coordinator teacher ta",
+    "events": "office officeadmin coordinator teacher parent",
+    "reports": "office officeadmin coordinator transport",
+    "my-account": "*",
+    "help": "*",
+    "homework": "officeadmin coordinator teacher parent student",
+    "tasks": "office officeadmin coordinator teacher ta transport driver",
+    "support": "officeadmin coordinator teacher",
+    "alumni": "office officeadmin",
+    "emergency": "office officeadmin coordinator transport",
+    "sysadmin": "officeadmin",
+    "coverage": "office officeadmin coordinator",
+    "flows": "office officeadmin coordinator teacher ta transport driver",
+    "appointments": "office officeadmin coordinator teacher parent",
+    "sop": "*"
+  },
+  "sops": [
+    {
+      "id": "mod-1",
+      "title": "Messages and calls",
+      "images": 0
+    },
+    {
+      "id": "sop-1a",
+      "title": "Messages",
+      "images": 0
+    },
+    {
+      "id": "sop-1b",
+      "title": "Calls",
+      "images": 0
+    },
+    {
+      "id": "sop-1c",
+      "title": "New message",
+      "images": 0
+    },
+    {
+      "id": "mod-2",
+      "title": "Circulars, polls and groups",
+      "images": 0
+    },
+    {
+      "id": "sop-2a",
+      "title": "Compose",
+      "images": 1
+    },
+    {
+      "id": "sop-2b",
+      "title": "Waiting for approval Draft to confirm",
+      "images": 0
+    },
+    {
+      "id": "sop-2c",
+      "title": "Sent and tracking Draft to confirm",
+      "images": 0
+    },
+    {
+      "id": "sop-2d",
+      "title": "Groups and tags Draft to confirm",
+      "images": 0
+    },
+    {
+      "id": "sop-2e",
+      "title": "Templates Draft to confirm",
+      "images": 0
+    },
+    {
+      "id": "sop-2f",
+      "title": "Polls",
+      "images": 1
+    },
+    {
+      "id": "mod-3",
+      "title": "Requests",
+      "images": 0
+    },
+    {
+      "id": "sop-3a",
+      "title": "Address and contact + transportation",
+      "images": 1
+    },
+    {
+      "id": "sop-3b",
+      "title": "Pickup and leave",
+      "images": 1
+    },
+    {
+      "id": "sop-3c",
+      "title": "Fee and uniform",
+      "images": 1
+    },
+    {
+      "id": "sop-3d",
+      "title": "Any other concern",
+      "images": 0
+    },
+    {
+      "id": "mod-4",
+      "title": "Forms and request setup",
+      "images": 0
+    },
+    {
+      "id": "sop-4a",
+      "title": "Requests by sender",
+      "images": 2
+    },
+    {
+      "id": "sop-4b",
+      "title": "Form builder",
+      "images": 1
+    },
+    {
+      "id": "sop-4c",
+      "title": "Form library",
+      "images": 1
+    },
+    {
+      "id": "sop-4d",
+      "title": "Request rules",
+      "images": 0
+    },
+    {
+      "id": "sop-4e",
+      "title": "Approve and complete",
+      "images": 4
+    },
+    {
+      "id": "mod-5",
+      "title": "Visitors and outsiders",
+      "images": 0
+    },
+    {
+      "id": "sop-5a",
+      "title": "Visitor log",
+      "images": 0
+    },
+    {
+      "id": "sop-5b",
+      "title": "Add visitor",
+      "images": 1
+    },
+    {
+      "id": "mod-6",
+      "title": "Daily logs",
+      "images": 0
+    },
+    {
+      "id": "sop-6a",
+      "title": "Today’s logs",
+      "images": 0
+    },
+    {
+      "id": "sop-6b",
+      "title": "Fill a log",
+      "images": 4
+    },
+    {
+      "id": "sop-6c",
+      "title": "Create a log",
+      "images": 1
+    },
+    {
+      "id": "sop-6d",
+      "title": "Review",
+      "images": 1
+    }
+  ],
+  "quick": [
+    {
+      "id": "students",
+      "label": "Student record"
+    },
+    {
+      "id": "employees",
+      "label": "Employee record"
+    },
+    {
+      "id": "my-account",
+      "label": "Notifications3"
+    },
+    {
+      "id": "help",
+      "label": "Help"
+    }
+  ],
+  "nav": [
+    {
+      "id": "inbox",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 5h16v11H9l-5 4z\"></path></svg>",
+      "label": "Messages and calls3"
+    },
+    {
+      "id": "emergency",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3l10 18H2zM12 10v5M12 18h.01\"></path></svg>",
+      "label": "Emergency alerts"
+    },
+    {
+      "id": "broadcast",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 10v4h3l8 5V5l-8 5zM18 9a4 4 0 0 1 0 6\"></path></svg>",
+      "label": "Circulars, polls & groups"
+    },
+    {
+      "id": "requests",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5\"></path></svg>",
+      "label": "Requests7"
+    },
+    {
+      "id": "forms",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01\"></path></svg>",
+      "label": "Forms & request setup"
+    },
+    {
+      "id": "front-desk",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 21V4h10v17M15 9h4v12M3 21h18M9 9h2M9 13h2\"></path></svg>",
+      "label": "Visitors and outsiders"
+    },
+    {
+      "id": "appointments",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 5h16v15H4zM4 10h16M9 3v4M15 3v4\"></path><circle cx=\"12\" cy=\"15\" r=\"2.500\"></circle></svg>",
+      "label": "Appointments and meetings"
+    },
+    {
+      "id": "logs",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01\"></path></svg>",
+      "label": "Daily logs"
+    },
+    {
+      "id": "sop",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 4h10l4 4v12H5zM14 4v5h5M8 13h3v3H8zM13 14h3M8 18h8\"></path></svg>",
+      "label": "SOPs and flowcharts"
+    },
+    {
+      "id": "setup",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"></path></svg>",
+      "label": "Basic setup"
+    },
+    {
+      "id": "bulk-upload",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 16V4M7 9l5-5 5 5M4 20h16\"></path></svg>",
+      "label": "Bulk upload"
+    },
+    {
+      "id": "sysadmin",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"></rect><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"></path></svg>",
+      "label": "Users, security and data"
+    },
+    {
+      "id": "admissions",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 21V3h9v18M15 6l4 1v13l-4 1M3 21h18M12 12v1\"></path></svg>",
+      "label": "Admissions & withdrawals"
+    },
+    {
+      "id": "alumni",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6\"></path></svg>",
+      "label": "Alumni"
+    },
+    {
+      "id": "fees",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"></rect><path d=\"M3 10h18M7 15h4\"></path></svg>",
+      "label": "Fees & accounts"
+    },
+    {
+      "id": "hr",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"></rect><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"></rect><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"></rect><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"></rect></svg>",
+      "label": "Hiring & staff"
+    },
+    {
+      "id": "training",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5\"></path></svg>",
+      "label": "Training"
+    },
+    {
+      "id": "payroll",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M15 9a3 3 0 0 0-3-1.5c-2 0-3 1-3 2.2 0 3 6 1.6 6 4.6 0 1.2-1 2.2-3 2.2A3 3 0 0 1 9 15M12 5v2M12 17v2\"></path></svg>",
+      "label": "Timesheets & payroll"
+    },
+    {
+      "id": "academics",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5\"></path></svg>",
+      "label": "Academics"
+    },
+    {
+      "id": "planning",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"></rect><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"></rect><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"></rect><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"></rect></svg>",
+      "label": "Classroom planning"
+    },
+    {
+      "id": "timetable",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2\"></path></svg>",
+      "label": "Timetable & duties"
+    },
+    {
+      "id": "curriculum",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM8 7h8M8 11h8\"></path></svg>",
+      "label": "Curriculum"
+    },
+    {
+      "id": "homework",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h3\"></path></svg>",
+      "label": "Homework and planner"
+    },
+    {
+      "id": "attendance",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 15l2.5 2.5L16 13\"></path></svg>",
+      "label": "Attendance1"
+    },
+    {
+      "id": "calendars",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 5h16v15H4zM4 10h16M9 3v4M15 3v4\"></path></svg>",
+      "label": "Calendars"
+    },
+    {
+      "id": "exams",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"></path></svg>",
+      "label": "Examinations"
+    },
+    {
+      "id": "support",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3\"></circle><path d=\"M3 20c0-3 3-5 6-5s6 2 6 5M17 8v6M14 11h6\"></path></svg>",
+      "label": "Student services"
+    },
+    {
+      "id": "buses",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"13\" rx=\"2\"></rect><path d=\"M4 11h16M8 17v3M16 17v3\"></path></svg>",
+      "label": "Overview and live map"
+    },
+    {
+      "id": "bus-routes",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14\"></path></svg>",
+      "label": "Routes"
+    },
+    {
+      "id": "bus-attendance",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 15l2.5 2.5L16 13\"></path></svg>",
+      "label": "Bus attendance"
+    },
+    {
+      "id": "bus-fleet",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z\"></path><circle cx=\"12\" cy=\"10\" r=\"2.5\"></circle></svg>",
+      "label": "Fleet, GPS and radios"
+    },
+    {
+      "id": "bus-drivers",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"4\"></circle><path d=\"M4 21c0-4 4-6 8-6s8 2 8 6\"></path></svg>",
+      "label": "Drivers"
+    },
+    {
+      "id": "bus-logs",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M14 6a4 4 0 0 0 5 5l-9 9a2.1 2.1 0 0 1-3-3z\"></path></svg>",
+      "label": "Logs and repairs"
+    },
+    {
+      "id": "bus-forms",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01\"></path></svg>",
+      "label": "Transportation forms"
+    },
+    {
+      "id": "bus-alerts",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0\"></path></svg>",
+      "label": "Safety and date alerts"
+    },
+    {
+      "id": "bus-training",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5\"></path></svg>",
+      "label": "Driver training"
+    },
+    {
+      "id": "maintenance",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M14 6a4 4 0 0 0 5 5l-9 9a2.1 2.1 0 0 1-3-3z\"></path></svg>",
+      "label": "Maintenance & keys"
+    },
+    {
+      "id": "health",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.500-7 10-7 10zM12 9v5M9.500 11.500h5\"></path></svg>",
+      "label": "Health and safety"
+    },
+    {
+      "id": "daycare",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"7\" r=\"3\"></circle><path d=\"M5 21v-3a7 7 0 0 1 14 0v3M9 14l3 3 3-3\"></path></svg>",
+      "label": "Before and after day care"
+    },
+    {
+      "id": "library",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 4h4v16H5zM10 4h4v16h-4zM15 6l4-1 3 14-4 1z\"></path></svg>",
+      "label": "Library and inventory"
+    },
+    {
+      "id": "events",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M9 14h2v2H9z\"></path></svg>",
+      "label": "Events, trips and bookings"
+    },
+    {
+      "id": "tasks",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 6l2 2 3-3M4 12l2 2 3-3M4 18l2 2 3-3M12 7h8M12 13h8M12 19h8\"></path></svg>",
+      "label": "Tasks"
+    },
+    {
+      "id": "social",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"></rect><circle cx=\"9\" cy=\"10\" r=\"2\"></circle><path d=\"M3 17l5-4 4 3 3-2 6 4\"></path></svg>",
+      "label": "Social media"
+    },
+    {
+      "id": "galleries",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"></rect><circle cx=\"9\" cy=\"10\" r=\"2\"></circle><path d=\"M3 17l5-4 4 3 3-2 6 4\"></path></svg>",
+      "label": "Photo galleries"
+    },
+    {
+      "id": "assistant",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 15l1 2 2 1-2 1-1 2-1-2-2-1 2-1z\"></path></svg>",
+      "label": "AI oversight13"
+    },
+    {
+      "id": "reports",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 20V10M10 20V4M15 20v-7M20 20v-12M3 20h18\"></path></svg>",
+      "label": "Reports hub"
+    },
+    {
+      "id": "coverage",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 5h16v14H4zM4 10h16M10 5v14M13 14l2 2 3-4\"></path></svg>",
+      "label": "SchoolPad coverage check"
+    },
+    {
+      "id": "flows",
+      "icon": "<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"6\" height=\"5\" rx=\"1\"></rect><rect x=\"15\" y=\"4\" width=\"6\" height=\"5\" rx=\"1\"></rect><rect x=\"9\" y=\"15\" width=\"6\" height=\"5\" rx=\"1\"></rect><path d=\"M9 6.500h6M6 9v4h6v2M18 9v4h-6\"></path></svg>",
+      "label": "Workflows and connections"
+    }
+  ]
+}

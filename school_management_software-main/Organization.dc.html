@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="ec423f36-80d4-4bf2-8a48-2a8e8538f28f"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/styles.css">
+  <script src="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/_ds_bundle.js"></script>
+<style>
+:root{--background:#F2F4F5;--foreground:#111827;--card:#FFFFFF;--card-foreground:#111827;--popover:#FFFFFF;--popover-foreground:#111827;--primary:#054431;--primary-foreground:#FFFFFF;--secondary:#F2F4F5;--secondary-foreground:#111827;--muted:#F4F5F7;--muted-foreground:#6B7280;--accent:#F2F4F5;--accent-foreground:#111827;--border:#E3E6EA;--input:#D5D9DF;--ring:#054431;--chart-1:#054431;--chart-2:#00B894;--chart-3:#3B82F6;--chart-4:#9CA3AF;--chart-5:#111827;--sidebar:#FFFFFF;--sidebar-foreground:#111827;--sidebar-primary:#054431;--sidebar-primary-foreground:#FFFFFF;--sidebar-accent:color-mix(in oklab,#054431 9%,#FFFFFF);--sidebar-accent-foreground:#054431;--sidebar-border:#E3E6EA;--sidebar-ring:#054431;--success:#00B894;--success-soft:color-mix(in oklab,#00B894 13%,#FFFFFF);--success-ink:color-mix(in oklab,#00B894 55%,#054431);--info:#3B82F6;--info-soft:color-mix(in oklab,#3B82F6 11%,#FFFFFF);--info-ink:color-mix(in oklab,#3B82F6 75%,#111827)}
+.ui-btn--outline,.ui-input-group,.ui-input,.ui-select-trigger,.ui-native-select,.ui-textarea{background:var(--card)}.ui-btn--outline:hover{background:var(--accent)}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;gap:24px">
+
+<sc-if value="{{ r.schools }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="School List" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Schools</h1>
+        <p style="margin:0;font-size:14px;color:var(--muted-foreground)">Schools you administer. Each school owns its campuses, academic years and people.</p>
+      </div>
+      <button type="button" class="ui-btn ui-btn--default" onClick="{{ goNewSchool }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="16px,16px"></x-import>Create School</button>
+    </div>
+    <sc-if value="{{ hasSchools }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}">
+        <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+          <table class="ui-table">
+            <thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)"><th style="padding-left:16px">School</th><th>Branches</th><th>Students</th><th>Employees</th><th>Current academic year</th><th>Status</th><th style="width:48px"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Actions</span></th></tr></thead>
+            <tbody>
+              <sc-for list="{{ schools }}" as="s" hint-placeholder-count="2">
+                <tr onClick="{{ s.open }}" style="cursor:pointer;height:60px">
+                  <td style="padding-left:16px"><div style="display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:var(--radius-md);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">{{ s.initials }}</span><span style="display:flex;flex-direction:column"><span style="font-weight:500">{{ s.name }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ s.code }} · {{ s.city }}</span></span></div></td>
+                  <td style="font-variant-numeric:tabular-nums">{{ s.branches }}</td>
+                  <td style="font-variant-numeric:tabular-nums">{{ s.students }}</td>
+                  <td style="font-variant-numeric:tabular-nums">{{ s.staff }}</td>
+                  <td style="font-variant-numeric:tabular-nums">{{ s.year }}</td>
+                  <td><span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ s.dot }}"></span>{{ s.status }}</span></td>
+                  <td><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon-sm" aria-label="School actions"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="more-horizontal" hint-size="16px,16px"></x-import></button></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </sc-if>
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+          <sc-for list="{{ schools }}" as="s" hint-placeholder-count="2">
+            <button type="button" onClick="{{ s.open }}" style="display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:0;border-bottom:1px solid var(--border);background:transparent;text-align:left;color:inherit">
+              <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:500;font-size:15px">{{ s.name }}</span><span class="ui-badge ui-badge--outline">{{ s.status }}</span></span>
+              <span style="font-size:13px;color:var(--muted-foreground)">{{ s.branches }} campuses · {{ s.students }} students · {{ s.staff }} staff · {{ s.year }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </sc-if>
+    <sc-if value="{{ noSchools }}" hint-placeholder-val="{{ false }}">
+      <div class="ui-empty ui-empty--outline" style="min-height:360px">
+        <div class="ui-empty-header"><div class="ui-empty-media ui-empty-media--icon"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="building" hint-size="24px,24px"></x-import></div><div class="ui-empty-title">No schools yet</div><div class="ui-empty-description">Create your school to start adding campuses, an academic year and staff.</div></div>
+        <div class="ui-empty-content"><button type="button" class="ui-btn ui-btn--default" onClick="{{ goNewSchool }}" style="height:40px">Create School</button></div>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ r.schoolNew }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Create School" style="display:flex;flex-direction:column;gap:20px">
+    <nav aria-label="Breadcrumb"><ol class="ui-breadcrumb-list" style="display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted-foreground)"><li><a href="#schools" onClick="{{ goSchools }}" style="color:var(--muted-foreground)">Schools</a></li><li aria-hidden="true">/</li><li aria-current="page" style="color:var(--foreground)">Create School</li></ol></nav>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Create School</h1>
+      <p style="margin:0;font-size:14px;color:var(--muted-foreground)">You can add campuses and an academic year right after. Fields marked <span style="color:var(--destructive)">*</span> are required.</p>
+    </div>
+    <div style="display:flex;gap:40px;align-items:flex-start">
+      <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}">
+        <nav aria-label="Form sections" style="position:sticky;top:84px;width:180px;flex-shrink:0;display:flex;flex-direction:column;gap:2px;font-size:14px">
+          <a href="#s-identity" style="padding:6px 10px;border-radius:var(--radius-md);background:var(--muted);text-decoration:none;font-weight:500">Identity</a>
+          <a href="#s-location" style="padding:6px 10px;text-decoration:none;color:var(--muted-foreground)">Location</a>
+          <a href="#s-contact" style="padding:6px 10px;text-decoration:none;color:var(--muted-foreground)">Contact</a>
+          <a href="#s-regional" style="padding:6px 10px;text-decoration:none;color:var(--muted-foreground)">Language &amp; time</a>
+        </nav>
+      </sc-if>
+      <form onSubmit="{{ noop }}" style="flex:1;min-width:0;max-width:760px;display:flex;flex-direction:column;gap:36px">
+        <fieldset id="s-identity" style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:18px">
+          <legend style="font-size:16px;font-weight:600;padding:0;margin-bottom:16px">Identity</legend>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="ui-dropzone" style="width:72px;height:72px;border:1px dashed var(--border);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="image" hint-size="20px,20px"></x-import></div>
+            <div style="display:flex;flex-direction:column;gap:6px"><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" style="height:36px;width:fit-content">Upload logo</button><span style="font-size:12px;color:var(--muted-foreground)">PNG or SVG, square, up to 2 MB (optional)</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="sn">School name <span style="color:var(--destructive)">*</span></label><input id="sn" class="ui-input" defaultValue="Dasmesh School" style="height:40px"></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="sc">School code <span style="color:var(--destructive)">*</span></label><input id="sc" class="ui-input" defaultValue="DSW" style="height:40px;font-family:var(--font-mono)"><span style="font-size:12px;color:var(--muted-foreground)">Prefixes student and employee IDs.</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="sl">Legal name <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><input id="sl" class="ui-input" placeholder="If different from the display name" style="height:40px"></div>
+        </fieldset>
+
+        <fieldset id="s-location" style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:18px">
+          <legend style="font-size:16px;font-weight:600;padding:0;margin-bottom:16px">Location</legend>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="cty">Country <span style="color:var(--destructive)">*</span></label><div class="ui-native-select-wrap"><select id="cty" class="ui-select-trigger ui-native-select" value="{{ country }}" onChange="{{ onCountry }}" style="width:100%;height:40px"><sc-for list="{{ countries }}" as="c" hint-placeholder-count="5"><option value="{{ c.n }}">{{ c.n }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="prov">{{ provLabel }} <span style="color:var(--destructive)">*</span></label><sc-if value="{{ isCA }}" hint-placeholder-val="{{ true }}"><div class="ui-native-select-wrap"><select id="prov" class="ui-select-trigger ui-native-select" defaultValue="MB" style="width:100%;height:40px"><sc-for list="{{ provinces }}" as="p" hint-placeholder-count="13"><option value="{{ p.code }}">{{ p.name }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></sc-if><sc-if value="{{ notCA }}" hint-placeholder-val="{{ false }}"><input id="provx" class="ui-input" placeholder="Province / state / region" style="height:40px"></sc-if></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="a1">Address line 1 <span style="color:var(--destructive)">*</span></label><input id="a1" class="ui-input" defaultValue="1200 Example Avenue" style="height:40px"></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="a2">Address line 2 <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><input id="a2" class="ui-input" placeholder="Suite, unit, building" style="height:40px"></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="city">City <span style="color:var(--destructive)">*</span></label><input id="city" class="ui-input" defaultValue="Winnipeg" style="height:40px"></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label class="ui-label" for="pc">Postal code <span style="color:var(--destructive)">*</span></label>
+              <input id="pc" class="ui-input" value="{{ postal }}" onChange="{{ onPostal }}" aria-invalid="{{ postalInvalid }}" aria-describedby="pc-h" placeholder="A1A 1A1" style="height:40px;text-transform:uppercase;font-family:var(--font-mono)">
+              <span id="pc-h" style="font-size:12px;color:{{ postalColor }}">{{ postalMsg }}</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset id="s-contact" style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:18px">
+          <legend style="font-size:16px;font-weight:600;padding:0;margin-bottom:16px">Contact</legend>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ph">Phone <span style="color:var(--destructive)">*</span></label><input id="ph" type="tel" class="ui-input" defaultValue="(204) 555-0142" style="height:40px"></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="em">Email <span style="color:var(--destructive)">*</span></label><input id="em" type="email" class="ui-input" defaultValue="office@dasmesh-demo.ca" style="height:40px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="web">Website <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><input id="web" type="url" class="ui-input" placeholder="https://" style="height:40px"></div>
+        </fieldset>
+
+        <fieldset id="s-regional" style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:18px">
+          <legend style="font-size:16px;font-weight:600;padding:0;margin-bottom:16px">Language &amp; time</legend>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="tz">Time zone <span style="color:var(--destructive)">*</span></label><div class="ui-native-select-wrap"><select id="tz" class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Central Time — Winnipeg</option><option>Eastern Time — Toronto</option><option>Mountain Time — Edmonton</option><option>Pacific Time — Vancouver</option><option>Atlantic Time — Halifax</option><option>Newfoundland Time — St. John's</option><option>Saskatchewan (no DST) — Regina</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="dl">Default UI language <span style="color:var(--destructive)">*</span></label><div class="ui-native-select-wrap"><select id="dl" class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>English</option><option>Français</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span class="ui-label">Supported communication languages</span>
+            <span style="font-size:12px;color:var(--muted-foreground)">Guardians can choose from these for circulars and messages. Separate from the UI language.</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+              <sc-for list="{{ langs }}" as="l" hint-placeholder-count="5">
+                <button type="button" aria-pressed="{{ l.on }}" onClick="{{ l.toggle }}" class="ui-toggle ui-toggle--outline" data-state="{{ l.state }}" style="height:36px;padding:0 12px;border-radius:9999px;gap:6px">
+                  <sc-if value="{{ l.on }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="check" hint-size="14px,14px"></x-import></sc-if>{{ l.label }}
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+    <div style="position:sticky;bottom:0;z-index:20;border-top:1px solid var(--border);background:var(--background);padding:12px 0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px">
+      <button type="button" class="ui-btn ui-btn--ghost" onClick="{{ goSchools }}" style="height:44px">Cancel</button>
+      <button type="button" class="ui-btn ui-btn--outline" onClick="{{ saveDraft }}" style="height:44px">Save Draft</button>
+      <button type="button" class="ui-btn ui-btn--default" onClick="{{ createSchool }}" style="height:44px">Create School</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ r.schoolDetail }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="School Detail" style="display:flex;flex-direction:column;gap:20px">
+    <nav aria-label="Breadcrumb"><ol style="display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted-foreground)"><li><a href="#schools" onClick="{{ goSchools }}" style="color:var(--muted-foreground)">Schools</a></li><li aria-hidden="true">/</li><li aria-current="page" style="color:var(--foreground)">Dasmesh School</li></ol></nav>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+      <span style="width:56px;height:56px;border-radius:var(--radius-lg);background:var(--primary);color:var(--primary-foreground);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">DS</span>
+      <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Dasmesh School</h1><span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:var(--success)"></span>Active</span></div>
+        <span style="font-size:14px;color:var(--muted-foreground)">DSW · Winnipeg, Manitoba · Central Time</span>
+      </div>
+      <button type="button" class="ui-btn ui-btn--outline" onClick="{{ goNewSchool }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="pencil" hint-size="16px,16px"></x-import>Edit</button>
+    </div>
+    <div class="ui-tabs-list ui-tabs-list--line" role="tablist" style="border-bottom:1px solid var(--border);width:100%;justify-content:flex-start;border-radius:0;height:40px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none">
+      <sc-for list="{{ detailTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="ui-tabs-trigger" data-state="{{ t.state }}" onClick="{{ t.pick }}" style="height:40px;flex:0 0 auto">{{ t.label }}</button></sc-for>
+    </div>
+    <sc-if value="{{ dt.profile }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-wrap:wrap;gap:32px">
+        <dl style="flex:2 1 420px;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 32px">
+          <sc-for list="{{ profile }}" as="f" hint-placeholder-count="10">
+            <div style="display:flex;flex-direction:column;gap:4px"><dt style="font-size:13px;color:var(--muted-foreground)">{{ f.k }}</dt><dd style="margin:0;font-size:14px">{{ f.v }}</dd></div>
+          </sc-for>
+        </dl>
+        <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;background:#FFFFFF">
+          <span style="font-size:14px;font-weight:600">Structure</span>
+          <sc-for list="{{ structure }}" as="x" hint-placeholder-count="4">
+            <button type="button" onClick="{{ x.go }}" style="display:flex;justify-content:space-between;align-items:center;min-height:40px;border:0;background:transparent;padding:0;cursor:pointer;color:inherit;font-size:14px;border-bottom:1px solid var(--border)"><span>{{ x.k }}</span><span style="display:flex;align-items:center;gap:6px;color:var(--muted-foreground);font-variant-numeric:tabular-nums">{{ x.v }}<x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-right" hint-size="14px,14px"></x-import></span></button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ dt.campuses }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px">
+        <sc-for list="{{ branches }}" as="b" hint-placeholder-count="2">
+          <button type="button" onClick="{{ b.edit }}" style="display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);text-align:left;cursor:pointer;color:inherit">
+            <span style="display:flex;justify-content:space-between"><span style="font-weight:600">{{ b.name }}</span><span class="ui-badge ui-badge--outline">{{ b.status }}</span></span>
+            <span style="font-size:13px;color:var(--muted-foreground)">{{ b.address }}, {{ b.city }}, {{ b.prov }} {{ b.postal }}</span>
+            <span style="font-size:13px;font-variant-numeric:tabular-nums">{{ b.students }} students · {{ b.staff }} staff · {{ b.classes }} classes</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ dt.years }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:8px;max-width:640px">
+        <sc-for list="{{ years }}" as="y" hint-placeholder-count="3">
+          <button type="button" onClick="{{ goYears }}" style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:transparent;cursor:pointer;color:inherit"><span style="font-weight:500;font-variant-numeric:tabular-nums">{{ y.name }}</span><span style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted-foreground)">{{ y.range }}<span class="ui-badge ui-badge--{{ y.variant }}">{{ y.status }}</span></span></button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ r.branches }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Branch List" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Branches / Campuses</h1>
+        <p style="margin:0;font-size:14px;color:var(--muted-foreground)">Campuses of Dasmesh School. Staff permissions can be scoped to one, several or all campuses.</p>
+      </div>
+      <button type="button" class="ui-btn ui-btn--default" onClick="{{ newBranch }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="16px,16px"></x-import>Add Branch</button>
+    </div>
+    <sc-if value="{{ hasBranches }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}">
+        <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+          <table class="ui-table">
+            <thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)"><th style="padding-left:16px">Branch</th><th>Branch code</th><th>City</th><th>Province</th><th style="text-align:right">Students</th><th style="text-align:right">Staff</th><th style="text-align:right">Classes</th><th>Status</th><th style="width:56px"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Actions</span></th></tr></thead>
+            <tbody>
+              <sc-for list="{{ branches }}" as="b" hint-placeholder-count="2">
+                <tr style="height:56px">
+                  <td style="padding-left:16px"><div style="display:flex;flex-direction:column"><span style="font-weight:500">{{ b.name }}</span><span style="font-size:12px;color:var(--muted-foreground)">Lead: {{ b.lead }}</span></div></td>
+                  <td style="font-family:var(--font-mono);font-size:13px">{{ b.code }}</td>
+                  <td>{{ b.city }}</td><td>{{ b.prov }}</td>
+                  <td style="text-align:right;font-variant-numeric:tabular-nums">{{ b.students }}</td>
+                  <td style="text-align:right;font-variant-numeric:tabular-nums">{{ b.staff }}</td>
+                  <td style="text-align:right;font-variant-numeric:tabular-nums">{{ b.classes }}</td>
+                  <td><span class="ui-badge ui-badge--outline" style="gap:6px"><span style="width:6px;height:6px;border-radius:9999px;background:{{ b.dot }}"></span>{{ b.status }}</span></td>
+                  <td><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick="{{ b.edit }}" style="height:32px">Edit</button></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </sc-if>
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+          <sc-for list="{{ branches }}" as="b" hint-placeholder-count="2">
+            <button type="button" onClick="{{ b.edit }}" style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:0;border-bottom:1px solid var(--border);background:transparent;text-align:left;color:inherit">
+              <span style="display:flex;justify-content:space-between"><span style="font-weight:500">{{ b.name }}</span><span class="ui-badge ui-badge--outline">{{ b.status }}</span></span>
+              <span style="font-size:13px;color:var(--muted-foreground)">{{ b.code }} · {{ b.city }}, {{ b.prov }}</span>
+              <span style="font-size:13px;font-variant-numeric:tabular-nums">{{ b.students }} students · {{ b.staff }} staff · {{ b.classes }} classes</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div class="ui-alert has-icon" style="max-width:720px">
+        <x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="16px,16px"></x-import>
+        <div class="ui-alert-title">Needs Product Confirmation</div>
+        <div class="ui-alert-description">Can a student be enrolled in more than one campus at once (e.g. child care at Weston, classes at Second)? The data model supports a single primary campus with optional secondary enrolments.</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ noBranches }}" hint-placeholder-val="{{ false }}">
+      <div class="ui-empty ui-empty--outline" style="min-height:340px">
+        <div class="ui-empty-header"><div class="ui-empty-media ui-empty-media--icon"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="map-pin" hint-size="24px,24px"></x-import></div><div class="ui-empty-title">No campuses yet</div><div class="ui-empty-description">Add at least one campus. Classes, staff and students are always attached to a campus.</div></div>
+        <div class="ui-empty-content"><button type="button" class="ui-btn ui-btn--default" onClick="{{ newBranch }}" style="height:40px">Add Branch</button></div>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ r.years }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Academic Years" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Academic Years</h1>
+        <p style="margin:0;font-size:14px;color:var(--muted-foreground)">One year is current at a time. Classes, subjects and timetables are scoped to a year.</p>
+      </div>
+      <button type="button" class="ui-btn ui-btn--default" onClick="{{ openYearDialog }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="16px,16px"></x-import>Add Academic Year</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <div role="listbox" aria-label="Academic years" style="flex:1 1 260px;max-width:360px;display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ years }}" as="y" hint-placeholder-count="3">
+          <button type="button" role="option" aria-selected="{{ y.sel }}" onClick="{{ y.pick }}" style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid {{ y.border }};border-radius:var(--radius-lg);background:{{ y.bg }};text-align:left;cursor:pointer;color:inherit">
+            <span style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:600;font-variant-numeric:tabular-nums">{{ y.name }}</span><span class="ui-badge ui-badge--{{ y.variant }}">{{ y.status }}</span></span>
+            <span style="font-size:13px;color:var(--muted-foreground)">{{ y.range }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="flex:3 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px;border:1px solid var(--border);border-radius:var(--radius-xl);padding:20px;background:#FFFFFF">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums">{{ year.name }}</h2><span style="font-size:13px;color:var(--muted-foreground)">{{ year.range }}</span></div>
+          <sc-if value="{{ year.editable }}" hint-placeholder-val="{{ true }}"><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ savedYear }}" style="height:36px">Save changes</button></sc-if>
+        </div>
+        <sc-if value="{{ year.archived }}" hint-placeholder-val="{{ false }}">
+          <div class="ui-alert has-icon"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="16px,16px"></x-import><div class="ui-alert-title">Archived — read only</div><div class="ui-alert-description">Records from 2025–26 stay available for reports and transcripts. Unarchive requires the Principal role.</div></div>
+        </sc-if>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px">
+          <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="yn">Name</label><input id="yn" class="ui-input" value="{{ year.name }}" disabled="{{ year.archived }}" readOnly style="height:40px"></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ys">Start date</label><input id="ys" type="date" class="ui-input" value="{{ year.start }}" disabled="{{ year.archived }}" readOnly style="height:40px"></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ye">End date</label><input id="ye" type="date" class="ui-input" value="{{ year.end }}" disabled="{{ year.archived }}" readOnly style="height:40px"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Current year</span><span style="font-size:13px;color:var(--muted-foreground)">Default for every screen and the Teacher Portal.</span></div><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Switch" checked="{{ year.current }}" disabled="{{ year.archived }}" aria-label="Current year" hint-size="36px,20px"></x-import></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Admissions open</span><span style="font-size:13px;color:var(--muted-foreground)">Allow new enrolments into this year.</span></div><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Switch" default-checked="{{ year.admissions }}" disabled="{{ year.archived }}" aria-label="Admissions open" hint-size="36px,20px"></x-import></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:15px;font-weight:600">Terms / Semesters</h3><sc-if value="{{ year.editable }}" hint-placeholder-val="{{ true }}"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick="{{ addTerm }}" style="height:36px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="14px,14px"></x-import>Add term</button></sc-if></div>
+          <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF">
+            <table class="ui-table"><thead><tr><th style="padding-left:16px">Term</th><th>Start</th><th>End</th><th>Instructional days</th></tr></thead>
+              <tbody><sc-for list="{{ year.terms }}" as="t" hint-placeholder-count="2"><tr style="height:48px"><td style="padding-left:16px;font-weight:500">{{ t.name }}</td><td style="font-variant-numeric:tabular-nums">{{ t.start }}</td><td style="font-variant-numeric:tabular-nums">{{ t.end }}</td><td style="font-variant-numeric:tabular-nums">{{ t.days }}</td></tr></sc-for></tbody>
+            </table>
+          </div>
+          <span style="font-size:13px;color:var(--muted-foreground)">Report-card and grading periods are configured later with assessments.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="ui-overlay" onClick="{{ closeSheet }}"></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="bs-t" class="ui-sheet ui-sheet--right" style="width:100%;max-width:520px;gap:0">
+    <div class="ui-sheet-header" style="padding:20px 24px;border-bottom:1px solid var(--border)"><h2 id="bs-t" class="ui-sheet-title" style="font-size:18px">{{ sheetTitle }}</h2><p class="ui-dialog-description">Campus details appear on circulars, report cards and the Teacher Portal header.</p></div>
+    <div style="flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px">
+        <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="bn">Branch name <span style="color:var(--destructive)">*</span></label><input id="bn" class="ui-input" defaultValue="{{ sb.name }}" style="height:40px"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="bc">Branch code <span style="color:var(--destructive)">*</span></label><input id="bc" class="ui-input" defaultValue="{{ sb.code }}" style="height:40px;font-family:var(--font-mono)"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ba">Address <span style="color:var(--destructive)">*</span></label><input id="ba" class="ui-input" defaultValue="{{ sb.address }}" style="height:40px"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:16px">
+        <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="bci">City <span style="color:var(--destructive)">*</span></label><input id="bci" class="ui-input" defaultValue="{{ sb.city }}" style="height:40px"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="bp">Province / Territory</label><div class="ui-native-select-wrap"><select id="bp" class="ui-select-trigger ui-native-select" defaultValue="MB" style="width:100%;height:40px"><sc-for list="{{ provinces }}" as="p" hint-placeholder-count="13"><option value="{{ p.code }}">{{ p.name }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="bpc">Postal code</label><input id="bpc" class="ui-input" defaultValue="{{ sb.postal }}" placeholder="A1A 1A1" style="height:40px;font-family:var(--font-mono)"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px">
+        <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="bph">Phone</label><input id="bph" type="tel" class="ui-input" defaultValue="{{ sb.phone }}" style="height:40px"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="bem">Email</label><input id="bem" type="email" class="ui-input" defaultValue="{{ sb.email }}" style="height:40px"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="btz">Time zone</label><div class="ui-native-select-wrap"><select id="btz" class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Inherit from school — Central Time</option><option>Eastern Time — Toronto</option><option>Mountain Time — Edmonton</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="bl">Principal / branch lead <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><div class="ui-native-select-wrap"><select id="bl" class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>{{ sb.lead }}</option><option>Gurpreet Dhillon — Principal</option><option>Jas Brar — Office Administrator</option><option>Not assigned</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-lg);background:#FFFFFF"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Active</span><span style="font-size:13px;color:var(--muted-foreground)">Inactive campuses are hidden from pickers but keep their records.</span></div><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Switch" default-checked="{{ true }}" aria-label="Active" hint-size="36px,20px"></x-import></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;padding:16px 24px;border-top:1px solid var(--border)">
+      <button type="button" class="ui-btn ui-btn--outline" onClick="{{ closeSheet }}" style="height:44px">Cancel</button>
+      <button type="button" class="ui-btn ui-btn--default" onClick="{{ saveBranch }}" style="height:44px">{{ sheetCta }}</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ yearDialog }}" hint-placeholder-val="{{ false }}">
+  <div class="ui-overlay" onClick="{{ closeYearDialog }}"></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="yd-t" class="ui-dialog" style="padding:24px">
+    <div class="ui-dialog-header"><h2 id="yd-t" class="ui-dialog-title">Add Academic Year</h2><p class="ui-dialog-description">You can copy classes and subjects from an existing year after creating it.</p></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ny">Name</label><input id="ny" class="ui-input" defaultValue="2027–28" style="height:40px"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="nys">Start date</label><input id="nys" type="date" class="ui-input" defaultValue="2027-09-02" style="height:40px"></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="nye">End date</label><input id="nye" type="date" class="ui-input" defaultValue="2028-06-29" style="height:40px"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:10px;font-size:14px;min-height:36px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" default-checked="{{ true }}" hint-size="16px,16px"></x-import>Create two semesters automatically</label>
+    </div>
+    <div class="ui-dialog-footer"><button type="button" class="ui-btn ui-btn--outline" onClick="{{ closeYearDialog }}" style="height:40px">Cancel</button><button type="button" class="ui-btn ui-btn--default" onClick="{{ createYear }}" style="height:40px">Create Year</button></div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;route&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;schools&quot;,&quot;options&quot;:[&quot;schools&quot;,&quot;school-new&quot;,&quot;school-detail&quot;,&quot;branches&quot;,&quot;years&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;go&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;toast&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;function&quot;},&quot;mobile&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;empty&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const PROV = [['AB','Alberta'],['BC','British Columbia'],['MB','Manitoba'],['NB','New Brunswick'],['NL','Newfoundland and Labrador'],['NS','Nova Scotia'],['NT','Northwest Territories'],['NU','Nunavut'],['ON','Ontario'],['PE','Prince Edward Island'],['QC','Quebec'],['SK','Saskatchewan'],['YT','Yukon']];
+const BR = [
+  { name: 'Weston Campus', code: 'DSW-WST', address: '1200 Example Avenue', city: 'Winnipeg', prov: 'MB', postal: 'R2X 0A1', phone: '(204) 555-0142', email: 'weston@dasmesh-demo.ca', lead: 'Gurpreet Dhillon', students: 438, staff: 41, classes: 27, status: 'Active' },
+  { name: 'Second Campus', code: 'DSW-SEC', address: '85 Sample Street', city: 'Winnipeg', prov: 'MB', postal: 'R3T 2N2', phone: '(204) 555-0188', email: 'second@dasmesh-demo.ca', lead: 'Jas Brar', students: 174, staff: 17, classes: 11, status: 'Active' },
+];
+const YEARS = [
+  { name: '2027–28', range: '2027-09-02 – 2028-06-29', start: '2027-09-02', end: '2028-06-29', status: 'Planning', variant: 'outline', current: false, admissions: true, terms: [{ name: 'Semester 1', start: '2027-09-02', end: '2028-01-28', days: 94 }, { name: 'Semester 2', start: '2028-02-01', end: '2028-06-29', days: 96 }] },
+  { name: '2026–27', range: '2026-09-03 – 2027-06-30', start: '2026-09-03', end: '2027-06-30', status: 'Current', variant: 'default', current: true, admissions: true, terms: [{ name: 'Semester 1', start: '2026-09-03', end: '2027-01-29', days: 95 }, { name: 'Semester 2', start: '2027-02-01', end: '2027-06-30', days: 97 }] },
+  { name: '2025–26', range: '2025-09-04 – 2026-06-26', start: '2025-09-04', end: '2026-06-26', status: 'Archived', variant: 'secondary', current: false, admissions: false, archived: true, terms: [{ name: 'Semester 1', start: '2025-09-04', end: '2026-01-30', days: 95 }, { name: 'Semester 2', start: '2026-02-02', end: '2026-06-26', days: 95 }] },
+];
+class Component extends DCLogic {
+  state = { country: 'Canada', postal: 'R2X 0A1', langs: { English: true, 'Français': true, 'ਪੰਜਾਬੀ Punjabi': true, 'हिन्दी Hindi': false, 'Tagalog': false }, tab: 'profile', sheet: null, yearSel: 1, yearDialog: false };
+  renderVals() {
+    const p = this.props, s = this.state, route = p.route || 'schools';
+    const go = (r, x) => (e) => { if (e && e.preventDefault) e.preventDefault(); p.go && p.go(r, x); };
+    const toast = (t, d) => p.toast && p.toast(t, d);
+    const empty = !!p.empty, mobile = !!p.mobile;
+    const pc = s.postal.toUpperCase().replace(/\s+/g, '');
+    const valid = /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\d[ABCEGHJ-NPRSTV-Z]\d$/.test(pc);
+    const OK = 'var(--success)';
+    const branches = BR.map(b => ({ ...b, dot: OK, edit: () => this.setState({ sheet: b }) }));
+    const y = YEARS[s.yearSel];
+    return {
+      r: { schools: route === 'schools', schoolNew: route === 'school-new', schoolDetail: route === 'school-detail', branches: route === 'branches', years: route === 'years' },
+      mobile, desk: !mobile, noop: (e) => e.preventDefault(),
+      goNewSchool: go('school-new'), goSchools: go('schools'), goYears: go('years'),
+      hasSchools: !empty, noSchools: empty,
+      schools: [
+        { name: 'Dasmesh School', initials: 'DS', code: 'DSW', city: 'Winnipeg, MB', branches: 2, students: 612, staff: 58, year: '2026–27', status: 'Active', dot: OK, open: go('school-detail') },
+        { name: 'Northgate Academy (sandbox)', initials: 'NA', code: 'NGA', city: 'Brandon, MB', branches: 0, students: 0, staff: 1, year: '—', status: 'Setup incomplete', dot: 'oklch(0.75 0.15 75)', open: go('school-detail') },
+      ],
+      provinces: PROV.map(([code, name]) => ({ code, name })), country: s.country, countries: ['Canada','United States','Australia','France','Germany','India','Ireland','Italy','Jamaica','Japan','Mexico','Netherlands','New Zealand','Nigeria','Pakistan','Philippines','South Africa','South Korea','United Kingdom','Other'].map(n => ({ n })), onCountry: (e) => this.setState({ country: e.target.value }), isCA: s.country === 'Canada', notCA: s.country !== 'Canada', provLabel: s.country === 'Canada' ? 'Province / Territory' : 'Province / state / region',
+      postal: s.postal, onPostal: (e) => this.setState({ postal: e.target.value }),
+      postalInvalid: !valid && pc.length > 0 ? 'true' : undefined,
+      postalMsg: !pc.length ? 'Format: A1A 1A1' : valid ? 'Valid Canadian postal code' : 'Use the format A1A 1A1 (letters D, F, I, O, Q, U are not used)',
+      postalColor: !pc.length || valid ? 'var(--muted-foreground)' : 'var(--destructive)',
+      langs: Object.keys(s.langs).map(l => ({ label: l, on: s.langs[l], state: s.langs[l] ? 'on' : 'off', toggle: () => this.setState(x => ({ langs: { ...x.langs, [l]: !x.langs[l] } })) })),
+      saveDraft: () => toast('Draft saved', 'You can resume from Schools.'),
+      createSchool: () => { if (!valid) { toast('Check the postal code', 'Use the format A1A 1A1.'); return; } toast('School created', 'Next: add a campus.'); p.go && p.go('branches'); },
+      detailTabs: [['profile', 'Profile'], ['campuses', 'Campuses'], ['years', 'Academic years']].map(([v, l]) => ({ label: l, state: s.tab === v ? 'active' : 'inactive', pick: () => this.setState({ tab: v }) })),
+      dt: { profile: s.tab === 'profile', campuses: s.tab === 'campuses', years: s.tab === 'years' },
+      profile: [['School code', 'DSW'], ['Legal name', 'Dasmesh School Inc.'], ['Address', '1200 Example Avenue, Winnipeg, MB R2X 0A1'], ['Country', 'Canada'], ['Phone', '(204) 555-0142'], ['Email', 'office@dasmesh-demo.ca'], ['Website', 'dasmesh-demo.ca'], ['Time zone', 'Central Time — Winnipeg'], ['Default UI language', 'English'], ['Communication languages', 'English, Français, ਪੰਜਾਬੀ Punjabi']].map(([k, v]) => ({ k, v })),
+      structure: [['Campuses', '2', 'branches'], ['Academic years', '3', 'years'], ['Classes & sections', '38', 'classes'], ['Staff', '58', 'staff'], ['Students', '612', 'students']].map(([k, v, r]) => ({ k, v, go: go(r) })),
+      branches, hasBranches: !empty, noBranches: empty,
+      newBranch: () => this.setState({ sheet: { name: '', code: '', address: '', city: 'Winnipeg', postal: '', phone: '', email: '', lead: 'Not assigned', isNew: true } }),
+      sheetOpen: !!s.sheet, sb: s.sheet || {}, sheetTitle: s.sheet && s.sheet.isNew ? 'Add Branch' : 'Edit ' + ((s.sheet && s.sheet.name) || 'Branch'), sheetCta: s.sheet && s.sheet.isNew ? 'Add Branch' : 'Save changes',
+      closeSheet: () => this.setState({ sheet: null }),
+      saveBranch: () => { const n = s.sheet && s.sheet.isNew; this.setState({ sheet: null }); toast(n ? 'Branch added' : 'Branch updated'); },
+      years: YEARS.map((yy, i) => ({ ...yy, sel: i === s.yearSel, border: i === s.yearSel ? 'var(--foreground)' : 'var(--border)', bg: i === s.yearSel ? 'color-mix(in oklab,var(--muted) 60%,transparent)' : 'transparent', pick: () => this.setState({ yearSel: i }) })),
+      year: { ...y, archived: !!y.archived, editable: !y.archived },
+      savedYear: () => toast('Academic year saved'), addTerm: () => toast('Term added', 'Set its dates in the table.'),
+      yearDialog: s.yearDialog, openYearDialog: () => this.setState({ yearDialog: true }), closeYearDialog: () => this.setState({ yearDialog: false }),
+      createYear: () => { this.setState({ yearDialog: false, yearSel: 0 }); toast('2027–28 created', 'Two semesters were added.'); },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.merged-workspace{min-width:0;width:100%}
+.merged-tools-heading{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-size:13px;color:var(--muted-foreground)}
+.merged-workspace iframe{background:var(--background)}
+aside nav .ui-sidebar-menu-button{min-height:36px;height:auto!important;padding-block:8px}
+aside nav .ui-sidebar-menu-button>span{line-height:20px}
+@media(max-width:640px){.merged-tools-heading{flex-wrap:wrap}}

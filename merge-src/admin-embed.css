@@ -1,0 +1,6 @@
+/* The parent owns the existing shell; this document supplies its original tools. */
+html,body{height:auto!important;overflow-x:hidden}
+#dc-root>.sc-host>div>aside,#dc-root>.sc-host>div>div>header{display:none!important}
+#dc-root>.sc-host>div{display:block!important;min-height:0!important}
+#dc-root>.sc-host>div>div>main{padding:0!important}
+button[aria-label="Open AI assistant"]{display:none!important}

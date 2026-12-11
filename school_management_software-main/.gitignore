@@ -1,0 +1,7 @@
+# Design-session working material — not part of the application
+uploads/
+shots/
+_ref/
+
+# OS noise
+.DS_Store

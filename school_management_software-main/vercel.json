@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Teacher%20Portal%20v2.dc.html"
+    },
+    {
+      "source": "/teacher",
+      "destination": "/Teacher%20Portal%20v2.dc.html"
+    },
+    {
+      "source": "/admin-setup",
+      "destination": "/Admin%20Setup.dc.html"
+    },
+    {
+      "source": "/curriculam",
+      "destination": "/Curriculum%20v2.dc.html"
+    },
+    {
+      "source": "/curriculum",
+      "destination": "/Curriculum%20v2.dc.html"
+    },
+    {
+      "source": "/parent",
+      "destination": "/parent/index.html"
+    },
+    {
+      "source": "/parent/",
+      "destination": "/parent/index.html"
+    }
+  ]
+}
